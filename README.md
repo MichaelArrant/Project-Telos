@@ -1,4 +1,4 @@
-# Project Telos
+# Project Telos - 2027
 
 ![Concept illustration of humanoid locomotion and actuator-response dynamics](docs/assets/banner.jpg)
 
