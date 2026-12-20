@@ -2,6 +2,18 @@
 
 Short running log of where Telos stands. Newest first.
 
+## 2026-12-20: eval script done, nominal baseline training
+
+**Phase status**
+- Phase 1: fixed-seed evaluation script done and verified deterministic (`experiments/evaluate.py`, seeds 1000-1009). Nominal SAC baseline `sac_nominal_s0` (seed 0, 1M steps, GPU) started 16:53, ~80 steps/s, expected to finish around 20:30-21:00.
+- Phase 2: not started.
+
+**Reference numbers** (10 eval seeds): zero commands 0% survival / return 197; random 0% / 91; pretrained SAC reference 100% / 8122, 2.86 m/s.
+
+**Proposed baseline acceptance** (Gate 1, needs Michael's OK): 100% survival on the 10 eval seeds and mean forward speed >= 1 m/s.
+
+Details, commands and results: `docs/EXPERIMENT_LOG.md` (append-only).
+
 ## 2026-12-19: environment ready, Phase 0/1 starting
 
 **Phase status**

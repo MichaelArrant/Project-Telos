@@ -1,0 +1,60 @@
+# Experiment log
+
+Append-only, dated record of every Telos experiment: what was run, why, exact commands, versions, seeds, configs and results. Oldest first. Never edit a past entry; add a correction entry instead. Any failure or odd result gets a failure analysis (symptom, hypotheses, evidence, cause, fix).
+
+Times are local (US Central, UTC-6). Commands run from the repo root with `.venv` (see `requirements-lock.txt`).
+
+---
+
+## 2026-12-20 — E001: fixed-seed evaluation script and sanity checks
+
+**Why.** The outline's evaluation protocol requires fixed evaluation seeds, survival and forward progress, not just return. Phase 1 needs this before any baseline result means anything.
+
+**What.** `experiments/evaluate.py` (commit `38a214b`). One deterministic episode per seed, seeds 1000–1009 (disjoint from training seeds). Per episode: return, length, survived (time limit reached without the unhealthy termination), fall time, x distance, mean x speed, and the four Humanoid-v5 reward components (`reward_survive`, `reward_forward`, `reward_ctrl`, `reward_contact`). Termination and truncation are recorded separately, as the outline asks.
+
+**Environment.** Python 3.11.2, gymnasium 1.4.0, mujoco 4.2.0, stable-baselines3 2.9.2, torch 2.16.0+cu132, numpy 2.4.6, Windows 10. Humanoid-v5: dt 0.015 s (frame_skip 5), max 1000 steps.
+
+**Commands.**
+```
+python experiments/evaluate.py --zero   --out results/sanity/eval_zero.json
+python experiments/evaluate.py --random --out results/sanity/eval_random.json
+python experiments/evaluate.py --model ../MuJoCo-Experiments/humanoid-v5-sac-expert.zip --out results/sanity/eval_pretrained_ref.json
+python experiments/evaluate.py --model ../MuJoCo-Experiments/humanoid-v5-sac-expert.zip --out results/sanity/eval_pretrained_ref_repeat.json
+```
+(The pretrained checkpoint is read in place from the old folder; nothing there was modified.)
+
+**Results** (10 seeds, deterministic):
+
+| policy | survival | return mean ± std | length | x distance | speed |
+|---|---|---|---|---|---|
+| zero commands | 0% | 197.1 ± 3.0 | 40 | 0.00 m | 0.00 m/s |
+| uniform random | 0% | 91.4 ± 11.6 | 20 | −0.05 m | −0.18 m/s |
+| pretrained SAC reference (not a Telos baseline) | 100% | 8121.6 ± 44.4 | 1000 | 42.97 m | 2.86 m/s |
+
+**Reproducibility check.** The pretrained reference was evaluated twice; all 10 per-episode records were identical (`a == b` → True). The script is deterministic for a fixed policy and seed list.
+
+**Notes.** Zero commands survive longer than random ones (40 vs 20 steps), so random flailing speeds up the fall. Expected, not treated as an anomaly. The pretrained reference sets a rough upper target: a competent nominal policy should survive all 10 seeds and move forward at a sustained speed.
+
+## 2026-12-20 — E002: training script smoke test
+
+**Why.** Verify the training pipeline end to end (config capture, CSV logging, periodic fixed-seed eval, checkpoints) before spending hours of compute.
+
+**What.** `experiments/train_sac.py` (commit `38a214b`). SB3 SAC, default hyperparameters except `learning_starts=10000` (rl-baselines3-zoo value for MuJoCo). Ideal actuation, only a `Monitor` wrapper. Every `--eval-every` steps it saves a checkpoint and runs `evaluate.py`'s fixed-seed evaluation, appending to `evals.csv`. Run folders are never overwritten.
+
+**Command.** `python experiments/train_sac.py --run-name smoke_test --steps 3000 --learning-starts 1000 --eval-every 1500`
+
+**Result.** Completed in ~26 s. All outputs present (`config.json`, `progress.csv`, `evals.csv`, `evals/step_*.json`, checkpoints, `final_model.zip`). Recorded hyperparameters: lr 3e-4, buffer 1e6, batch 256, tau 0.005, gamma 0.99, train_freq 1, gradient_steps 1, ent_coef auto (target entropy −17), net [256, 256], device cuda (RTX 2080 SUPER). Eval at 3k steps: 0% survival, return 316, as expected this early. Smoke-test output is gitignored (`runs/smoke*/`).
+
+## 2026-12-20 — E003: nominal SAC baseline, seed 0 (started)
+
+**Why.** Phase 1 / objective O1: a reproducible nominal SAC policy, frozen before any actuator model is added (Phase 2 not started).
+
+**Command** (started 16:53, detached, PID 23216):
+```
+python -u experiments/train_sac.py --run-name sac_nominal_s0 --seed 0 --steps 1000000
+```
+Output in `runs/sac_nominal_s0/`; console log in `runs/logs/sac_nominal_s0.out.txt`. Config identical to E002 except `learning_starts=10000`, `eval_every=50000`, 1M steps. Code at commit `38a214b`.
+
+**Expectation.** ~4 h based on the device benchmark (69 steps/s on GPU after learning starts). Acceptance criteria for "competent" are not yet set (Gate 1); proposed: 100% survival on the 10 eval seeds and mean forward speed of at least 1 m/s. To be confirmed by Michael.
+
+**Results.** Pending.
