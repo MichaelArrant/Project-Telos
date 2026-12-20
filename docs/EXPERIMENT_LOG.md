@@ -58,3 +58,7 @@ Output in `runs/sac_nominal_s0/`; console log in `runs/logs/sac_nominal_s0.out.t
 **Expectation.** ~4 h based on the device benchmark (69 steps/s on GPU after learning starts). Acceptance criteria for "competent" are not yet set (Gate 1); proposed: 100% survival on the 10 eval seeds and mean forward speed of at least 1 m/s. To be confirmed by Michael.
 
 **Results.** Pending.
+
+## 2026-12-20 — Note: commit hashes changed by rebase
+
+The push was rejected because GitHub had a newer commit (`c7500c6`, README title edit made on GitHub). The three local commits were rebased onto it with no conflicts (README was not touched locally). That rewrote their hashes: code commit `38a214b` cited in E001–E003 is now `75ba72c` with identical file contents. `runs/sac_nominal_s0/config.json` was written before the rebase and still records `38a214b`; read it as `75ba72c`. Throughput check at ~22.5k steps: ~80 env steps/s on GPU, in line with the benchmark.
