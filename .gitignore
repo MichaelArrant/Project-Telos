@@ -10,3 +10,7 @@ Thumbs.db
 *.pth
 *.ckpt
 *.zip
+
+# training runs: keep configs, csv logs and eval json; ignore checkpoints and smoke tests
+runs/*/checkpoints/
+runs/smoke*/
