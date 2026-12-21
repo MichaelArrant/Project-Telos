@@ -26,3 +26,7 @@ The benchmark's wall time was never recorded. This estimate is rebuilt from its 
 | **sum** | | | **419 s (7.0 min)** |
 
 Process startup (Python, torch and CUDA import and init, env creation) is about 5–10 s per run, roughly 20–40 s for four runs. **Revised estimate: ~7.5 min (range 7.3–7.7 min) for the four recorded runs.** That is a lower bound: if any configuration was run more than once (reruns aren't recorded), the true total is higher. Updated cumulative Telos compute (finished jobs): ~3.68 h.
+
+| 2026-12-20 | E005 | sac_nominal_s1_3m, 3M steps (parallel with E004) | cuda | 3.0M | running, started 22:25:34 | | `runs/sac_nominal_s1_3m/run_summary.json` |
+
+Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E004 ~19% slower than when it ran alone). Their wall times overlap, so don't add them to get machine time; the cumulative total will count overlapping wall time once.

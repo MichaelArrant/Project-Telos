@@ -120,3 +120,25 @@ Same seed and config as E003, so its first 1M steps should roughly track E003's 
 **Expectation.** ~10.5 h at ~79 steps/s, finishing around 08:30 on 12-21. Replay buffer (1M) is unchanged, so after 1M steps the oldest transitions get overwritten. Success = proposed bar (100% survival on eval seeds, ≥ 1 m/s), still not confirmed by Michael.
 
 **Results.** Pending.
+
+## 2026-12-20 — E005: nominal SAC seed 1, 3M steps, in parallel with E004 (started)
+
+**Why.** Michael approved this at 22:25. If 3M steps fixes the gait, the protocol needs ≥3 seeds at that budget anyway. If it doesn't, seed 1 tests E003 hypothesis 2 (seed variance). Seed 2 is on hold until E004/E005 show the budget is right.
+
+**Command** (started 22:25:34, detached, PID 15144; code commit `fdd22ab`, training code identical to `05b9c93`):
+```
+python -u experiments/train_sac.py --run-name sac_nominal_s1_3m --seed 1 --steps 3000000
+```
+
+**Parallel-run throughput check.** Stop rule set beforehand: stop seed 1 if seed 0 slows by more than ~20%.
+
+| | seed 0 (E004) | seed 1 (E005) | GPU |
+|---|---|---|---|
+| E004 alone (677 s window before launch) | 79.3 steps/s | — | 39%, 660 MB |
+| both running (~5 min window, ~9 min after launch) | 64.6 steps/s (−18.5%) | 67.6 steps/s | 53%, 863 MB |
+
+Combined throughput: 132 steps/s, against 79 for one run (+67%). Within the stop rule, so both continue. Revised ETAs: E004 around 10:50 and E005 around 11:00 on 12-21 (was 08:30 for E004 alone).
+
+**Side finding (E004 reproducibility).** E004's evals at 50k and 100k steps match E003's exactly (return 448.6 / 774.04, same std, length, distance). With the same seed and config, SB3 SAC on this GPU looks bit-for-bit reproducible, at least that far. This contradicts the E004 note that assumed GPU nondeterminism. I'll confirm with E004's 1M eval against E003's final eval (90%, 5131.56).
+
+**Results.** Pending.
