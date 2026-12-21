@@ -142,3 +142,14 @@ Combined throughput: 132 steps/s, against 79 for one run (+67%). Within the stop
 **Side finding (E004 reproducibility).** E004's evals at 50k and 100k steps match E003's exactly (return 448.6 / 774.04, same std, length, distance). With the same seed and config, SB3 SAC on this GPU looks bit-for-bit reproducible, at least that far. This contradicts the E004 note that assumed GPU nondeterminism. I'll confirm with E004's 1M eval against E003's final eval (90%, 5131.56).
 
 **Results.** Pending.
+
+## 2026-12-20 — Decision D001: move training to GPU-batched simulation (MJX)
+
+**Decision (Michael, 22:54):** "we will almost certainly exclusively use that", meaning MuJoCo MJX, which runs many humanoid copies in parallel on the GPU. Context: Michael wants many runs/environments in parallel. The SB3 setup runs one env per process at ~79 steps/s, with about 1 CPU core and ~40% of the GPU per run, so it tops out around 5–6 parallel runs on this PC.
+
+**Implications.**
+- This changes the outline's stated training stack (SB3 SAC on Windows). The outline and README need updating once MJX feasibility is measured.
+- MJX/JAX GPU runs only on Linux, so it runs inside WSL2 (distro Ubuntu-22.04, Python 3.10.12; the 2080 SUPER is visible there, driver 616.56). The default `Ubuntu` distro has Python 3.14 but no `python3-venv`, and installing it needs sudo.
+- E003–E005 (SB3) become the CPU reference for the nominal task. The Phase 1 baseline has to be re-established on the MJX stack and checked against the same model and evaluation protocol.
+
+**Status.** JAX (CUDA 12) + mujoco + mujoco-mjx install in progress in WSL at `~/telos-mjx` (~5.5 GB downloaded at 22:53). Next: benchmark batched Humanoid physics throughput on the 2080 SUPER.
