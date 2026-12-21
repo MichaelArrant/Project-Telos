@@ -36,3 +36,6 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-20 | E007a | Brax PPO MJX smoke, attempt 1 (capped, no training eval logged) | cuda (WSL) | <1.3M | ~9.2 min (550 s cap) | n/a | EXPERIMENT_LOG E007 |
 | 2026-12-20 | E007 | Brax PPO MJX smoke, 6.55M steps | cuda (WSL) | 6.55M | 322.5 s (incl. ~3.7 min compile) | n/a | `runs/smoke_mjx_ppo_5m/run_summary.json` (gitignored; numbers copied into EXPERIMENT_LOG) |
 | 2026-12-21 | E008 | Brax PPO MJX humanoid, 52.4M steps, seed 0 | cuda (WSL) | 52.4M | 924.4 s (15.4 min) | n/a (11 evals inside) | EXPERIMENT_LOG E008 |
+| 2026-12-21 | E009 | E008 rollouts (5 seeds) + GIF render | cuda (WSL) + cpu | 5k | ~5 min | n/a | EXPERIMENT_LOG E009 |
+| 2026-12-21 | E009 | MJX env step-by-step validation vs Gymnasium | cuda (WSL) | 21 steps | ~3 min (compile) | n/a | `results/mjx/validate_env_rk4.json` |
+| 2026-12-21 | E009 | MJX fixed-seed evals: zero + pretrained SAC | cuda (WSL) | ~10.4k | 440 s + 548 s (mostly compile) | n/a | `results/mjx/eval_mjx_*.json` |
