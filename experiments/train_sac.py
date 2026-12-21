@@ -41,6 +41,7 @@ class FixedSeedEval(BaseCallback):
         (run_dir / "checkpoints").mkdir(parents=True, exist_ok=True)
         (run_dir / "evals").mkdir(exist_ok=True)
         self.csv_path = run_dir / "evals.csv"
+        self.eval_time_s = 0.0
 
     def _on_step(self):
         if self.num_timesteps % self.every == 0:
@@ -49,6 +50,7 @@ class FixedSeedEval(BaseCallback):
 
     def run_eval(self):
         step = self.num_timesteps
+        t_eval = time.perf_counter()
         self.model.save(self.run_dir / "checkpoints" / f"step_{step}.zip")
         res = evaluate(policy_act_fn(self.model), self.seeds)
         (self.run_dir / "evals" / f"step_{step}.json").write_text(json.dumps(res, indent=2))
@@ -67,6 +69,7 @@ class FixedSeedEval(BaseCallback):
             if new:
                 w.writeheader()
             w.writerow(row)
+        self.eval_time_s += time.perf_counter() - t_eval
         print(f"[eval] step {step}: survival {row['survival_rate']:.0%} return {row['return_mean']} "
               f"len {row['length_mean']:.0f} x {row['x_distance_mean']} m "
               f"({row['wall_time_s']:.0f}s elapsed)", flush=True)
@@ -115,7 +118,15 @@ def main():
     if a.steps % a.eval_every:
         cb.run_eval()
     model.save(run_dir / "final_model.zip")
-    print(f"done: {a.steps} steps in {(time.perf_counter() - t0) / 3600:.2f} h", flush=True)
+    wall = time.perf_counter() - t0
+    summary = {"started": config["started"], "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
+               "steps": a.steps, "wall_time_h": round(wall / 3600, 3),
+               "eval_and_checkpoint_time_h": round(cb.eval_time_s / 3600, 3),
+               "training_time_h": round((wall - cb.eval_time_s) / 3600, 3),
+               "env_steps_per_s_overall": round(a.steps / wall, 1),
+               "device": a.device, "cuda_device": config["cuda_device"]}
+    (run_dir / "run_summary.json").write_text(json.dumps(summary, indent=2))
+    print(f"done: {a.steps} steps in {wall / 3600:.2f} h", json.dumps(summary), flush=True)
 
 
 if __name__ == "__main__":
