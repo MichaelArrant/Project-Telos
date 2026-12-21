@@ -111,7 +111,7 @@ def actor_loss_fn(actor, cfg, critic, alpha, obs, eps):
     mean, log_std = nets.actor_forward(actor, obs, cfg.layer_norm)
     a, logp, _ = sample_tanh_gaussian(mean, log_std, eps, cfg.logp_sb3_eps)
     q = reduce_q(nets.critics_forward(critic, obs, a, cfg.layer_norm), "min")  # actor always uses min (SB3)
-    return jnp.mean(alpha * logp - q), (logp, log_std)
+    return jnp.mean(alpha * logp - q), (logp, log_std, a)
 
 
 def polyak(target, online, tau):
@@ -152,7 +152,7 @@ def update_with_noise(cfg: SACConfig, state: TrainState, batch, eps_cur, eps_nex
     critic = optax.apply_updates(state.critic, c_upd)
 
     # 4. actor (uses the updated critic, same noise as step 1)
-    (p_loss, (logp_pi, log_std_pi)), p_grad = jax.value_and_grad(actor_loss_fn, has_aux=True)(
+    (p_loss, (logp_pi, log_std_pi, a_pi)), p_grad = jax.value_and_grad(actor_loss_fn, has_aux=True)(
         state.actor, cfg, critic, alpha, batch["obs"], eps_cur)
     p_upd, actor_opt = opt.update(p_grad, state.actor_opt, state.actor)
     actor = optax.apply_updates(state.actor, p_upd)
@@ -164,6 +164,7 @@ def update_with_noise(cfg: SACConfig, state: TrainState, batch, eps_cur, eps_nex
                      actor_opt=actor_opt, critic_opt=critic_opt, alpha_opt=alpha_opt, step=state.step + 1)
     metrics = {"critic_loss": c_loss, "actor_loss": p_loss, "alpha_loss": a_loss, "alpha": alpha,
                "entropy": -jnp.mean(logp_pi), "log_std_mean": jnp.mean(log_std_pi),
+               "action_sat_frac": jnp.mean(jnp.abs(a_pi) > 0.99),
                "q_mean": jnp.mean(q), "q_min": jnp.min(q), "q_max": jnp.max(q), "target_mean": jnp.mean(y),
                "critic_grad_norm": global_norm(c_grad), "actor_grad_norm": global_norm(p_grad)}
     if return_grads:

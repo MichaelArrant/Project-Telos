@@ -97,12 +97,30 @@ def policy_act_fn(model):
     return lambda obs: model.predict(obs, deterministic=True)[0]
 
 
+def jax_actor_act_fn(pkl_path, action_scale=0.4):
+    """Deterministic action of a Telos JAX SAC actor checkpoint (src/telos_sac), in plain numpy:
+    0.4 * tanh(mean). Same as telos_sac.sac.act(deterministic=True) followed by the env's scaling."""
+    import pickle
+    with open(pkl_path, "rb") as f:
+        p = pickle.load(f)
+    layers = [(np.asarray(l["W"], np.float64), np.asarray(l["b"], np.float64)) for l in p["trunk"]]
+    w_mu, b_mu = np.asarray(p["mu"]["W"], np.float64), np.asarray(p["mu"]["b"], np.float64)
+
+    def act(obs):
+        h = np.asarray(obs, np.float64)
+        for w, b in layers:
+            h = np.maximum(h @ w + b, 0.0)
+        return (action_scale * np.tanh(h @ w_mu + b_mu)).astype(np.float32)
+    return act
+
+
 def main():
     p = argparse.ArgumentParser()
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--model", help="path to an SB3 .zip model")
     g.add_argument("--random", action="store_true", help="uniform random actions (seeded)")
     g.add_argument("--zero", action="store_true", help="all-zero commands")
+    g.add_argument("--jax-actor", help="path to a Telos JAX SAC actor checkpoint (.pkl)")
     p.add_argument("--algo", default="sac", choices=["sac", "ppo"])
     p.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_EVAL_SEEDS)
     p.add_argument("--out", help="write full results JSON here")
@@ -112,6 +130,9 @@ def main():
         from stable_baselines3 import PPO, SAC
         model = {"sac": SAC, "ppo": PPO}[a.algo].load(a.model, device="cpu")
         act_fn, policy = policy_act_fn(model), {"type": a.algo, "model": str(Path(a.model).resolve())}
+    elif a.jax_actor:
+        act_fn, policy = jax_actor_act_fn(a.jax_actor), {"type": "telos_jax_sac",
+                                                         "actor": str(Path(a.jax_actor).resolve())}
     elif a.random:
         rng = np.random.default_rng(0)
         act_fn = lambda obs: rng.uniform(-0.4, 0.4, size=17).astype(np.float32)

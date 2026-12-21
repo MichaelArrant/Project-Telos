@@ -413,3 +413,46 @@ Pass criterion (> −250 within 20k steps on 3/3 seeds) met. −150 is the usual
 - *Development seeds:* Gymnasium reset seeds 1000–1009. Used during training, for checkpoint selection and for all comparisons so far.
 - *Held-out validation seeds:* Gymnasium reset seeds **5000–5049** (50 episodes). Used **only** for the final validation of a candidate configuration, never for selecting checkpoints, hyperparameters or ablations. Every use is logged.
 - In-training MJX evaluation uses its own fixed JAX start keys and is for monitoring only.
+
+## 2026-12-21 — E011: first humanoid smoke test of Telos SAC fails (NaN); GPU determinism flag breaks MJX; throughput
+
+**Setup.** `runs/smoke_hum` (gitignored smoke run): 16 envs, UTD 1, learning_starts 4000, 16k steps. Run with `--xla_gpu_deterministic_ops=true`, which was then the default from E010. The two SB3 runs E004/E005 shared the GPU.
+
+**Symptom.**
+- Every training "episode" ended after 1 step (4000 episodes per 4000 steps).
+- The evaluation returned NaN, length 1, 0% survival.
+- About 113 env steps/s.
+
+**Hypotheses.**
+1. The determinism flag changes the numerics of MJX GPU kernels.
+2. A bug in the new vectorised wrapper or reset.
+3. Policy actions are NaN.
+
+(3) is ruled out: it also happened during the random-action warm-up.
+
+**Test** (`experiments/mjx/diag_det_flag_nan.py`, output `results/sac_validation/diag_det_flag_nan.txt`). The same script ran twice: 4 envs, zero actions, 3 wrapped steps plus one raw `env.step`.
+- Without the flag: finite observations, reward ≈ 5.0, not terminated.
+- With the flag: reward NaN, terminated, NaN torso height, even for the raw single-env step with no wrapper.
+
+So (2) is ruled out and (1) is the cause. Our code did not cause the NaN. The deterministic-ops mode of this XLA/MJX version (jax 0.6.2, mujoco-mjx 3.17.0) breaks MJX physics. We did not look further into which op.
+
+**Fix and decision.** Determinism is now opt-in (`--deterministic-gpu`), on for small tests and off for MJX. **Consequence:** MJX humanoid runs are reproducible statistically (across independent seeds, Michael's criterion 4), not bitwise. Same-seed reruns will differ slightly, as in E010.
+
+**Throughput finding** (`experiments/mjx/bench_sac_env.py`, `results/sac_validation/bench_sac_env_contended.txt`, GPU shared with 2 SB3 runs):
+
+| envs | env step (5 RK4 substeps + obs) | reset | step + reset (wrapper) |
+|---|---|---|---|
+| 16 | 89 ms (180 steps/s) | 5.5 ms | 92 ms (174/s) |
+| 128 | ~120 ms (1,071/s) | 7.1 ms | 120 ms |
+| 512 | 171 ms (2,995/s) | 11.7 ms | 177 ms (2,901/s) |
+
+- An MJX step is latency-bound: about 90 ms regardless of batch size up to about 128 envs.
+- Resetting every env on every step costs only 3–6%, so it was left as is.
+- Compile time is about 110 s for a step, 40 s for a reset and about 150 s for the wrapped step.
+- These numbers are ~2–3x slower than the E006 benchmark. Contention with the SB3 runs is the likely reason; this will be re-measured once they finish.
+
+**Consequence for Stage 2.**
+- With 16 envs (the plan's pilot setting), the env alone limits training to under 200 steps/s, which is no better than SB3.
+- At UTD 1 the learner is limited to ~700–800 updates/s (E010). Throughput is therefore best with ~128–512 envs, where env time per transition is small, at an estimated ~450–650 env steps/s.
+- Using more envs collects more transitions per policy version (more "policy lag" than SB3's 1 env). That is a methodological difference to keep in mind when comparing with SB3.
+- The env count will be set after an uncontended re-measurement.

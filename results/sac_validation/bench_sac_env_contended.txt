@@ -1,0 +1,11 @@
+n=  16 raw step             compile+first  108.3s  per call    88.9 ms  ->      180 env steps/s
+n=  16 reset                compile+first   35.7s  per call     5.5 ms  ->     2894 env steps/s
+n=  16 wrapped step+reset   compile+first  157.3s  per call    92.2 ms  ->      174 env steps/s
+n= 128 raw step             compile+first  109.9s  per call  -184.7 ms  ->     -693 env steps/s
+n= 128 reset                compile+first   40.9s  per call     7.1 ms  ->    17979 env steps/s
+n= 128 wrapped step+reset   compile+first  157.2s  per call   119.5 ms  ->     1071 env steps/s
+n= 512 raw step             compile+first  107.5s  per call   171.0 ms  ->     2995 env steps/s
+n= 512 reset                compile+first   40.7s  per call    11.7 ms  ->    43778 env steps/s
+n= 512 wrapped step+reset   compile+first  145.4s  per call   176.5 ms  ->     2901 env steps/s
+
+[exited with code 0]

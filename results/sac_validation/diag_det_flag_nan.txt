@@ -1,0 +1,12 @@
+flags: None reset obs finite: True z: [1.3979516 1.3920813 1.394998  1.3983836]
+0 rew [4.994729  4.985577  5.0139556 5.0047793] term [0. 0. 0. 0.] next_obs finite True 140.17s
+1 rew [4.994729  4.9855776 5.013956  5.0047793] term [0. 0. 0. 0.] next_obs finite True 122.34s
+2 rew [4.9947295 4.9855776 5.0139565 5.0047793] term [0. 0. 0. 0.] next_obs finite True 0.08s
+raw step reward 4.988169 done 0.0 z 1.3934603
+flags: --xla_gpu_deterministic_ops=true reset obs finite: True z: [1.3979516 1.3920813 1.394998  1.3983836]
+0 rew [nan nan nan nan] term [1. 1. 1. 1.] next_obs finite False 161.47s
+1 rew [nan nan nan nan] term [1. 1. 1. 1.] next_obs finite False 144.68s
+2 rew [nan nan nan nan] term [1. 1. 1. 1.] next_obs finite False 0.14s
+raw step reward nan done 1.0 z nan
+
+[exited with code 0]

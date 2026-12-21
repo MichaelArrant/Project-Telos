@@ -12,9 +12,14 @@ Usage (WSL venv):
 """
 import os
 
-# Bitwise-reproducible GPU runs (E010: without this, same-seed runs drift apart within ~2k
-# updates because some XLA GPU reductions are non-deterministic). Cost on Pendulum: none measured.
-os.environ.setdefault("XLA_FLAGS", "--xla_gpu_deterministic_ops=true")
+import sys  # noqa: E402
+
+# --deterministic-gpu: bitwise-reproducible GPU runs (E010: without it, same-seed runs drift apart
+# within ~2k updates because some XLA GPU reductions are non-deterministic).
+# OFF by default: with this flag MJX humanoid physics returns NaN on the first step (E011),
+# so humanoid runs are reproducible statistically (across seeds), not bitwise.
+if "--deterministic-gpu" in sys.argv:
+    os.environ["XLA_FLAGS"] = (os.environ.get("XLA_FLAGS", "") + " --xla_gpu_deterministic_ops=true").strip()
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 
 import argparse  # noqa: E402
@@ -31,8 +36,13 @@ import jax  # noqa: E402
 import jax.numpy as jnp  # noqa: E402
 import numpy as np  # noqa: E402
 
+# persistent compilation cache: the MJX humanoid graph takes minutes to compile; pay it once per code version
+jax.config.update("jax_compilation_cache_dir", str(Path.home() / ".cache" / "jax_telos"))
+jax.config.update("jax_persistent_cache_min_compile_time_secs", 5.0)
+
 from . import envs as envs_mod  # noqa: E402
 from . import replay  # noqa: E402
+from . import nets  # noqa: E402
 from .sac import SACConfig, act, init_state, update  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -120,24 +130,34 @@ def build(tc: TrainConfig, sc: SACConfig, env):
     eval_reset, eval_step = envs_mod.make_vec(env, tc.eval_episodes)
 
     @jax.jit
-    def evaluate(actor, key):
-        """Deterministic policy, fixed start keys; returns per-episode return, length, terminated."""
+    def evaluate(actor, critic, key):
+        """Deterministic policy, fixed start keys. Per episode: return, length, terminated, summed info
+        terms (reward components, x-velocity), discounted Monte-Carlo return from t=0 and the critic's
+        Q(s0, a0) (min of the twins) for an over/under-estimation check.
+        Caveat: Q is the soft Q of the stochastic policy, the rollout is the deterministic policy."""
         states, obs, t = eval_reset(key)
         n_e = tc.eval_episodes
+        a0 = act(sc, actor, obs, deterministic=True)
+        q0 = nets.critics_forward(critic, obs, a0, sc.layer_norm).min(0)
+        info_keys = [k for k in jax.eval_shape(lambda: jax.vmap(env.step)(states, a0))[4]
+                     if k.startswith("reward_") or k == "x_velocity"]
 
-        def body(c, _):
-            states, obs, alive, ret, length, term = c
+        def body(c, i):
+            states, obs, alive, ret, disc, length, term, sums = c
             a = act(sc, actor, obs, deterministic=True)
-            states2, obs2, r, terminated, _ = jax.vmap(env.step)(states, a)
+            states2, obs2, r, terminated, info = jax.vmap(env.step)(states, a)
             ret = ret + alive * r
+            disc = disc + alive * r * sc.gamma ** i
             length = length + alive
+            sums = {k: sums[k] + alive * info[k] for k in info_keys}
             term = jnp.maximum(term, alive * terminated)
             alive = alive * (1.0 - terminated)
-            return (states2, obs2, alive, ret, length, term), None
+            return (states2, obs2, alive, ret, disc, length, term, sums), None
 
-        init = (states, obs, jnp.ones(n_e), jnp.zeros(n_e), jnp.zeros(n_e), jnp.zeros(n_e))
-        (_, _, _, ret, length, term), _ = jax.lax.scan(body, init, None, length=env.max_steps)
-        return ret, length, term
+        z = jnp.zeros(n_e)
+        init = (states, obs, jnp.ones(n_e), z, z, z, z, {k: z for k in info_keys})
+        (_, _, _, ret, disc, length, term, sums), _ = jax.lax.scan(body, init, jnp.arange(env.max_steps))
+        return {"ret": ret, "len": length, "term": term, "mc0": disc, "q0": q0, **sums}
 
     return reset_fn, chunk, evaluate, grad_steps
 
@@ -198,12 +218,20 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
         if env_steps >= next_eval or env_steps >= tc.total_steps:
             next_eval += tc.eval_every
             te = time.time()
-            ret, length, term = jax.device_get(evaluate(carry[0].actor, eval_key))
+            ev = jax.device_get(evaluate(carry[0].actor, carry[0].critic, eval_key))
             eval_s += time.time() - te
+            ret, length, term = ev["ret"], ev["len"], ev["term"]
             erow = {"env_steps": env_steps, "wall_s": round(time.time() - t_start, 2),
                     "return_mean": float(ret.mean()), "return_std": float(ret.std()),
                     "length_mean": float(length.mean()), "survival_rate": float(1 - term.mean()),
-                    "alpha": m.get("alpha"), "entropy": m.get("entropy"), "q_mean": m.get("q_mean")}
+                    "q0_mean": float(ev["q0"].mean()), "mc0_mean": float(ev["mc0"].mean()),
+                    "alpha": m.get("alpha"), "entropy": m.get("entropy"), "q_mean": m.get("q_mean"),
+                    "action_sat_frac": m.get("action_sat_frac")}
+            if "x_velocity" in ev:
+                erow["speed_mean"] = float((ev["x_velocity"] / np.maximum(length, 1)).mean())
+            for k in sorted(ev):
+                if k.startswith("reward_"):
+                    erow[k] = float(ev[k].mean())
             if eval_w is None:
                 eval_w = csv.DictWriter(eval_f, fieldnames=list(erow))
                 eval_w.writeheader()
@@ -246,6 +274,7 @@ def main():
     p.add_argument("--layer-norm", action="store_true")
     p.add_argument("--target-reduce", default="min")
     p.add_argument("--logp-sb3-eps", type=float, default=1e-6)
+    p.add_argument("--deterministic-gpu", action="store_true", help="see top of file (handled before jax import)")
     a = p.parse_args()
     vals = {f: getattr(a, f) for f in TrainConfig.__dataclass_fields__}
     vals["checkpoint"] = str(vals["checkpoint"]).lower() not in ("false", "0", "no")

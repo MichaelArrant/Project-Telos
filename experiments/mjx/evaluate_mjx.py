@@ -28,6 +28,9 @@ from mujoco import mjx
 sys.path.insert(0, str(Path(__file__).parent))
 from telos_humanoid_mjx import TelosHumanoidV5  # noqa: E402
 
+jax.config.update("jax_compilation_cache_dir", str(Path.home() / ".cache" / "jax_telos"))
+jax.config.update("jax_persistent_cache_min_compile_time_secs", 5.0)
+
 DEFAULT_EVAL_SEEDS = list(range(1000, 1010))
 REWARD_KEYS = ("reward_survive", "reward_forward", "reward_ctrl", "reward_contact")
 MAX_STEPS = 1000
@@ -50,6 +53,20 @@ def sb3_policy(npz):
         h = jax.nn.relu(w["latent_pi.0.weight"] @ obs + w["latent_pi.0.bias"])
         h = jax.nn.relu(w["latent_pi.2.weight"] @ h + w["latent_pi.2.bias"])
         return 0.4 * jnp.tanh(w["mu.weight"] @ h + w["mu.bias"])
+    return act
+
+
+def jax_actor_policy(pkl):
+    """Telos JAX SAC actor checkpoint (src/telos_sac): deterministic 0.4 * tanh(mean)."""
+    import pickle
+    with open(pkl, "rb") as f:
+        p = jax.tree.map(jnp.asarray, pickle.load(f))
+
+    def act(obs):
+        h = obs
+        for layer in p["trunk"]:
+            h = jax.nn.relu(h @ layer["W"] + layer["b"])
+        return 0.4 * jnp.tanh(h @ p["mu"]["W"] + p["mu"]["b"])
     return act
 
 
@@ -115,13 +132,18 @@ def main():
     g.add_argument("--sb3-npz")
     g.add_argument("--random", action="store_true")
     g.add_argument("--zero", action="store_true")
+    g.add_argument("--jax-actor", help="Telos JAX SAC actor checkpoint (.pkl)")
+    p.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_EVAL_SEEDS,
+                   help="Gymnasium reset seeds for start states (held-out validation: 5000-5049, see D003)")
     p.add_argument("--integrator", default="rk4", choices=["rk4", "euler"])
     p.add_argument("--iterations", type=int, default=4)
     p.add_argument("--out")
     a = p.parse_args()
 
     env = TelosHumanoidV5(integrator=a.integrator, iterations=a.iterations, ls_iterations=2 * a.iterations)
-    if a.sb3_npz:
+    if a.jax_actor:
+        act_fn, policy = jax_actor_policy(a.jax_actor), {"type": "telos_jax_sac", "file": a.jax_actor}
+    elif a.sb3_npz:
         act_fn, policy = sb3_policy(a.sb3_npz), {"type": "sb3_sac_npz", "file": a.sb3_npz}
     elif a.random:
         # per-step random actions via a hash of the observation is overkill; use a fixed
@@ -134,8 +156,8 @@ def main():
         act_fn, policy = (lambda obs: jnp.zeros(17)), {"type": "zero"}
 
     t0 = time.perf_counter()
-    eps = evaluate(env, act_fn)
-    res = {"policy": policy, "simulator": "MJX", "env_config": env.config, "eval_seeds": DEFAULT_EVAL_SEEDS,
+    eps = evaluate(env, act_fn, a.seeds)
+    res = {"policy": policy, "simulator": "MJX", "env_config": env.config, "eval_seeds": a.seeds,
            "start_states": "Gymnasium Humanoid-v5 reset(seed)", "deterministic": True,
            "wall_time_s": time.perf_counter() - t0, "jax": jax.__version__, "mujoco": mujoco.__version__,
            "episodes": eps, "summary": summarize(eps)}
