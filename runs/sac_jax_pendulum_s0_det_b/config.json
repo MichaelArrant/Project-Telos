@@ -1,0 +1,43 @@
+{
+  "train": {
+    "env": "pendulum",
+    "run_name": "sac_jax_pendulum_s0_det_b",
+    "seed": 0,
+    "num_envs": 1,
+    "total_steps": 20000,
+    "learning_starts": 100,
+    "utd": 1.0,
+    "buffer_size": 100000,
+    "chunk_vec_steps": 250,
+    "eval_every": 2000,
+    "eval_episodes": 10,
+    "checkpoint": false,
+    "runs_dir": "runs"
+  },
+  "sac": {
+    "obs_dim": 3,
+    "act_dim": 1,
+    "hidden": [
+      256,
+      256
+    ],
+    "gamma": 0.99,
+    "tau": 0.005,
+    "lr": 0.0003,
+    "batch_size": 256,
+    "init_alpha": 1.0,
+    "target_entropy": null,
+    "layer_norm": false,
+    "target_reduce": "min",
+    "logp_sb3_eps": 1e-06,
+    "h_target_resolved": -1.0
+  },
+  "grad_steps_per_vec_step": 1,
+  "versions": {
+    "jax": "0.6.2",
+    "python": "3.10.12"
+  },
+  "device": "cuda:0",
+  "git_commit": "f906a97",
+  "started": "2026-12-21 09:37:04"
+}

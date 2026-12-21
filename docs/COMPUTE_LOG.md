@@ -40,3 +40,5 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-21 | E009 | MJX env step-by-step validation vs Gymnasium | cuda (WSL) | 21 steps | ~3 min (compile) | n/a | `results/mjx/validate_env_rk4.json` |
 | 2026-12-21 | E009 | MJX fixed-seed evals: zero + pretrained SAC | cuda (WSL) | ~10.4k | 440 s + 548 s (mostly compile) | n/a | `results/mjx/eval_mjx_*.json` |
 | 2026-12-21 | R001 | Progress report PDF (figures + reportlab) | cpu | - | ~1 min | n/a | `reports/Telos_progress_report.pdf` |
+| 2026-12-21 | E010 | JAX SAC unit tests (x3) + SB3 reference comparison (x3) | cpu (WSL + Windows) | - | ~8 min | n/a | `results/sac_validation/sb3_reference_comparison.json` |
+| 2026-12-21 | E010 | JAX SAC Pendulum sanity: 3 seeds + 3 determinism repeats + smoke | cuda (WSL, shared with E004/E005) | 7 x 20k + 2k | ~5 min | n/a | `results/sac_validation/pendulum_sanity.json` |

@@ -316,3 +316,81 @@ Installed in WSL venv for validation: gymnasium 1.4.0, imageio (pinned to keep j
 **Correction to the record.** E007/E008 used PPO because it is Brax's standard massively-parallel trainer and the quickest way to test MJX. That was my choice, made as an infrastructure smoke test, not a methodological decision. D001 (move training to MJX) still stands; the algorithm on MJX is now SAC.
 
 **Reference to study.** Seo, Sferrazza et al., "Learning Sim-to-Real Humanoid Locomotion in 15 Minutes", arXiv:2512.01996 (FastSAC). Stated changes vs standard SAC: average (not min) of the two target Qs; C51 distributional critic; LayerNorm; observation normalization; max pre-tanh std 1.0; initial α 0.001 with auto-tuning; target entropy 0 (locomotion); Adam lr 3e-4, weight decay 0.001, β2 0.95; γ 0.97; batch up to 8k; many parallel envs and several updates per sim step. The paper has no full hyperparameter table and gives ablation results only as figures. Code: github.com/amazon-far/holosoma.
+
+## 2026-12-21 — E010: Telos SAC in JAX, Stage 0–1 (implementation and verification, no long training)
+
+**Context.** Michael approved (15:23 UTC) our own JAX SAC on the validated MJX Humanoid-v5, built up incrementally. Plan: `docs/plans/2026-12-21_jax_sac_plan.md`. This entry covers Stages 0–1 only. No humanoid training was run.
+
+**Code.** `src/telos_sac/`:
+- `nets.py`: plain-JAX MLPs, PyTorch-default init, SB3 actor layout, log-std clipped to [-20, 2].
+- `distributions.py`: tanh-Gaussian with reparameterisation and the log-det correction.
+- `replay.py`: GPU ring buffer that stores terminated and truncated separately.
+- `sac.py`: losses and one update in SB3's exact order.
+- `envs.py`: Pendulum in JAX; Humanoid adapter with ±0.4 action scaling; vectorised time limit plus an auto-reset that keeps the true next observation.
+- `train.py`: jitted lax.scan chunks, CSV logging of α, entropy, losses, Q stats and grad norms, deterministic eval.
+
+**Design decision (documented, not yet reviewed by Michael): truncation handling.** Brax's AutoResetWrapper overwrites a finished episode's observation with the reset observation, and Brax SAC therefore drops time-limit transitions from the critic loss. Our wrapper stores the real next observation, so time-limit transitions bootstrap correctly (as SB3 does with `handle_timeout_termination`).
+
+### Verification 1: 19 unit tests (`tests/test_sac_math.py`, float64, CPU), all pass
+
+They cover:
+- The stable tanh correction equals log(1 − tanh²u) to 1e-9 and stays finite at |u| = 30.
+- The squashed density integrates to 1 within 1e-6 for 4 (mean, log-std) pairs.
+- Log-prob matches the scipy change-of-variables formula to 1e-8.
+- Reparameterisation gradients match central finite differences.
+- A hand-worked Bellman target for 3 transitions is exact to 1e-10: a normal one, a terminated one (no bootstrap) and a truncated one (bootstraps).
+- The "mean" target hook.
+- The temperature gradient equals the analytic −(log π + H̄), and α rises when entropy < target and falls when above.
+- Polyak after 200 steps matches the closed form to 1e-12.
+- Replay wrap-around and flags; sampling never touches empty slots and is uniform (χ² p > 0.01).
+- Time-limit truncation stores the true next observation while the carried state is reset.
+- A whole update is deterministic.
+
+### Verification 2: line-by-line against SB3's own SAC update (`tests/reference/`)
+
+**Method.**
+- One case at Humanoid size: obs 348, act 17, 256×256 networks, batch 256, 3 consecutive updates.
+- The same initial weights, batches and reparameterisation noise are loaded into a real SB3 `SAC` model.
+- SB3 runs `SAC.train()`'s steps with its own networks, distribution class, optimizers and `polyak_update`. The only change is that the noise is fixed instead of drawn.
+- Losses, α, critic targets, all first-update gradients and all parameters after 3 updates are compared. Output: `results/sac_validation/sb3_reference_comparison.json`.
+
+**First result: FAIL.** Critic targets differed by 6.9e-5 relative and actor gradients by 2.6e-4. 30% of actor parameters after 3 Adam steps differed by more than 1e-6 (max 1.0e-3).
+
+**Failure analysis.**
+- *Hypothesis 1: a bug in our actor loss or log-prob.* Tested by switching only the tanh correction to SB3's formula. Actor gradients then match to 5.0e-6, the actor loss matches exactly and the critic target to 1.5e-5.
+- *Cause: a real difference in the objective, not a bug.* SB3 computes the correction as log(1 − a² + 1e-6). We use the exact form. They agree for unsaturated actions, but SB3's epsilon bounds the correction at log(1e-6) = −13.8 per dimension. A saturated action (|a| → 1) therefore gets a bounded log-prob in SB3, while the exact form keeps growing (≈ 2|u|). So SB3 penalises action saturation less through the entropy term.
+- *Remaining parameter differences* (1 element in 65k, max 1.1e-5) come from Adam: it divides by √v + 1e-8, so elements whose gradient is ~1e-8 turn float32 rounding into steps of up to lr. This is expected.
+
+**Fix and decision.**
+- `SACConfig.logp_sb3_eps` added. The default is 1e-6 (SB3's form) so that the vanilla baseline is equation-for-equation SB3, which removes one confound from the GPU-vs-SB3 comparison. The exact form (0) is kept as a candidate ablation, since the humanoid saturates actions often (±0.4 limits). **Flagged for Michael.**
+- New pass criteria: values and gradients < 2e-5 relative; ≥ 99.9% of parameters within 1e-6 after 3 updates; none further than 3·lr.
+
+**Result: PASS.**
+- Gradients 5.0e-6, 2.1e-6, 0 and 1.5e-5 for actor, critic, α and target.
+- Losses 8.5e-6.
+- Actor parameters 99.999% within 1e-6.
+- Critic, target and log α parameters 100%.
+
+### Verification 3: whole agent on Pendulum (JAX copy of Gymnasium Pendulum-v1)
+
+SB3-default settings: 1 env, learning_starts 100, 20k steps, eval every 2k steps on 10 fixed starts.
+
+| seed | first eval > −250 | final eval return | wall time |
+|---|---|---|---|
+| 0 | 4k steps | −148.7 | 37.8 s |
+| 1 | 4k | −148.3 | 36.6 s |
+| 2 | 4k | −156.0 | 37.0 s |
+
+Pass criterion (> −250 within 20k steps on 3/3 seeds) met. −150 is the usual solved level for SAC on Pendulum. α falls from 1 to about 0.04–0.06 as expected for a 1-D action (target entropy −1). Throughput is about 700–850 updates/s at batch 256 with the GPU shared with the two SB3 runs. Results: `results/sac_validation/pendulum_sanity.json`.
+
+### Odd result: same seed is not reproducible on GPU
+
+**Symptom.** Re-running seed 0 gives an eval return of −1061.1 instead of −1059.0 at 2k steps, and the runs drift further apart afterwards (`runs/sac_jax_pendulum_s0_repeat`).
+
+**Hypothesis.** Non-deterministic XLA GPU reductions (atomics), not RNG, because all randomness is explicit `jax.random`.
+
+**Test.** Two runs with `XLA_FLAGS=--xla_gpu_deterministic_ops=true` give identical eval CSVs (`_det_a`, `_det_b`) at the same speed (34.6 s vs 37.8 s).
+
+**Fix.** `train.py` now sets that flag by default and records it in `config.json`. Note that the flag also changed the trajectory relative to the non-deterministic runs (final −144.3), which is expected.
+
+**Compute.** Unit tests ~25 s ×3 (CPU). SB3 reference ~2 min. Pendulum runs 7 × ~37 s on GPU. Total ~10 min.

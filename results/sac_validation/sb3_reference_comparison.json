@@ -1,0 +1,109 @@
+{
+ "criteria": {
+  "rel_values": 2e-05,
+  "abs_params": 1e-06,
+  "frac_params": 0.999,
+  "max_param": 0.0009
+ },
+ "pass": true,
+ "sb3_compatible": {
+  "groups": {
+   "grad.actor": {
+    "max_rel": 5.009364196026145e-06,
+    "worst": "grad.actor.trunk.0.W"
+   },
+   "grad.alpha": {
+    "max_rel": 0.0,
+    "worst": "grad.alpha"
+   },
+   "grad.critic": {
+    "max_rel": 2.138709474927381e-06,
+    "worst": "grad.critic.1.0.W"
+   },
+   "grad.target_y": {
+    "max_rel": 1.5355638827161303e-05,
+    "worst": "grad.target_y"
+   },
+   "losses": {
+    "max_rel": 8.496578913190453e-06,
+    "worst": "u2.alpha_loss"
+   }
+  },
+  "params": {
+   "final.actor": {
+    "n": 163874,
+    "n_close": 163872,
+    "max_abs": 1.111254096031189e-05,
+    "frac_close": 0.9999877955014218
+   },
+   "final.critic": {
+    "n": 319490,
+    "n_close": 319490,
+    "max_abs": 4.805624485015869e-07,
+    "frac_close": 1.0
+   },
+   "final.critic_target": {
+    "n": 319490,
+    "n_close": 319490,
+    "max_abs": 7.450580596923828e-09,
+    "frac_close": 1.0
+   },
+   "final.log_alpha": {
+    "n": 1,
+    "n_close": 1,
+    "max_abs": 6.111804395914078e-09,
+    "frac_close": 1.0
+   }
+  }
+ },
+ "exact_logprob": {
+  "groups": {
+   "grad.actor": {
+    "max_rel": 0.00026052377175362447,
+    "worst": "grad.actor.trunk.0.W"
+   },
+   "grad.alpha": {
+    "max_rel": 3.3294503335701546e-06,
+    "worst": "grad.alpha"
+   },
+   "grad.critic": {
+    "max_rel": 1.2387849685943013e-05,
+    "worst": "grad.critic.1.0.W"
+   },
+   "grad.target_y": {
+    "max_rel": 6.892182078237516e-05,
+    "worst": "grad.target_y"
+   },
+   "losses": {
+    "max_rel": 1.0879050389449605e-05,
+    "worst": "u0.critic_loss"
+   }
+  },
+  "params": {
+   "final.actor": {
+    "n": 163874,
+    "n_close": 115397,
+    "max_abs": 0.0010370612144470215,
+    "frac_close": 0.704181261212883
+   },
+   "final.critic": {
+    "n": 319490,
+    "n_close": 319485,
+    "max_abs": 1.5525147318840027e-06,
+    "frac_close": 0.9999843500579048
+   },
+   "final.critic_target": {
+    "n": 319490,
+    "n_close": 319490,
+    "max_abs": 2.3166649043560028e-08,
+    "frac_close": 1.0
+   },
+   "final.log_alpha": {
+    "n": 1,
+    "n_close": 1,
+    "max_abs": 6.111804395914078e-09,
+    "frac_close": 1.0
+   }
+  }
+ }
+}

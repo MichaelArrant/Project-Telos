@@ -15,3 +15,6 @@ Thumbs.db
 runs/*/checkpoints/
 runs/smoke*/
 .venv-report/
+runs/*/final_state.pkl
+tests/reference/out/
+__pycache__/
