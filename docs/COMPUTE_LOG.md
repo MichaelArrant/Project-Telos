@@ -12,3 +12,17 @@ Append-only ledger of compute time for every Telos job (one row per job, oldest 
 | 2026-12-20 | E004 | sac_nominal_s0_3m, 3M steps | cuda | 3.0M | running, started 21:51:58 | | `runs/sac_nominal_s0_3m/run_summary.json` |
 
 **Cumulative Telos compute (finished jobs):** ~3.55 h of training plus ~1 min of evaluations.
+
+### 2026-12-20 — Revised estimate for the "pre" row (SAC device benchmark)
+
+The benchmark's wall time was never recorded. This estimate is rebuilt from its measured throughput and replaces the earlier "~5 min" guess. Each run was 6,000 steps: 1,000 random warm-up steps (well under 1 s at ~2,900 random steps/s) plus 5,000 training steps at the measured rate.
+
+| config | device | training rate | 5,000 training steps |
+|---|---|---|---|
+| 256x256 / batch 256 | cpu | 60.6 steps/s | 82.5 s |
+| 256x256 / batch 256 | cuda | 69.0 steps/s | 72.5 s |
+| 512x512 / batch 512 | cpu | 27.4 steps/s | 182.5 s |
+| 512x512 / batch 512 | cuda | 61.3 steps/s | 81.6 s |
+| **sum** | | | **419 s (7.0 min)** |
+
+Process startup (Python, torch and CUDA import and init, env creation) is about 5–10 s per run, roughly 20–40 s for four runs. **Revised estimate: ~7.5 min (range 7.3–7.7 min) for the four recorded runs.** That is a lower bound: if any configuration was run more than once (reruns aren't recorded), the true total is higher. Updated cumulative Telos compute (finished jobs): ~3.68 h.
