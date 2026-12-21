@@ -6,7 +6,7 @@ jax.config.update("jax_compilation_cache_dir", str(Path.home() / ".cache" / "jax
 jax.config.update("jax_persistent_cache_min_compile_time_secs", 5.0)
 from telos_sac import envs
 env = envs.MJXHumanoid()
-for n in (16, 128, 512):
+for n in (128, 256, 512, 1024):
     reset_fn, step_fn = envs.make_vec(env, n)
     v_reset = jax.jit(jax.vmap(env.reset)); v_step = jax.jit(jax.vmap(env.step))
     st = jax.jit(step_fn)
