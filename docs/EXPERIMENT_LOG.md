@@ -196,3 +196,30 @@ The RL Baselines3 Zoo benchmark (`benchmark.md` in DLR-RM/rl-baselines3-zoo) rep
 For comparison: SB3 SAC trains at ~79 env steps/s (E003), and raw CPU stepping of Humanoid-v5 is ~2,900 env steps/s per core. GPU physics at 8,192 copies is ~6x one CPU core's raw stepping, but ~230x the current *training* throughput. Training-loop throughput on MJX is measured separately (E007). Open option: a reduced contact set (feet–floor only, like Brax) could allow 1 iteration and ~2–3x more throughput, but it changes the dynamics and would need its own validation.
 
 **Compute.** Install ~30 min (network). Benchmarks + diagnostics ~10 min of GPU time.
+
+## 2026-12-20 — E007: MJX + Brax PPO training smoke test
+
+**Why.** Check the full GPU training loop end to end on this PC and measure training throughput, not just physics throughput. Not a baseline: different algorithm (PPO) and Brax's own humanoid model and reward, so the numbers aren't comparable to the SB3 runs.
+
+**Script.** `experiments/mjx/train_brax_ppo_smoke.py`: Brax `humanoid` env with `backend="mjx"`, PPO with the Brax humanoid example hyperparameters (2048 envs, batch 1024, 32 minibatches, unroll 10, 8 updates/batch, discount 0.97, lr 3e-4, entropy 1e-3, reward scaling 0.1, observation normalization). Env dt 0.015 s. `XLA_PYTHON_CLIENT_MEM_FRACTION=.6` so the SB3 runs keep GPU memory. The SB3 runs E004/E005 were training on the same GPU throughout.
+
+**Attempt 1 (`runs/smoke_mjx_ppo_tiny`, 1M steps, 3 evals, 550 s cap).** Only the step-0 eval (at 108 s) was logged before the cap. The tool call was interrupted by Michael midway; the process kept running and hit its cap. Why no training eval appeared within ~550 s while attempt 2 reached its first one at 226 s is **unexplained**. Candidates: a different `num_evals` changes the jitted training-epoch length and compile, or more GPU contention at the time. Not investigated further, because attempt 2 superseded it. Noted so it isn't forgotten if slow starts recur.
+
+**Attempt 2 (`runs/smoke_mjx_ppo_5m`, 5M requested → 6.55M actual, Brax rounds up to whole epochs).** Completed, exit 0, wall 322.5 s (23:26–23:31).
+
+| env steps | wall | eval return | episode length |
+|---|---|---|---|
+| 0 | 107 s | 85 | 17 |
+| 1.31M | 226 s | 359 | 71 |
+| 2.62M | 250 s | 484 | 93 |
+| 3.93M | 273 s | 576 | 111 |
+| 5.24M | 297 s | 692 | 129 |
+| 6.55M | 321 s | 884 | 161 |
+
+**Throughput.** Steady state ≈ 1.31M steps per ~23.7 s ≈ **55,000 env steps/s of PPO training**, about 700x SB3 SAC's 79 steps/s. Overall 15.5k steps/s including ~3.7 min of startup/JIT compile. The compile overhead is fixed per run, so it matters less for longer runs. Brax's humanoid trains faster than the stock-model physics benchmark (E006, 18k/s at 8192 copies) because Brax's model uses a reduced contact set and fewer solver iterations.
+
+**Learning.** Return and episode length rising steadily. Not yet walking: at 6.55M steps episodes last 161 steps (falls within ~2.4 s). Brax humanoid PPO typically needs tens of millions of steps, which here means minutes, not hours. Note: Brax's `episode_x_velocity` metric is summed over the episode, not a speed. Per-step mean ≈ 71.7 / 161 ≈ 0.45 m/s.
+
+**Odd result / caveat.** Brax prints a warning that its environments are no longer actively maintained, and points to MuJoCo Playground. For the real MJX baseline, use either our own MJX env wrapping the stock Humanoid-v5 model (comparable with the SB3 runs) or a Playground env. Don't build on Brax's `envs`.
+
+**Compute.** 322.5 s (attempt 2) + ~9 min (attempt 1, capped).
