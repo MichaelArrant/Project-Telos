@@ -1,0 +1,11 @@
+{
+  "started": "2026-12-20 21:52:02",
+  "finished": "2026-12-21 11:16:23",
+  "steps": 3000000,
+  "wall_time_h": 13.406,
+  "eval_and_checkpoint_time_h": 0.267,
+  "training_time_h": 13.139,
+  "env_steps_per_s_overall": 62.2,
+  "device": "cuda",
+  "cuda_device": "NVIDIA GeForce RTX 2080 SUPER"
+}

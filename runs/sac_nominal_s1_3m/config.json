@@ -1,0 +1,50 @@
+{
+  "args": {
+    "run_name": "sac_nominal_s1_3m",
+    "seed": 1,
+    "steps": 3000000,
+    "learning_starts": 10000,
+    "eval_every": 50000,
+    "device": "cuda"
+  },
+  "env_id": "Humanoid-v5",
+  "actuation": "nominal (ideal)",
+  "sac_hyperparameters": {
+    "learning_rate": 0.0003,
+    "buffer_size": 1000000,
+    "learning_starts": 10000,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": "TrainFreq(frequency=1, unit=<TrainFrequencyUnit.STEP: 'step'>)",
+    "gradient_steps": 1,
+    "ent_coef": "auto",
+    "target_entropy": -17.0,
+    "use_sde": false,
+    "net_arch": "[256, 256]"
+  },
+  "eval_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "cuda_device": "NVIDIA GeForce RTX 2080 SUPER",
+  "env": {
+    "python": "3.11.2",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.2.0",
+    "stable_baselines3": "2.9.2",
+    "torch": "2.16.0+cu132",
+    "numpy": "2.4.6",
+    "git_commit": "fdd22ab"
+  },
+  "started": "2026-12-20 22:25:39"
+}

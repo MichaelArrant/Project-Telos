@@ -1,0 +1,196 @@
+{
+  "episodes": [
+    {
+      "seed": 1000,
+      "return": 5327.358693467391,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 7.771096672057078,
+      "mean_x_speed_mps": 0.5180731114704719,
+      "reward_survive": 5000.0,
+      "reward_forward": 648.7092783577738,
+      "reward_ctrl": -144.13794003386147,
+      "reward_contact": -177.2126448565192
+    },
+    {
+      "seed": 1001,
+      "return": 748.9159871699475,
+      "length": 148,
+      "survived": false,
+      "terminated": true,
+      "fall_time_s": 2.2199999999999998,
+      "x_distance_m": 0.8950080665188631,
+      "mean_x_speed_mps": 0.40315678672020866,
+      "reward_survive": 735.0,
+      "reward_forward": 61.0380041219927,
+      "reward_ctrl": -23.57309063580733,
+      "reward_contact": -23.548926316237793
+    },
+    {
+      "seed": 1002,
+      "return": 5003.364098637466,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 3.113860821480729,
+      "mean_x_speed_mps": 0.2075907214320486,
+      "reward_survive": 5000.0,
+      "reward_forward": 259.6190015672314,
+      "reward_ctrl": -138.65423721532852,
+      "reward_contact": -117.60066571443716
+    },
+    {
+      "seed": 1003,
+      "return": 5152.146374914211,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 5.253692936664918,
+      "mean_x_speed_mps": 0.3502461957776612,
+      "reward_survive": 5000.0,
+      "reward_forward": 439.0434574745092,
+      "reward_ctrl": -138.28081290157925,
+      "reward_contact": -148.6162696587077
+    },
+    {
+      "seed": 1004,
+      "return": 5278.230795591964,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 6.726692767231978,
+      "mean_x_speed_mps": 0.44844618448213186,
+      "reward_survive": 5000.0,
+      "reward_forward": 560.7573327372336,
+      "reward_ctrl": -137.14660280682006,
+      "reward_contact": -145.37993433845293
+    },
+    {
+      "seed": 1005,
+      "return": 5335.498921695348,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 7.848508709509201,
+      "mean_x_speed_mps": 0.5232339139672801,
+      "reward_survive": 5000.0,
+      "reward_forward": 655.3591592394949,
+      "reward_ctrl": -148.97369253280814,
+      "reward_contact": -170.88654501134684
+    },
+    {
+      "seed": 1006,
+      "return": 5317.149179231853,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 7.610147470924077,
+      "mean_x_speed_mps": 0.5073431647282718,
+      "reward_survive": 5000.0,
+      "reward_forward": 634.3444357473628,
+      "reward_ctrl": -145.24245083346494,
+      "reward_contact": -171.9528056820514
+    },
+    {
+      "seed": 1007,
+      "return": 5275.021608671282,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 6.935378194274001,
+      "mean_x_speed_mps": 0.46235854628493345,
+      "reward_survive": 5000.0,
+      "reward_forward": 581.1828438139022,
+      "reward_ctrl": -144.054174455423,
+      "reward_contact": -162.10706068719816
+    },
+    {
+      "seed": 1008,
+      "return": 5306.456324981612,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 7.46408283696602,
+      "mean_x_speed_mps": 0.4976055224644014,
+      "reward_survive": 5000.0,
+      "reward_forward": 621.6395575200537,
+      "reward_ctrl": -140.6981227087011,
+      "reward_contact": -174.4851098297355
+    },
+    {
+      "seed": 1009,
+      "return": 5319.403181449951,
+      "length": 1000,
+      "survived": true,
+      "terminated": false,
+      "fall_time_s": null,
+      "x_distance_m": 7.4934206174200835,
+      "mean_x_speed_mps": 0.49956137449467225,
+      "reward_survive": 5000.0,
+      "reward_forward": 624.2205785669545,
+      "reward_ctrl": -142.1645207241749,
+      "reward_contact": -162.65287639282735
+    }
+  ],
+  "summary": {
+    "n_episodes": 10,
+    "survival_rate": 0.9,
+    "return": {
+      "mean": 4806.354516581103,
+      "std": 1356.067083998479,
+      "min": 748.9159871699475,
+      "max": 5335.498921695348
+    },
+    "length": {
+      "mean": 914.8,
+      "std": 255.6,
+      "min": 148.0,
+      "max": 1000.0
+    },
+    "x_distance_m": {
+      "mean": 6.111188909304695,
+      "std": 2.2304100000511604,
+      "min": 0.8950080665188631,
+      "max": 7.848508709509201
+    },
+    "mean_x_speed_mps": {
+      "mean": 0.44176155218220814,
+      "std": 0.09401691497795317,
+      "min": 0.2075907214320486,
+      "max": 0.5232339139672801
+    },
+    "reward_survive": {
+      "mean": 4573.5,
+      "std": 1279.5,
+      "min": 735.0,
+      "max": 5000.0
+    },
+    "reward_forward": {
+      "mean": 508.59136491465085,
+      "std": 189.27668365338664,
+      "min": 61.0380041219927,
+      "max": 655.3591592394949
+    },
+    "reward_ctrl": {
+      "mean": -130.29256448479686,
+      "std": 35.73868015261475,
+      "min": -148.97369253280814,
+      "max": -23.57309063580733
+    },
+    "reward_contact": {
+      "mean": -145.44428384875135,
+      "std": 44.06835985213506,
+      "min": -177.2126448565192,
+      "max": -23.548926316237793
+    }
+  }
+}

@@ -456,3 +456,29 @@ So (2) is ruled out and (1) is the cause. Our code did not cause the NaN. The de
 - At UTD 1 the learner is limited to ~700–800 updates/s (E010). Throughput is therefore best with ~128–512 envs, where env time per transition is small, at an estimated ~450–650 env steps/s.
 - Using more envs collects more transitions per policy version (more "policy lag" than SB3's 1 env). That is a methodological difference to keep in mind when comparing with SB3.
 - The env count will be set after an uncontended re-measurement.
+
+## 2026-12-21 — E004 / E005 results: SB3 SAC 3M steps, seeds 0 and 1 (CPU MuJoCo, stock hyperparameters)
+
+**Finished.** Seed 0 at 11:16, seed 1 at 11:49 local (CST). Both took 13.4 h wall time (62.2 env steps/s overall), running in parallel on the shared GPU for the networks. Eval plus checkpoints took 0.27 h of that.
+
+**Final checkpoint (3M), 10 dev seeds 1000–1009, deterministic:**
+
+| seed | survival | return | speed | distance |
+|---|---|---|---|---|
+| 0 | 100% | 6,081 ± 28 | 1.16 m/s | 17.3 m |
+| 1 | 100% | 6,442 ± 32 | 1.46 m/s | 21.9 m |
+
+- **Phase 1 criteria 1 (survival) and 2 (≥ 1 m/s) are met by both seeds at 3M.** Criteria 3–5 (video, held-out seeds, the other simulator) have not been checked yet.
+- **First checkpoint meeting criteria 1 and 2:** 1.65M for both seeds.
+- **Checkpoint-to-checkpoint variability (odd result).** Over the last 10 evaluations (2.55–3M):
+  - Seed 0: 8 of 10 pass; speed ranges 0.69–1.67 m/s; survival drops as low as 50%.
+  - Seed 1: 9 of 10 pass; speed 1.36–1.71 m/s; survival as low as 70%.
+  - So the policy keeps changing noticeably between 50k-step checkpoints, and a single checkpoint is a noisy pick. Likely causes: the constant learning rate of 3e-4 with no averaging, and the critic still adapting (critic loss is still about 8–10). Not investigated further. It is relevant to how the JAX baseline is judged: report the final checkpoint and the last-10 distribution, not the best checkpoint.
+- **Same-seed reproducibility confirmed.** All 20 evaluations of E003 (1M run) are identical to E004's first 1M steps, bit for bit.
+
+**Temperature, entropy and critic** (from SB3's `progress.csv`; entropy recovered from the logged temperature loss as H = L_α/log α + H̄):
+- α falls from 1.0 to ≈ 0.02 within 50k steps, then drifts down to ≈ 0.010–0.017 by 1.5–3M.
+- The policy entropy stays near the target of −17 throughout (−14.5 to −20). Exploration is therefore held at the target by α, and α itself becomes small.
+- Actor loss ≈ −Q falls from −150 to −590 by 2.5M. With γ = 0.99, staying alive alone is worth ≈ 5/(1−0.99) = 500, while forward motion at 1.5 m/s adds ≈ 1.9/step ≈ 190 at most. **Most of the value the critic learns is the survival bonus.** This is consistent with E003's finding that ~90% of the return is the healthy reward, and with the slow appearance of forward speed (survival is learned by ~0.6M, speed ≥ 1 m/s only by ~1.65M). It is a hypothesis for Stage 3 and the reward analysis, not yet tested.
+
+**Compute.** 2 × 13.4 h (parallel; total 26.8 run-hours, 13.4 h wall).

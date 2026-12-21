@@ -1,0 +1,57 @@
+[
+  {
+    "seed": 1000,
+    "length": 1000,
+    "fell": false,
+    "return": 10749.8,
+    "root_x_distance_m": 69.96,
+    "root_x_speed_mps": 4.66,
+    "brax_com_speed_mps": 4.66,
+    "torso_z_min": 1.12,
+    "torso_z_max": 1.39
+  },
+  {
+    "seed": 1001,
+    "length": 1000,
+    "fell": false,
+    "return": 10728.3,
+    "root_x_distance_m": 69.71,
+    "root_x_speed_mps": 4.65,
+    "brax_com_speed_mps": 4.65,
+    "torso_z_min": 1.12,
+    "torso_z_max": 1.4
+  },
+  {
+    "seed": 1002,
+    "length": 1000,
+    "fell": false,
+    "return": 10626.6,
+    "root_x_distance_m": 68.42,
+    "root_x_speed_mps": 4.56,
+    "brax_com_speed_mps": 4.57,
+    "torso_z_min": 1.13,
+    "torso_z_max": 1.39
+  },
+  {
+    "seed": 1003,
+    "length": 1000,
+    "fell": false,
+    "return": 10645.9,
+    "root_x_distance_m": 68.63,
+    "root_x_speed_mps": 4.58,
+    "brax_com_speed_mps": 4.58,
+    "torso_z_min": 1.13,
+    "torso_z_max": 1.4
+  },
+  {
+    "seed": 1004,
+    "length": 1000,
+    "fell": false,
+    "return": 10693.7,
+    "root_x_distance_m": 69.26,
+    "root_x_speed_mps": 4.62,
+    "brax_com_speed_mps": 4.62,
+    "torso_z_min": 1.13,
+    "torso_z_max": 1.41
+  }
+]

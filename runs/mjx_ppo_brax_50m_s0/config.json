@@ -1,0 +1,34 @@
+{
+  "args": {
+    "steps": 50000000,
+    "num_envs": 2048,
+    "num_evals": 11,
+    "seed": 0,
+    "out": "runs/mjx_ppo_brax_50m_s0"
+  },
+  "ppo_config": {
+    "num_timesteps": 50000000,
+    "num_evals": 11,
+    "reward_scaling": 0.1,
+    "episode_length": 1000,
+    "normalize_observations": true,
+    "action_repeat": 1,
+    "unroll_length": 10,
+    "num_minibatches": 32,
+    "num_updates_per_batch": 8,
+    "discounting": 0.97,
+    "learning_rate": 0.0003,
+    "entropy_cost": 0.001,
+    "num_envs": 2048,
+    "batch_size": 1024,
+    "seed": 0
+  },
+  "env": "brax humanoid, backend=mjx",
+  "dt": 0.015000000596046448,
+  "obs_size": 244,
+  "action_size": 17,
+  "jax": "0.6.2",
+  "device": "cuda:0",
+  "xla_mem_fraction": ".6",
+  "started": "2026-12-21 00:24:57"
+}

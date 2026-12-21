@@ -43,3 +43,5 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-21 | E010 | JAX SAC unit tests (x3) + SB3 reference comparison (x3) | cpu (WSL + Windows) | - | ~8 min | n/a | `results/sac_validation/sb3_reference_comparison.json` |
 | 2026-12-21 | E010 | JAX SAC Pendulum sanity: 3 seeds + 3 determinism repeats + smoke | cuda (WSL, shared with E004/E005) | 7 x 20k + 2k | ~5 min | n/a | `results/sac_validation/pendulum_sanity.json` |
 | 2026-12-21 | E011 | Humanoid smoke (failed, NaN) + determinism A/B diagnostic + env timing benchmark | cuda (WSL, shared with E004/E005) | 16k + small | ~18 + 20 + 25 min (mostly compile) | n/a | EXPERIMENT_LOG E011 |
+| 2026-12-21 | E004 (final) | SB3 SAC seed 0, 3M steps (parallel with E005) | cuda (net) + cpu (sim) | 3M | 13.41 h | 62.2 | `runs/sac_nominal_s0_3m/run_summary.json` |
+| 2026-12-21 | E005 (final) | SB3 SAC seed 1, 3M steps (parallel with E004) | cuda (net) + cpu (sim) | 3M | 13.40 h | 62.2 | `runs/sac_nominal_s1_3m/run_summary.json` |
