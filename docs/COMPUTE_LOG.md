@@ -30,3 +30,6 @@ Process startup (Python, torch and CUDA import and init, env creation) is about 
 | 2026-12-20 | E005 | sac_nominal_s1_3m, 3M steps (parallel with E004) | cuda | 3.0M | running, started 22:25:34 | | `runs/sac_nominal_s1_3m/run_summary.json` |
 
 Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E004 ~19% slower than when it ran alone). Their wall times overlap, so don't add them to get machine time; the cumulative total will count overlapping wall time once.
+
+| 2026-12-20 | E006 | MJX install (WSL, network-bound) | n/a | — | ~30 min | n/a | EXPERIMENT_LOG E006 |
+| 2026-12-20 | E006 | MJX physics benchmarks + NaN diagnostics (5 sweeps) | cuda (WSL) | ~4.5M env steps | ~10 min | n/a | console output, `results/mjx/*.json` |

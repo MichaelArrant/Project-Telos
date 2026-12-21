@@ -159,3 +159,40 @@ Combined throughput: 132 steps/s, against 79 for one run (+67%). Within the stop
 The RL Baselines3 Zoo benchmark (`benchmark.md` in DLR-RM/rl-baselines3-zoo) reports stock SB3 SAC on Humanoid-v3 at **2M steps: mean return ~6232 (std ~280)**. A 2026 paper (ControlHarbor, arXiv 2611.16867) trained SAC for 1.8M steps and reports a single-seed return of 5579. Rough conversion: with ~5000 of the return coming from the healthy bonus and ~300 lost to penalties, 6232 implies a forward reward of ~1500, i.e. **~1.2 m/s**. Forward reward is 1.25 × x-velocity per step. Humanoid-v3 and v5 share the same reward structure. This is an estimate, not a v5 measurement.
 
 **Implications.** E003's 900k checkpoint (return 5481, 0.61 m/s) is consistent with the published stock-SAC curve at that point; it is not abnormally bad. This strengthens E003 hypothesis 1 (budget too short). The proposed 1 m/s bar is about what stock SAC reaches at ~2M steps. The pretrained reference (8122, 2.86 m/s) is well beyond stock SAC at that budget and shouldn't be used as the bar for a stock baseline.
+
+## 2026-12-20 — E006: MJX setup and batched-physics benchmark
+
+**Setup.** WSL2 distro Ubuntu-22.04, venv `~/telos-mjx` (~5.9 GB with CUDA libs). Install took about 30 min, mostly downloading at ~1.7 MB/s.
+- jax / jaxlib / jax-cuda12-plugin 0.6.2, mujoco 3.17.0, mujoco-mjx 3.17.0 (later also brax 0.14.1, flax 0.10.7, optax 0.2.9, pinned with a constraints file so the working JAX wasn't upgraded).
+- `jax.default_backend()` = gpu, device cuda:0 (RTX 2080 SUPER).
+- Note: Python 3.10 caps JAX at 0.6.x. The Windows side uses mujoco 4.2.0, so CPU-vs-MJX comparisons span two MuJoCo versions. Record this with any cross-simulator result.
+
+**Benchmark.** `experiments/mjx/bench_mjx_physics.py`: loads Gymnasium's exact `humanoid.xml`, steps N copies with random constant controls (5 physics steps = 1 env step, 15 ms), and reports throughput and the number of copies whose state went non-finite. MJX can't use the model's PGS/RK4 settings, so the run uses Newton solver + Euler integrator. The two SB3 runs (E004/E005) were sharing the GPU throughout, so all numbers are slightly pessimistic.
+
+### Failure analysis: NaNs in the first benchmark
+
+**Symptom.** First sweep (Newton, iterations=1, ls_iterations=4): 5.6k–45k env steps/s, but `state_finite = false` at every batch size. With per-copy counting: 100/256 and 1420/4096 copies (~35–39%) non-finite after 100 env steps.
+
+**Hypotheses.** (1) The perturbed free-joint quaternion isn't re-normalized (MJX doesn't normalize; CPU MuJoCo does). (2) The solver budget (1 Newton iteration) is too small for this model, which has all-pairs contacts (every geom contype/conaffinity 1, up to 138 contacts) and was tuned for PGS with 50 iterations. (3) An MJX bug.
+
+**Evidence.**
+- `experiments/mjx/diag_nan.py`, single copy, one control vector, 500 physics steps: no NaNs in CPU MuJoCo or MJX at iterations 1, 4 or 50. So the problem isn't universal. It depends on the control/initial state.
+- Re-normalizing the quaternion (fix for hypothesis 1): still 100/256 and 1420/4096 non-finite. Hypothesis 1 rejected.
+- Raising solver iterations to 4 (ls 8) or 10 (ls 20) with batch 256: 0/256 non-finite. Supports hypothesis 2.
+
+**Cause.** Solver under-iteration: with 1 Newton iteration, the contact solve for this model's dense self-contacts diverges for a sizeable fraction of random control inputs. Hypothesis 3 not supported. Brax/Playground humanoids get away with 1 iteration because their models use reduced contact sets. Ours is the stock Gymnasium model.
+
+**Fix.** Use iterations=4, ls_iterations=8 for the stock model. The quaternion re-normalization is kept because it's correct anyway. Cost: about 3x slower per step than the (invalid) 1-iteration numbers.
+
+**Valid results** (iterations 4, ls 8, 100 env steps per copy; `results/mjx/bench_physics_iter4.json`):
+
+| copies | env steps/s | physics steps/s | non-finite | compile |
+|---|---|---|---|---|
+| 256 | 5,422 | 27,112 | 0 | 33 s |
+| 1,024 | 11,295 | 56,477 | 0 | 33 s |
+| 4,096 | 15,950 | 79,751 | 0 | 35 s |
+| 8,192 | 18,404 | 92,019 | 0 | 34 s |
+
+For comparison: SB3 SAC trains at ~79 env steps/s (E003), and raw CPU stepping of Humanoid-v5 is ~2,900 env steps/s per core. GPU physics at 8,192 copies is ~6x one CPU core's raw stepping, but ~230x the current *training* throughput. Training-loop throughput on MJX is measured separately (E007). Open option: a reduced contact set (feet–floor only, like Brax) could allow 1 iteration and ~2–3x more throughput, but it changes the dynamics and would need its own validation.
+
+**Compute.** Install ~30 min (network). Benchmarks + diagnostics ~10 min of GPU time.

@@ -1,0 +1,64 @@
+{
+  "info": {
+    "jax": "0.6.2",
+    "mujoco": "3.17.0",
+    "device": "cuda:0",
+    "nq": 24,
+    "nu": 17,
+    "ngeom": 18,
+    "timestep": 0.003,
+    "original_opt": {
+      "integrator": 1,
+      "solver": 0,
+      "iterations": 50
+    },
+    "mjx_opt": {
+      "solver": "newton",
+      "iterations": 1,
+      "ls_iterations": 4,
+      "integrator": "euler"
+    }
+  },
+  "results": [
+    {
+      "batch": 64,
+      "env_steps_per_copy": 100,
+      "compile_s": 31.5,
+      "run_s": 1.14,
+      "env_steps_per_s": 5597,
+      "physics_steps_per_s": 27987,
+      "state_finite": false,
+      "ncon_max": 138
+    },
+    {
+      "batch": 256,
+      "env_steps_per_copy": 100,
+      "compile_s": 31.0,
+      "run_s": 1.45,
+      "env_steps_per_s": 17656,
+      "physics_steps_per_s": 88280,
+      "state_finite": false,
+      "ncon_max": 138
+    },
+    {
+      "batch": 1024,
+      "env_steps_per_copy": 100,
+      "compile_s": 30.6,
+      "run_s": 3.11,
+      "env_steps_per_s": 32886,
+      "physics_steps_per_s": 164431,
+      "state_finite": false,
+      "ncon_max": 138
+    },
+    {
+      "batch": 4096,
+      "env_steps_per_copy": 100,
+      "compile_s": 32.6,
+      "run_s": 9.14,
+      "env_steps_per_s": 44836,
+      "physics_steps_per_s": 224178,
+      "state_finite": false,
+      "ncon_max": 138
+    }
+  ]
+}
