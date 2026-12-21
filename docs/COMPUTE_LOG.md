@@ -35,3 +35,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-20 | E006 | MJX physics benchmarks + NaN diagnostics (5 sweeps) | cuda (WSL) | ~4.5M env steps | ~10 min | n/a | console output, `results/mjx/*.json` |
 | 2026-12-20 | E007a | Brax PPO MJX smoke, attempt 1 (capped, no training eval logged) | cuda (WSL) | <1.3M | ~9.2 min (550 s cap) | n/a | EXPERIMENT_LOG E007 |
 | 2026-12-20 | E007 | Brax PPO MJX smoke, 6.55M steps | cuda (WSL) | 6.55M | 322.5 s (incl. ~3.7 min compile) | n/a | `runs/smoke_mjx_ppo_5m/run_summary.json` (gitignored; numbers copied into EXPERIMENT_LOG) |
+| 2026-12-21 | E008 | Brax PPO MJX humanoid, 52.4M steps, seed 0 | cuda (WSL) | 52.4M | 924.4 s (15.4 min) | n/a (11 evals inside) | EXPERIMENT_LOG E008 |

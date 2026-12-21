@@ -2,6 +2,14 @@
 
 Short running log of where Telos stands. Newest first.
 
+## 2026-12-21 (00:40): MJX decision, GPU training works
+
+- Decision D001 (Michael): move training to MuJoCo MJX (GPU-batched) in WSL2 Ubuntu-22.04 (`~/telos-mjx`: jax 0.6.2 CUDA 12, mujoco/mjx 3.17.0, brax 0.14.1).
+- Stock Humanoid-v5 model on MJX: 18.4k env steps/s at 8,192 copies (needs solver iterations 4; 1 iteration NaNs, see E006).
+- Brax PPO on MJX humanoid: ~54k env steps/s; 52M steps in 15.4 min reached return 9,714, length 930, ~4.4 m/s (Brax model and metric; unverified, see E008).
+- SB3 SAC E004 (seed 0) and E005 (seed 1), 3M steps, still running: CPU reference, ETA around 11:00-12:00.
+- Next: build the real MJX baseline on the stock Humanoid-v5 model with our evaluation protocol; render policies; confirm the acceptance bar.
+
 ## 2026-12-20 (evening): baseline seed 0 done, below bar
 
 - `sac_nominal_s0` finished: 1M steps in 3.53 h. Final eval: 90% survival, return 5132, 0.63 m/s (900k checkpoint: 100%, 0.61 m/s). It stands and shuffles, it doesn't walk; the gap is all forward reward. Failure analysis is in `docs/EXPERIMENT_LOG.md` (E003 results).

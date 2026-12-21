@@ -223,3 +223,32 @@ For comparison: SB3 SAC trains at ~79 env steps/s (E003), and raw CPU stepping o
 **Odd result / caveat.** Brax prints a warning that its environments are no longer actively maintained, and points to MuJoCo Playground. For the real MJX baseline, use either our own MJX env wrapping the stock Humanoid-v5 model (comparable with the SB3 runs) or a Playground env. Don't build on Brax's `envs`.
 
 **Compute.** 322.5 s (attempt 2) + ~9 min (attempt 1, capped).
+
+## 2026-12-21 — E008: Brax PPO on MJX humanoid, 50M steps, seed 0
+
+**Why.** Michael approved at 00:23 ("Try it"): see whether GPU-batched PPO actually learns to walk, and how long it takes. Same script and config as E007 (`experiments/mjx/train_brax_ppo_smoke.py`), Brax `humanoid` env (backend mjx), seed 0. Again not comparable with the SB3 runs (different algorithm, model and reward implementation). SB3 runs E004/E005 shared the GPU throughout.
+
+**Command** (WSL, started 00:24, finished 00:38:57):
+```
+XLA_PYTHON_CLIENT_MEM_FRACTION=.6 ~/telos-mjx/bin/python experiments/mjx/train_brax_ppo_smoke.py --steps 50000000 --num-evals 11 --out runs/mjx_ppo_brax_50m_s0
+```
+
+**Results** (Brax eval: 128 deterministic episodes per eval; speed = episode forward-velocity sum ÷ length):
+
+| env steps | wall | eval return | ± std | episode length | mean speed |
+|---|---|---|---|---|---|
+| 0 | 107 s | 85 | 16 | 17 | 0.10 m/s |
+| 10.5M | 347 s | 1,856 | 917 | 320 | 0.70 m/s |
+| 21.0M | 493 s | 4,641 | 2,100 | 625 | 2.00 m/s |
+| 31.5M | 634 s | 5,832 | 2,601 | 680 | 2.93 m/s |
+| 41.9M | 778 s | 8,333 | 2,448 | 865 | 3.78 m/s |
+| 52.4M | 923 s | 9,714 | 2,166 | 930 | 4.43 m/s |
+
+**Compute.** 924.4 s wall (15.4 min), 54,087 env steps/s overall (including ~1.8 min compile). Params saved to `runs/mjx_ppo_brax_50m_s0/params.pkl` (local; folder not committed). Numbers above copied from its `progress.json` / `run_summary.json`.
+
+**Interpretation.**
+- The GPU loop learns: in 15 minutes it goes from falling in 17 steps to mostly surviving (mean length 930/1000) and moving forward fast. SB3 SAC needs ~12 h for 3M steps.
+- **Odd result, flagged, not yet explained:** the mean speed of 4.4 m/s is well above the pretrained SB3 reference (2.86 m/s), and the return std is large (~2,200), so some episodes still fall. Hypotheses: (1) Brax's humanoid model and contact set differ from Gymnasium's and allow faster, possibly unnatural gaits (lunging, diving); (2) the speed definition differs from ours (Brax uses center-of-mass velocity, our eval uses x_position of the root body); (3) a real fast running gait. Not checked: no video, and the policy isn't evaluated with our fixed-seed protocol. **Don't treat this as a walking baseline until it's rendered and evaluated on the stock Humanoid-v5 model.**
+- Still true from E007: Brax's `envs` are unmaintained. The real MJX baseline should use the stock Humanoid-v5 model in MJX (or a Playground env) and our evaluation protocol.
+
+**Side note (E004 reproducibility, confirmed further).** E004's evals at 550k/600k/650k match E003 exactly (4183.29 / 5239.27 / 5304.96). Same-seed SB3 SAC on this GPU is bit-for-bit reproducible at least to 650k. E004/E005 slowed while sharing the GPU with E006–E008 (E004 reached 650k at 9,723 s vs 8,207 s for E003).
