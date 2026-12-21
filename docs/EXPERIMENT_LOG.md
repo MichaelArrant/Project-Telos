@@ -153,3 +153,9 @@ Combined throughput: 132 steps/s, against 79 for one run (+67%). Within the stop
 - E003–E005 (SB3) become the CPU reference for the nominal task. The Phase 1 baseline has to be re-established on the MJX stack and checked against the same model and evaluation protocol.
 
 **Status.** JAX (CUDA 12) + mujoco + mujoco-mjx install in progress in WSL at `~/telos-mjx` (~5.5 GB downloaded at 22:53). Next: benchmark batched Humanoid physics throughput on the 2080 SUPER.
+
+## 2026-12-20 — Note: published stock-SAC Humanoid numbers (context for E003)
+
+The RL Baselines3 Zoo benchmark (`benchmark.md` in DLR-RM/rl-baselines3-zoo) reports stock SB3 SAC on Humanoid-v3 at **2M steps: mean return ~6232 (std ~280)**. A 2026 paper (ControlHarbor, arXiv 2611.16867) trained SAC for 1.8M steps and reports a single-seed return of 5579. Rough conversion: with ~5000 of the return coming from the healthy bonus and ~300 lost to penalties, 6232 implies a forward reward of ~1500, i.e. **~1.2 m/s**. Forward reward is 1.25 × x-velocity per step. Humanoid-v3 and v5 share the same reward structure. This is an estimate, not a v5 measurement.
+
+**Implications.** E003's 900k checkpoint (return 5481, 0.61 m/s) is consistent with the published stock-SAC curve at that point; it is not abnormally bad. This strengthens E003 hypothesis 1 (budget too short). The proposed 1 m/s bar is about what stock SAC reaches at ~2M steps. The pretrained reference (8122, 2.86 m/s) is well beyond stock SAC at that budget and shouldn't be used as the bar for a stock baseline.
