@@ -2,6 +2,11 @@
 
 Short running log of where Telos stands. Newest first.
 
+## 2026-12-20 (evening): baseline seed 0 done, below bar
+
+- `sac_nominal_s0` finished: 1M steps in 3.53 h. Final eval: 90% survival, return 5132, 0.63 m/s (900k checkpoint: 100%, 0.61 m/s). It stands and shuffles, it doesn't walk; the gap is all forward reward. Failure analysis is in `docs/EXPERIMENT_LOG.md` (E003 results).
+- Proposed bar (100% survival, >= 1 m/s) not met. Next step awaiting Michael: longer run (3M, ~10.5 h) or more seeds at 1M.
+
 ## 2026-12-20: eval script done, nominal baseline training
 
 **Phase status**

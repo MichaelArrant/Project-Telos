@@ -62,3 +62,45 @@ Output in `runs/sac_nominal_s0/`; console log in `runs/logs/sac_nominal_s0.out.t
 ## 2026-12-20 — Note: commit hashes changed by rebase
 
 The push was rejected because GitHub had a newer commit (`c7500c6`, README title edit made on GitHub). The three local commits were rebased onto it with no conflicts (README was not touched locally). That rewrote their hashes: code commit `38a214b` cited in E001–E003 is now `75ba72c` with identical file contents. `runs/sac_nominal_s0/config.json` was written before the rebase and still records `38a214b`; read it as `75ba72c`. Throughput check at ~22.5k steps: ~80 env steps/s on GPU, in line with the benchmark.
+
+## 2026-12-20 — E003 results: nominal SAC baseline, seed 0 (did not meet proposed bar)
+
+**Run.** Finished at about 20:25, 1M steps in 3.53 h (~79 steps/s including evals). No errors (stderr empty). Outputs are committed in `runs/sac_nominal_s0/` (config, `progress.csv`, `evals.csv`, per-step eval JSON) and `runs/logs/`. Checkpoints and `final_model.zip` are local only (gitignored).
+
+**Fixed-seed evaluation over training** (10 seeds, deterministic; full table in `runs/sac_nominal_s0/evals.csv`):
+
+| step | survival | return | x distance | speed |
+|---|---|---|---|---|
+| 300k | 0% | 2018 | 2.4 m | 0.44 m/s |
+| 600k | 100% | 5239 | 5.7 m | 0.38 m/s |
+| 750k | 100% | 5427 | 8.5 m | 0.57 m/s |
+| 900k | 100% | 5481 | 9.2 m | 0.61 m/s |
+| 1M (final) | 90% | 5132 | 8.8 m | 0.63 m/s |
+| pretrained reference | 100% | 8122 | 43.0 m | 2.86 m/s |
+
+Survival was unstable between checkpoints (700k 40%, 800k 60%). At 1M, seed 1001 fell at step 341.
+
+### Failure analysis
+
+**Symptom.** The policy learned to stay upright but not to walk. Final speed was 0.63 m/s against the proposed bar of 1 m/s (and 2.86 m/s for the reference). One of the 10 eval seeds fell. Return plateaued around 5100–5500 after 600k steps.
+
+**Evidence (reward components, eval mean per episode).**
+
+| | survive | forward | ctrl | contact |
+|---|---|---|---|---|
+| 600k | 5000 | 478 | −126 | −113 |
+| 900k | 5000 | 771 | −143 | −148 |
+| 1M | 4670 | 735 | −132 | −141 |
+| reference | 5000 | 3576 | −184 | −270 |
+
+The healthy bonus (5 per step, 5000 per full episode) is about 90% of this policy's return. The whole gap to the reference is in `reward_forward` (735 vs 3576). Training-episode return from `progress.csv` matches the eval numbers (~5000–5200 at 1M, episode length ~950), so the eval isn't misreporting. The entropy coefficient settled at ~0.016 (no collapse to 0 and no blow-up).
+
+**Hypotheses.**
+1. *Budget too short (most likely).* Forward reward was still rising (196 at 300k, 478 at 600k, 771 at 900k). For Humanoid, SAC usually needs well over 1M steps to move from "stand and drift" to a fast gait; the original SAC paper trains Humanoid for ~10M steps. Our own benchmark data can't rule this in or out beyond 1M.
+2. *Seed variance.* A single seed can settle in a slow-gait local optimum. The protocol needs ≥3 seeds anyway. Untested.
+3. *Eval/pipeline bug.* Ruled out: the same eval script gives the pretrained policy 100% survival and 2.86 m/s, and training-episode stats agree with the eval numbers.
+4. *Hyperparameters (SB3 defaults, 256x256).* Possible, but there's no evidence for it yet. Changing them before testing hypotheses 1–2 would confound the comparison.
+
+**Cause.** Not established. The data fit a local optimum where the policy survives and drifts forward slowly (hypothesis 1 or 2). It isn't a code defect.
+
+**Proposed next step (needs Michael's OK, long run).** Extend the budget: a fresh seed-0 run to 3M steps (~10.5 h at 79 steps/s) with the same config, reusing the 1M-step curve as a prefix check. Alternatives: (a) seeds 1 and 2 at 1M (~7 h) to test hypothesis 2; (b) accept a lower bar. I don't recommend (b), because the outline asks for a competent policy before Phase 2. Best interim checkpoint for now: 900k (100% survival, 0.61 m/s).
