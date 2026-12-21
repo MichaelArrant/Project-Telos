@@ -394,3 +394,22 @@ Pass criterion (> −250 within 20k steps on 3/3 seeds) met. −150 is the usual
 **Fix.** `train.py` now sets that flag by default and records it in `config.json`. Note that the flag also changed the trajectory relative to the non-deterministic runs (final −144.3), which is expected.
 
 **Compute.** Unit tests ~25 s ×3 (CPU). SB3 reference ~2 min. Pendulum runs 7 × ~37 s on GPU. Total ~10 min.
+
+## 2026-12-21 — D003: Stage 2 approved; Phase 1 acceptance criteria confirmed; held-out seeds
+
+**Michael (15:30 UTC):**
+- Stages 0, 1 and 2 are approved. The 25 GPU-hour cap is approved provisionally. **Stage 3 (the ablation campaign) needs a separate approval after Michael reviews the Stage 2 results.** Stage 3 should prioritise the FastSAC changes that the baseline results most strongly justify, not all of them.
+
+**Phase 1 acceptance criteria (confirmed):**
+1. 100% episode survival across the 10 fixed evaluation seeds.
+2. Mean forward velocity ≥ 1 m/s.
+3. Forward locomotion demonstrated by recorded video.
+4. Reproducible across independent training seeds.
+5. Comparable evaluation results on both simulation backends (MJX and CPU MuJoCo/Gymnasium).
+
+**Guidance.** The 3x speed-up is a performance target, not proof of correctness. Differences from SB3 are to be investigated; matching returns alone do not validate the implementation.
+
+**Held-out evaluation seeds (defined now, before any humanoid SAC training):**
+- *Development seeds:* Gymnasium reset seeds 1000–1009. Used during training, for checkpoint selection and for all comparisons so far.
+- *Held-out validation seeds:* Gymnasium reset seeds **5000–5049** (50 episodes). Used **only** for the final validation of a candidate configuration, never for selecting checkpoints, hyperparameters or ablations. Every use is logged.
+- In-training MJX evaluation uses its own fixed JAX start keys and is for monitoring only.
