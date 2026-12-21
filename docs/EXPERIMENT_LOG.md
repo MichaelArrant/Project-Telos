@@ -104,3 +104,19 @@ The healthy bonus (5 per step, 5000 per full episode) is about 90% of this polic
 **Cause.** Not established. The data fit a local optimum where the policy survives and drifts forward slowly (hypothesis 1 or 2). It isn't a code defect.
 
 **Proposed next step (needs Michael's OK, long run).** Extend the budget: a fresh seed-0 run to 3M steps (~10.5 h at 79 steps/s) with the same config, reusing the 1M-step curve as a prefix check. Alternatives: (a) seeds 1 and 2 at 1M (~7 h) to test hypothesis 2; (b) accept a lower bar. I don't recommend (b), because the outline asks for a competent policy before Phase 2. Best interim checkpoint for now: 900k (100% survival, 0.61 m/s).
+
+## 2026-12-20 — E004: nominal SAC seed 0, 3M steps (started)
+
+**Why.** Tests E003 hypothesis 1 (budget too short). Michael approved the 3M-step run at 21:51 ("Send it") and asked for compute time to be logged for everything.
+
+**Change before launch.** `train_sac.py` now writes `run_summary.json` (start/finish, wall time, eval+checkpoint time, training time, steps/s, device). Commit `05b9c93`. Training logic and hyperparameters are unchanged from E003. Checked with a 2k-step smoke run (`runs/smoke_test2`, gitignored), which wrote the summary correctly. Added `docs/COMPUTE_LOG.md`, an append-only compute ledger, backfilled for E001–E003.
+
+**Command** (started 21:51:58, detached, PID 22604):
+```
+python -u experiments/train_sac.py --run-name sac_nominal_s0_3m --seed 0 --steps 3000000
+```
+Same seed and config as E003, so its first 1M steps should roughly track E003's curve. They won't match bit for bit, because GPU nondeterminism is not controlled. That is a check, not an assumption.
+
+**Expectation.** ~10.5 h at ~79 steps/s, finishing around 08:30 on 12-21. Replay buffer (1M) is unchanged, so after 1M steps the oldest transitions get overwritten. Success = proposed bar (100% survival on eval seeds, ≥ 1 m/s), still not confirmed by Michael.
+
+**Results.** Pending.
