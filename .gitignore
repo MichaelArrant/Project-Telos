@@ -14,3 +14,4 @@ Thumbs.db
 # training runs: keep configs, csv logs and eval json; ignore checkpoints and smoke tests
 runs/*/checkpoints/
 runs/smoke*/
+.venv-report/
