@@ -308,3 +308,11 @@ Installed in WSL venv for validation: gymnasium 1.4.0, imageio (pinned to keep j
 **Not yet fixed.** Options: enable JAX's persistent compilation cache so compile happens once per code version; or compile the eval loop as a single `lax.scan`/`while_loop`. Needed before evaluating many checkpoints.
 
 **Compute.** Rollouts + render ~5 min; validation ~3 min; MJX evals ~17 min (mostly compile). All in WSL on the shared GPU, SB3 runs still going.
+
+## 2026-12-21 — D002: SAC is the primary algorithm (Michael's decision)
+
+**Decision (Michael, 15:06 UTC).** SAC remains the primary method. PPO is allowed only as a secondary comparison that does not substantially expand scope. The research question is unchanged. Reason given: a learning objective of Telos is a deep understanding of SAC (his previous project, MetaDrive, was PPO-focused). Going forward, the work should explain *why* the algorithms behave as they do, not just raise budgets: network architecture, reward components and exploitation, hyperparameter sensitivity, entropy temperature and exploration, sample vs wall-clock efficiency, critic convergence and stability, and why gaits emerge or fail. Significant methodological decisions go to Michael with the engineering rationale.
+
+**Correction to the record.** E007/E008 used PPO because it is Brax's standard massively-parallel trainer and the quickest way to test MJX. That was my choice, made as an infrastructure smoke test, not a methodological decision. D001 (move training to MJX) still stands; the algorithm on MJX is now SAC.
+
+**Reference to study.** Seo, Sferrazza et al., "Learning Sim-to-Real Humanoid Locomotion in 15 Minutes", arXiv:2512.01996 (FastSAC). Stated changes vs standard SAC: average (not min) of the two target Qs; C51 distributional critic; LayerNorm; observation normalization; max pre-tanh std 1.0; initial α 0.001 with auto-tuning; target entropy 0 (locomotion); Adam lr 3e-4, weight decay 0.001, β2 0.95; γ 0.97; batch up to 8k; many parallel envs and several updates per sim step. The paper has no full hyperparameter table and gives ablation results only as figures. Code: github.com/amazon-far/holosoma.
