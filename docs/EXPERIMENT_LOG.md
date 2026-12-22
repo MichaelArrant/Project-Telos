@@ -557,3 +557,21 @@ At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.
 - Critic loss is comparable.
 - The value of the current policy matches up to 1.5M, then falls behind SB3 (~555 vs ~590 at 3M). That fits the lower walking speed (forward reward 1.25·vx).
 - The gap opens in the late phase, not in the learning dynamics early on. Env-count A/B (E014) still stands as the main test.
+
+## 2026-12-21 — E013 (cont.): Stage 2 seed 1 result
+
+**Run.** `runs/sac_jax_hum_base_s1` used the same settings as seed 0.
+- Wall time 5,707 s (1.59 h).
+- Compile + first chunk 38 s; the persistent compile cache cut this from 188 s.
+- In-training evals took 2,533 s (44%).
+
+**Phase 1 check on the CPU simulator** (dev seeds 1000–1009, last 10 checkpoints; `results/stage2/summary_cpu_sac_jax_hum_base_s1.json`):
+- Survival per checkpoint: 100, 100, 100, 100, 90, 10, 70, 80, 100, 90%.
+- Speed 0.97–1.20 m/s.
+- **5 of 10 pass.** For comparison: seed 0 passed 2/10, SB3 passed 8/10 and 9/10.
+
+**Reading.**
+- Seed 1 is clearly better than seed 0. From 2.15M to 2.75M it had 12 consecutive in-training evals at 100% survival, at about 1.0–1.16 m/s.
+- So part of the E013 gap is seed-to-seed variation. But both JAX seeds still sit below both SB3 seeds, in consistency (2 and 5 vs 8 and 9 out of 10) and in speed (JAX ~1.0–1.2 m/s vs SB3 1.1–1.7 m/s late).
+- The JAX seeds also have occasional single-checkpoint collapses (seed 1 at 2.80M: 10%). SB3 had these too, but less often.
+- With two seeds per side this is suggestive, not conclusive. The env-count A/B (E014) remains the planned test of the data-regime hypothesis.

@@ -1,0 +1,44 @@
+{
+  "train": {
+    "env": "humanoid",
+    "run_name": "sac_jax_hum_base_s1",
+    "seed": 1,
+    "num_envs": 256,
+    "total_steps": 3000000,
+    "learning_starts": 10000,
+    "utd": 1.0,
+    "buffer_size": 1000000,
+    "chunk_vec_steps": 50,
+    "eval_every": 50000,
+    "eval_episodes": 10,
+    "checkpoint": true,
+    "runs_dir": "runs"
+  },
+  "sac": {
+    "obs_dim": 348,
+    "act_dim": 17,
+    "hidden": [
+      256,
+      256
+    ],
+    "gamma": 0.99,
+    "tau": 0.005,
+    "lr": 0.0003,
+    "batch_size": 256,
+    "init_alpha": 1.0,
+    "target_entropy": null,
+    "layer_norm": false,
+    "target_reduce": "min",
+    "logp_sb3_eps": 1e-06,
+    "h_target_resolved": -17.0
+  },
+  "grad_steps_per_vec_step": 256,
+  "versions": {
+    "jax": "0.6.2",
+    "python": "3.10.12"
+  },
+  "device": "cuda:0",
+  "git_commit": "93bc06d",
+  "xla_flags": "",
+  "started": "2026-12-21 19:37:11"
+}
