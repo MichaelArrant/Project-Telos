@@ -844,3 +844,24 @@ For reference, the baseline s1 is 76% / 0.89 m/s.
 **Interpretation:** the cap is a real but partial improvement on the "occasional collapse" half of the gap. It does not explain the slower gait.
 
 **Compute:** 1.59 GPU-h (seed 1). E019 total: 3.27 GPU-h.
+
+## 2026-12-22 05:58 — E021 result: held-out check on the MJX simulator; both simulators agree
+
+Same final checkpoints and seeds (5000–5049) as E015 (CPU). 50 episodes each, about 6.2 min per policy on the GPU, 31 min in total.
+
+| policy | CPU survival | MJX survival | CPU speed (m/s) | MJX speed (m/s) | CPU return | MJX return |
+|---|---|---|---|---|---|---|
+| JAX s0 | 36% | 52% | 0.95 | 0.98 | 3,630 | 4,242 |
+| JAX s1 | 98% | 92% | 1.13 | 1.11 | 5,913 | 5,581 |
+| JAX s2 | 90% | 92% | 1.19 | 1.20 | 5,667 | 5,771 |
+| SB3 s0 | 96% | 100% | 1.09 | 1.11 | 5,813 | 6,023 |
+| SB3 s1 | 100% | 100% | 1.46 | 1.47 | 6,448 | 6,450 |
+
+**Reading:**
+- D003 criterion 5 ("comparable on both simulators") is **met**.
+- Speeds agree within 0.03 m/s for every policy.
+- Survival agrees within a few points, except for the unstable JAX s0 policy (36% vs 52%). That policy sits on a knife edge, so small physics differences flip episodes.
+- The SB3 policies, trained on CPU MuJoCo, run just as well on MJX (100%).
+- So the physics differences (Newton vs PGS, RK4) are not what makes the JAX policies walk slower. This lowers the priority of ranked item 5.
+
+**Compute:** ~0.5 GPU-h.

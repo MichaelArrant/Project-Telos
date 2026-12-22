@@ -9,6 +9,16 @@ Short running log of where Telos stands. Newest first.
 - **Logs:** dated, append-only experiment log; failure analysis for every failure or odd result; log compute time for everything.
 - **Scope:** SAC is primary (PPO secondary). Fix and verify the setup before tuning; no FastSAC (Stage 3) without Michael's review.
 
+## 2026-12-22 (06:00): overnight setup checks done (D005); Stage 2 report final, awaiting Michael
+
+- E014 (32 envs): survival halfway to SB3 (one seed). E017 (our SAC on 1 CPU env): matches SB3, so no code bug.
+- E019 (std cap <= 1): +11-14 points of late survival on 2 seeds; no speed gain.
+- E020: the gap is real, not eval noise (78% vs ~95% late survival on 50 fresh seeds).
+- E021: held-out results agree on MJX and CPU; SB3 policies walk as well on MJX.
+- Unexplained: the JAX policies' slower gait (1.0-1.1 vs 1.3-1.5 m/s).
+- Proposed (needs Michael): adopt the std cap; run the cap on seed 2 plus cap+32 envs (~4.5 GPU-h). GPU-hours used ~16 of 25.
+- Report: `reports/Telos_stage2_report.pdf`. Figures: `docs/figures/phase1/`.
+
 ## 2026-12-21 (late): Stage 2 done; investigating the gap to SB3
 
 - JAX SAC on MJX (256 envs, SB3 settings): all 3 seeds walk, at ~1.6-1.7 h per 3M steps vs 13.4 h for SB3. Late checkpoints passing Phase 1: 2, 5 and 4 of 10 (SB3: 8 and 9). Held-out final survival: 36/98/90% (SB3: 96/100%). See E013-E016.

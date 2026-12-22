@@ -58,3 +58,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | E017 JAX SAC on 1 CPU env (sac_jax_cpu1env_s0, 1M) | CPU sim + RTX 2080 SUPER (light) | 1.89 h | 147 env steps/s |
 | 2026-12-22 | E019 exploration cap s0 (sac_jax_hum_lsmax0_s0, 3M, 256 envs) | RTX 2080 SUPER (WSL, MJX) | 1.68 h (compile 191 s, evals 2,546 s) | 497 env steps/s overall |
 | 2026-12-22 | E019 exploration cap s1 (sac_jax_hum_lsmax0_s1, 3M, 256 envs) | RTX 2080 SUPER (WSL, MJX) | 1.59 h (compile 38 s, evals 2,500 s) | 526 env steps/s overall |
+| 2026-12-22 | E021 MJX held-out (5 policies x 50 eps, seeds 5000-5049) | RTX 2080 SUPER (WSL, MJX) | 31 min | ~6.2 min per policy |

@@ -126,25 +126,24 @@ def build():
     st = [Spacer(1, 1.0 * inch), P("Project Telos", T),
           P("Stage 2 report: our JAX SAC on MJX Humanoid-v5, compared with SB3 SAC", CEN), Spacer(1, 8),
           P(f"Generated {time.strftime('%Y-%m-%d %H:%M')} (local) from logged results. Sources: "
-            "docs/EXPERIMENT_LOG.md (E010-E016), docs/COMPUTE_LOG.md, runs/, results/stage2/.", CEN),
+            "docs/EXPERIMENT_LOG.md (E010-E021), docs/COMPUTE_LOG.md, runs/, results/stage2/.", CEN),
           Spacer(1, 0.3 * inch), P("Summary", H2)]
     for b in [
         "<b>What Stage 2 is.</b> A reproducible baseline of our own SAC implementation (plain JAX, validated "
         "against SB3 maths in Stage 1) on our MJX copy of Gymnasium Humanoid-v5, using SB3's default "
-        "hyperparameters. No FastSAC changes yet: those are Stage 3 and wait for your review.",
-        "<b>It learns to walk on every seed</b>, with the same sample efficiency as SB3 up to ~1M steps, "
-        "and about <b>8x faster in wall-clock time</b> (1.6-1.7 h vs 13.4 h per 3M-step run) because 256 "
-        "humanoids are simulated at once on the GPU.",
-        "<b>It is less stable late in training than SB3.</b> Of the last 10 checkpoints, 2, 5 and 4 pass the "
-        "Phase 1 bar (100% survival and at least 1 m/s on the 10 dev seeds), against 8 and 9 for SB3. Its "
-        "walking is also slower (about 1.0-1.2 vs 1.1-1.7 m/s).",
-        "<b>Held-out validation</b> (50 reserved start seeds, final checkpoints chosen in advance): only SB3 "
-        "seed 1 meets the strict 100% survival bar; JAX seed 1 reaches 98% and seed 2 90%.",
-        "<b>The difference from SB3 is real and is being investigated, not assumed away.</b> Ruled out so far: "
-        "the simulator (MJX and CPU agree checkpoint by checkpoint) and deterministic evaluation (bad "
-        "checkpoints also fall when played stochastically). Leading hypothesis: the parallel-env data regime "
-        "(E014, 32 vs 256 envs).",
-        "<b>Overnight setup checks</b> (section 6) and the ranked list of remaining differences from SB3 (section 7).",
+        "hyperparameters. No FastSAC changes: those are Stage 3 and wait for your review.",
+        "<b>It learns to walk on every seed</b>, about <b>8x faster in wall-clock time</b> than SB3 (1.6-1.7 h vs "
+        "13.4 h per 3M-step run), because 256 humanoids are simulated at once on the GPU.",
+        "<b>It is less reliable late in training than SB3, and walks slower.</b> On 50 fresh start seeds, its late "
+        "checkpoints average 78% survival vs about 95% for SB3, at 1.0-1.1 vs 1.3-1.5 m/s (E020: not evaluation noise).",
+        "<b>Overnight setup checks (one change each, rules fixed in advance):</b> our SAC code fed like SB3 (1 CPU env) "
+        "matches SB3, so there is no sign of a code bug (E017). Fewer parallel envs help (E014, 32 envs: halfway to "
+        "SB3). Capping exploration noise (std at most 1, the FastSAC paper's fix) raised late survival by 11-14 "
+        "points on both seeds tested (E019), but did not fix the slower gait.",
+        "<b>Where that leaves the gap:</b> partly the parallel data regime, partly exploration noise at scale; "
+        "the slower gait is still unexplained. Each fix closes part of it; none closes all of it.",
+        "<b>Decision for you</b> (section 7): which setup changes to adopt for the baseline, and whether to test "
+        "them together, before any Stage 3 (FastSAC) work.",
     ]:
         st.append(P("&bull; " + b))
     st.append(PageBreak())
@@ -180,7 +179,7 @@ def build():
                   ["Training throughput", "~950-1,030 env steps/s", "62 env steps/s"],
                   ["GPU use", "92-95%, 4.8 of 8 GB, ~140-150 W, <= 66 C", "low"],
                   ["Compile", "188 s first run, 38 s with the compile cache", "-"],
-                  ["GPU-hours used in Stage 2", "~6.5 incl. failed launches and E014 (cap 25)", "-"]],
+                  ["GPU-hours used in Stage 2", "~16 incl. failed launches and overnight checks (cap 25)", "-"]],
                  [1.6, 2.8, 2.6]),
            P("Getting the first run going took three failed launches, all GPU-memory problems with the 1M-step "
              "replay buffer being copied (E012). The fixes do not change results (Pendulum reproduces exactly).", S),
@@ -209,7 +208,7 @@ def build():
                   ["Mean forward speed >= 1 m/s", "met by final checkpoints of seeds 1 and 2 (1.13, 1.19 m/s held-out)"],
                   ["Forward locomotion in video", "yes"],
                   ["Reproducible across seeds", "all 3 seeds walk at ~1 m/s; stability varies (2-5 of 10)"],
-                  ["Comparable across simulators", "MJX and CPU evals agree checkpoint by checkpoint; formal MJX held-out pending"]],
+                  ["Comparable across simulators", "met: held-out on both sims agrees (speed within 0.03 m/s; E021)"]],
                  [2.6, 4.4]),
            PageBreak()]
 
@@ -268,20 +267,26 @@ def build():
            P("7. Remaining setup differences from SB3, ranked", H1),
            table([["#", "Difference", "Status", "Cost to check"],
                   ["1", "Parallel data regime: 256 transitions per policy version, updates in bursts of 256",
-                   "E014: partial effect (one seed)", "2 more 32-env seeds: ~2.8 GPU-h"],
+                   "E014: partial (one seed), E017 agrees", "2 more 32-env seeds: ~2.8 GPU-h"],
                   ["2", "Exploration bound (std up to e^2) with start temperature 1.0 (SB3 defaults)",
-                   "E019 overnight", "done tonight (~3.5 GPU-h)"],
+                   "E019: helps survival (+11-14 pts, 2 seeds), not speed", "done (3.3 GPU-h)"],
                   ["3", "Our learner vs SB3's (any remaining code difference)",
                    "E017: matches SB3 to 1M in SB3's regime", "beyond 1M: 3M in 1-env regime, ~5.7 h"],
                   ["4", "Evaluation noise: 10 episodes per checkpoint", "E020: gap is real",
                    "done (CPU, 31 min)"],
-                  ["5", "Physics: MJX solver settings vs CPU MuJoCo", "checkpoints agree across sims",
-                   "open-loop trajectory comparison, minutes"],
+                  ["5", "Physics: MJX solver settings vs CPU MuJoCo", "E021: held-out agrees; SB3 policies walk "
+                   "as well on MJX", "low priority now"],
                   ["6", "Vectorised reset / truncation bookkeeping", "unit-tested (E010)", "code review, minutes"]],
                  [0.3, 2.9, 1.8, 2.0]), Spacer(1, 6),
-           P("<b>Decision for you:</b> which setup fix to adopt, given the overnight results, before any Stage 3 "
-             "(FastSAC) ablations. FastSAC-specific changes (LayerNorm, critic averaging, C51, larger batch) stay "
-             "parked until then. GPU-hours used so far: about 11 of the 25-hour cap before tonight's E017/E019.")]
+           P("<b>Proposed next step (your call).</b> Adopt the std cap (it helped on both seeds and costs no "
+             "wall-clock time). Then two runs, about 4.5 GPU-hours, which fits in the ~9 remaining: (a) the cap on "
+             "seed 2 at 256 envs, to complete 3 seeds (~1.6 h); (b) the cap together with 32 envs, one seed, 3M "
+             "steps (~2.8 h; 32 envs is ~3x slower per step). If (b) reaches SB3's late survival, it becomes the "
+             "nominal baseline for the actuator work. The slower gait would then be the next thing to explain, "
+             "and the simulator is now ruled out as its cause (E021)."),
+           P("<b>Decision for you:</b> approve those two runs, pick a different setup change, or stop here and "
+             "accept the baseline as is. FastSAC-specific changes (LayerNorm, critic averaging, C51, larger batch) "
+             "stay parked until you decide. GPU-hours used: about 16 of the 25-hour cap.")]
 
     SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.7 * inch, rightMargin=0.7 * inch,
                       topMargin=0.6 * inch, bottomMargin=0.6 * inch,
