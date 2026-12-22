@@ -293,6 +293,7 @@ def main():
     p.add_argument("--target-reduce", default="min")
     p.add_argument("--logp-sb3-eps", type=float, default=1e-6)
     p.add_argument("--log-std-max", type=float, default=2.0)
+    p.add_argument("--mean-reg", type=float, default=0.0)
     p.add_argument("--deterministic-gpu", action="store_true", help="see top of file (handled before jax import)")
     a = p.parse_args()
     vals = {f: getattr(a, f) for f in TrainConfig.__dataclass_fields__}
@@ -302,7 +303,7 @@ def main():
     sc = SACConfig(obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=tuple(int(h) for h in a.hidden.split(",")),
                    gamma=a.gamma, tau=a.tau, lr=a.lr, batch_size=a.batch_size, init_alpha=a.init_alpha,
                    target_entropy=a.target_entropy, layer_norm=a.layer_norm, target_reduce=a.target_reduce,
-                   logp_sb3_eps=a.logp_sb3_eps, log_std_max=a.log_std_max)
+                   logp_sb3_eps=a.logp_sb3_eps, log_std_max=a.log_std_max, mean_reg=a.mean_reg)
     nets.LOG_STD_MAX = sc.log_std_max  # read at trace time by nets.actor_forward
     train(tc, sc, env)
 

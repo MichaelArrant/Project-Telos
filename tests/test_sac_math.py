@@ -207,3 +207,16 @@ def test_sb3_logprob_form_bounds_saturation_penalty():
     assert abs(float(exact[0] - sb3[0])) < 1e-5          # unsaturated: same
     assert float(sb3[2]) >= np.log(1e-6) - 1e-9           # SB3: bounded below at -13.8
     assert float(exact[2]) < -20.0                         # exact: ~ 2*(log2 - 12) = -22.6
+
+
+def test_mean_reg_adds_original_sac_penalty():
+    """mean_reg adds reg*0.5*(mean(mu^2)+mean(log_std^2)) to the actor loss (haarnoja/sac GMM reg); 0 = unchanged."""
+    from telos_sac.sac import actor_loss_fn
+    import dataclasses
+    cfg = SACConfig(obs_dim=3, act_dim=2, hidden=(4, 4))
+    actor, tgt = _constant_nets(cfg, q1=5.0, q2=3.0, mean=0.7, log_std=np.log(0.5))
+    obs, eps = jnp.ones((4, 3)), jnp.zeros((4, 2))
+    l0, _ = actor_loss_fn(actor, cfg, tgt, 0.2, obs, eps)
+    l1, _ = actor_loss_fn(actor, dataclasses.replace(cfg, mean_reg=1e-3), tgt, 0.2, obs, eps)
+    expected = 1e-3 * 0.5 * (0.7 ** 2 + np.log(0.5) ** 2)
+    assert abs(float(l1 - l0) - expected) < 1e-9

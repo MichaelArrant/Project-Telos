@@ -879,3 +879,29 @@ Same final checkpoints and seeds (5000–5049) as E015 (CPU). 50 episodes each, 
 **Decision rules (written before any results):**
 - **E022 (extends E019's rule):** the cap helps on seed 2 if survival over 1.5–3M beats baseline s2's 76%, AND no fewer late checkpoints pass than baseline s2's 4/10.
 - **E023:** it reaches SB3 level if survival over 1.5–3M is ≥ 94% (the lower SB3 seed), AND mean speed over the same window is ≥ 1.19 m/s (the lower SB3 seed).
+
+## 2026-12-22 08:00 — E024: gait and saturation analysis (CPU only); E025 queued
+
+**Question.** Why do the JAX policies fall more, and (apparently) walk slower? Michael asked for a web search first. Notes and sources: `docs/notes/2026-12-22_gait_speed_research.md`.
+
+**E024: final checkpoints, 10 dev seeds, deterministic, CPU MuJoCo** (`experiments/gait_analysis.py`).
+- **The "slower gait" mostly doesn't hold at the final checkpoints.** SB3 s0 walks at 1.12 m/s, the same as our seeds (1.01–1.22); the cap seeds reach 1.29–1.46 m/s. The gap in the late training window comes from our runs reaching speed later, plus one fast SB3 seed.
+- **Gait shape does not differ consistently.** Step rate, stride, flight time and lean vary by seed, and the two groups overlap.
+- **Control cost is not the reason.** It is only ~0.03 per step higher.
+- **The consistent difference is action saturation.** Our policies hold 30–47% of actions at the bound, against 16–18% for SB3. Two baseline policies have pre-tanh means of 9–15, where tanh' ≈ 0.
+- **Falls go with saturation, in SB3's policies too.** 7 of 12 falls happen in the first 1–3 s.
+
+**E024b: saturation vs training steps** (`experiments/saturation_vs_steps.py`, 5 seeds per checkpoint).
+- All setups look alike up to 1M steps.
+- SB3 also saturates around 1.5–2.5M, then backs off to 12–15% by 3M.
+- Our 256-env runs stay at 34–48%, and their pre-tanh means blow up to 10–28 at some checkpoints. The std cap does not prevent this.
+
+**Failure analysis.** Our policy does not leave the saturated, bang-bang regime late in training. This would explain both the extra falls and the slower late progress. The cause inside the 256-env regime is still open: replay ratio with burst updates, or tanh distribution shift.
+
+**Compute.** CPU only, ~2.5 min.
+
+**E025 (decided under the autonomy rule, queued after E023).**
+- Change: std cap + the original SAC pre-tanh regularization, `--mean-reg 1e-3`. This term comes from haarnoja/sac; SB3 omits it.
+- Run: seed 0, 256 envs, 3M steps.
+- The code change is off by default. A unit test was added, and the math tests pass.
+- **Pre-set rule** (vs cap-only s0): survival over 1.5–3M > 80%, AND final saturation < 46%, AND late passes ≥ 3/10.

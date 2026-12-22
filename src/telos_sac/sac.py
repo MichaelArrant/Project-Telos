@@ -42,6 +42,7 @@ class SACConfig:
     layer_norm: bool = False        # ablation hook (FastSAC uses LayerNorm)
     target_reduce: str = "min"      # ablation hook: "min" (clipped double Q) or "mean" (FastSAC)
     log_std_max: float = 2.0        # SB3 = 2 (std <= e^2); FastSAC caps pre-tanh std at 1 (log_std_max 0). Setup check E019
+    mean_reg: float = 0.0           # original SAC (haarnoja/sac GMM): reg*0.5*(mean(mu^2)+mean(log_std^2)), reg=1e-3. SB3 = 0. E025
     logp_sb3_eps: float = 1e-6      # 1e-6 = SB3's log(1-a^2+1e-6) (vanilla baseline); 0 = exact form (ablation)
 
     @property
@@ -112,7 +113,10 @@ def actor_loss_fn(actor, cfg, critic, alpha, obs, eps):
     mean, log_std = nets.actor_forward(actor, obs, cfg.layer_norm)
     a, logp, _ = sample_tanh_gaussian(mean, log_std, eps, cfg.logp_sb3_eps)
     q = reduce_q(nets.critics_forward(critic, obs, a, cfg.layer_norm), "min")  # actor always uses min (SB3)
-    return jnp.mean(alpha * logp - q), (logp, log_std, a)
+    loss = jnp.mean(alpha * logp - q)
+    if cfg.mean_reg > 0:  # trace-time branch: default graph unchanged
+        loss = loss + cfg.mean_reg * 0.5 * (jnp.mean(mean ** 2) + jnp.mean(log_std ** 2))
+    return loss, (logp, log_std, a)
 
 
 def polyak(target, online, tau):
