@@ -6,7 +6,7 @@ Every picture used in a report is saved here under its phase folder, so each rep
 
 | File | What it shows | Source |
 |---|---|---|
-| `seed_runs_256_humanoids.png` (+ `.svg`) | Stage 2: 3 JAX SAC runs (seeds 0, 1, 2), one policy each shared by 256 humanoids, run one after another. Snapshot from 2026-12-21 ~8 PM (seed 1 running) | Exact diagram posted in the project chat 2026-12-21 (its SVG source, rendered to PNG with headless Edge at 2x) |
+| `seed_runs_256_humanoids.png` (+ `.svg`) | Stage 2: 3 JAX SAC runs (seeds 0, 1, 2), one policy each shared by 256 humanoids, run one after another. Timeless version for the final report | The diagram posted in the project chat 2026-12-21 (its SVG source), with status labels and times removed and neutral per-seed colours at Michael's request; rendered to PNG with headless Edge at 2x |
 | `parallel_two_kinds.png` | The two kinds of "parallel": A = one learner with many bodies, B = many independent runs | `reports/make_report.py` (fig_parallel) |
 | `phases.png`, `sac_curves.png`, `cross_sim.png`, `mjx_scaling.png`, `throughput.png`, `time_to_quality.png`, `reward_components.png`, `gait_strip.png` | Figures from the 2026-12-21 progress report | `reports/make_report.py` |
 | `stage2_curves_vs_steps.png`, `stage2_return_vs_wallclock.png`, `stage2_late_checkpoints.png` | Stage 2: JAX SAC vs SB3 learning curves, wall-clock, Phase 1 status of the late checkpoints | `reports/stage2_figures.py` |
