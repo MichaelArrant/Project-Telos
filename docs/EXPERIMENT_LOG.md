@@ -771,3 +771,13 @@ Early curve: at 50k/100k/200k/500k the return was 475/790/1,172/4,790, vs SB3's 
 **CPU evals** (last 10 checkpoints, 0.55–1.0M): 0/10 pass Phase 1, but only on speed (0.42–0.50 m/s). The 950k checkpoint has 100% survival. This is expected at 1M; SB3 was also below 1 m/s at 1M (E003).
 
 **Compute:** 1.89 h wall (CPU sim; the GPU only for small updates).
+
+## 2026-12-22 02:25 — E021 queued: held-out check on the MJX simulator
+
+`experiments/run_stage2_heldout_mjx.sh` runs detached and waits for the overnight queue to finish, so only one GPU job runs at a time.
+
+It evaluates the same final checkpoints as the CPU held-out check (E015), on seeds 5000–5049, on MJX:
+- JAX s0–s2: `actor_3008000.pkl`;
+- SB3 s0/s1: `final_model.zip`, exported to `final_actor.npz` with the new `experiments/export_sb3_actor.py`.
+
+Purpose: D003 criterion 5, "comparable on both simulators". Expected to finish around 6 AM.
