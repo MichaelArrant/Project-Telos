@@ -2,6 +2,19 @@
 
 Short running log of where Telos stands. Newest first.
 
+## Standing working rules (from Michael)
+
+- **Search before rabbit holes (2026-12-21):** when stuck or debugging something unexpected, first search the web and literature to see whether others have hit and solved it. Record what was found, with links, in `docs/notes/`.
+- **Pictures:** save the exact picture when asked (never a redrawn one); report pictures go in `docs/figures/phaseN/`. See `docs/figures/README.md`.
+- **Logs:** dated, append-only experiment log; failure analysis for every failure or odd result; log compute time for everything.
+- **Scope:** SAC is primary (PPO secondary). Fix and verify the setup before tuning; no FastSAC (Stage 3) without Michael's review.
+
+## 2026-12-21 (late): Stage 2 done; investigating the gap to SB3
+
+- JAX SAC on MJX (256 envs, SB3 settings): all 3 seeds walk, at ~1.6-1.7 h per 3M steps vs 13.4 h for SB3. Late checkpoints passing Phase 1: 2, 5 and 4 of 10 (SB3: 8 and 9). Held-out final survival: 36/98/90% (SB3: 96/100%). See E013-E016.
+- Running overnight: E014 (32 envs) and an automatic follow-up per D004. Literature check: `docs/notes/2026-12-21_literature_parallel_sac.md`.
+- Report draft: `reports/make_stage2_report.py` -> `reports/Telos_stage2_report.pdf`.
+
 ## 2026-12-21 (00:40): MJX decision, GPU training works
 
 - Decision D001 (Michael): move training to MuJoCo MJX (GPU-batched) in WSL2 Ubuntu-22.04 (`~/telos-mjx`: jax 0.6.2 CUDA 12, mujoco/mjx 3.17.0, brax 0.14.1).
