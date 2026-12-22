@@ -1067,3 +1067,28 @@ Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
 **Lesson:** any new jitted training path gets a short **full-size-buffer** GPU memory test before a long launch, not just a CPU smoke test.
 
 **14:05 update:** fix 2 passed a 32k-step GPU test with the full 1M buffer (`--collect-per-update 8`, 32 envs): no OOM, 21,760 updates, ~500 env steps/s after compile. A second bug was found: the chain script's `rc=$?` read the exit code of `$(date)`, not of the trainer. That is why the OOM was logged as rc=0; fixed. The failed run is archived as `runs/failed_oom_sac_jax_hum_env32_burst256_s0`. **E027 relaunched at ~14:04**, unchanged otherwise (32 envs, seed 0, 1.5M, burst 256). Its decision rule from `2026-12-22_parallelism_question.md` stands.
+
+## 2026-12-22 15:30 — E027 result: 32 envs + update bursts of 256, seed 0. Pre-set rule: ENV COUNT matters, not burst size (narrow, one seed)
+
+**Run:** `runs/sac_jax_hum_env32_burst256_s0` (relaunch), 1.508M steps in 4,450 s (**1.24 GPU-h**). Compile 44 s; evals 1,230 s; 339 env steps/s overall. The failed first launch cost ~0.1 GPU-h plus ~25 min of fix and memory test.
+
+| seed 0, window 1.0–1.5M | survival | speed | late CPU passes (to 1.5M) |
+|---|---|---|---|
+| 256 envs (baseline, burst 256) | 46% | 0.51 | – |
+| 32 envs, burst 32 (E014) | 71% | 0.60 | 0/10 |
+| **32 envs, burst 256 (E027)** | **67%** | 0.67 | 0/10 |
+
+**Verdict (rule set before the run):** 67% ≥ 65%, so **env count / state diversity is what matters, not the burst of 256 updates.** Making 32 envs update in 256-update bursts cost only 4 points; going to 256 envs costs ~25.
+
+**Reading:**
+- The update schedule (factor c in the confound table) is ruled out as the main cause on this seed.
+- What is left is tied to N itself:
+  - (a) correlated or less diverse start states per batch of data;
+  - (b) the buffer filling with many short early-episode trajectories in parallel;
+  - (d) the policy version per transition.
+- Per the rule, the next test would be N = 256 with a 32-env-like update schedule. **NOT launched: Michael's hold (no experiments until he aligns with his other advisor).**
+- 0/10 CPU passes is expected at 1.5M. E014 was also 0/10.
+
+**Caveats:**
+- One seed per side, and 67% is only 2 points above the cutoff. The rule's "in between" band (59–65%) is close.
+- A second seed pair would be needed to call it firmly.

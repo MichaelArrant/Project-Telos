@@ -25,4 +25,18 @@ The rules were set before each run (`experiments/d007_decide.py`; numbers in `re
 - E027: first launch failed with a GPU OOM in new code; see EXPERIMENT_LOG.
 
 ## Parallelism (E027)
-Pending; see `2026-12-22_parallelism_question.md`.
+Seed 0, survival over 1.0–1.5M:
+- 256 envs: 46%.
+- 32 envs (E014): 71%.
+- **32 envs updating in bursts of 256: 67%.**
+
+The pre-set cutoff was ≥ 65%, so the **env count itself matters, not the burst size**. That makes "smaller bursts" an unlikely cheap fix. One seed, and a narrow margin. Next test per the rule: 256 envs with a 32-env-like update schedule. Not launched (hold).
+
+## Where Phase 1 stands
+- **Best candidate: 256 envs + std cap + pre-tanh penalty.** 1.7 h per run, 89% late survival, 6/10 passes, final checkpoint passes. Saturation is close to SB3. Unproven beyond seed 0.
+- **Not yet at SB3 reliability:** 89% vs 94–96% late survival, and 6/10 vs 8–9/10 passes.
+- **Options for the review with Michael:**
+  - (1) confirm the best candidate on 2 more seeds (~3.4 GPU-h), then validate on the reserved seeds;
+  - (2) also try FastSAC's other changes;
+  - (3) accept SB3 or the current best with documented variance.
+- All three need his go. Hold in force.
