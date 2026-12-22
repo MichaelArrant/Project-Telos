@@ -594,3 +594,22 @@ At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.
 - JAX seed 1 is close (98%, 1.13 m/s).
 - JAX seed 0's final checkpoint lands in one of its unstable phases (36%), consistent with its dev-seed result (70%).
 - The ordering is the same as on the dev seeds: SB3 s1 > JAX s1 ≈ SB3 s0 >> JAX s0. Held-out and dev evaluations agree on the picture.
+
+## 2026-12-21 — E016: are the falls caused by deterministic evaluation? (No)
+
+**Question.** The E013 checklist noted a clue: in training, the stochastic policy averaged near-full episodes, while deterministic evals fell often. Is the mean action tanh(μ) brittle in a way the sampled policy is not?
+
+**Test.** `experiments/diag_stoch_vs_det.py`: the same checkpoint played deterministically and stochastically (u = μ + σ·ε, numpy rng seed 0). CPU simulator, dev seeds 1000–1009. Results in `results/stage2/diag_stoch_vs_det.json`.
+
+| checkpoint | deterministic survival / speed | stochastic survival / speed |
+|---|---|---|
+| s0 2.61M (bad) | 0% / 0.71 | 0% / 0.66 |
+| s0 2.91M (bad) | 10% / 0.96 | 50% / 1.09 |
+| s0 3.01M (final) | 70% / 1.01 | 40% / 0.98 |
+| s1 2.80M (bad) | 10% / 0.96 | 0% / 0.93 |
+| s1 2.96M (good) | 100% / 1.16 | 100% / 1.15 |
+
+**Conclusion.**
+- No systematic difference: bad checkpoints are bad both ways, and good ones are good both ways (1 of 4 non-trivial cases favours stochastic, 2 favour deterministic). The "brittle mean action" hypothesis is rejected.
+- The earlier "clue" came from comparing aggregate training episodes, which span many policy versions, with single-checkpoint evals.
+- The instability is in the policy itself across updates: policy quality oscillates between nearby checkpoints, 51k env steps (~51k gradient updates) apart. Remaining candidates: the data regime (E014) and seed variance.

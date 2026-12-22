@@ -1,0 +1,782 @@
+{
+ "runs/sac_jax_hum_base_s0/checkpoints/actor_2611200.pkl": {
+  "deterministic": {
+   "survival": 0.0,
+   "return_mean": 1778.8618652535195,
+   "speed_mean": 0.7128972851332829,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 176,
+     "return": 955.404464913773,
+     "speed": 0.7451775481414731
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 129,
+     "return": 698.7430226768378,
+     "speed": 0.7204852459030185
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 589,
+     "return": 3302.7886218536214,
+     "speed": 0.8037200429680147
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 151,
+     "return": 806.7476269858531,
+     "speed": 0.6547420466531366
+    },
+    {
+     "seed": 1004,
+     "survived": false,
+     "length": 103,
+     "return": 551.2233441037425,
+     "speed": 0.6625663236364311
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 693,
+     "return": 3869.456396886542,
+     "speed": 0.7792589191881923
+    },
+    {
+     "seed": 1006,
+     "survived": false,
+     "length": 146,
+     "return": 771.1941044548638,
+     "speed": 0.5606704272486834
+    },
+    {
+     "seed": 1007,
+     "survived": false,
+     "length": 597,
+     "return": 3333.270599938393,
+     "speed": 0.7813100592784349
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 514,
+     "return": 2915.444877639779,
+     "speed": 0.8454385056462982
+    },
+    {
+     "seed": 1009,
+     "survived": false,
+     "length": 112,
+     "return": 584.345593081786,
+     "speed": 0.5756037326691459
+    }
+   ]
+  },
+  "stochastic": {
+   "survival": 0.0,
+   "return_mean": 1401.4088159238931,
+   "speed_mean": 0.6589832765435804,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 249,
+     "return": 1374.9652909040938,
+     "speed": 0.7670014289769196
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 220,
+     "return": 1197.3418619813772,
+     "speed": 0.7021417987976724
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 355,
+     "return": 1956.3351419563114,
+     "speed": 0.7480238319474789
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 229,
+     "return": 1181.1247619060887,
+     "speed": 0.47853357815511716
+    },
+    {
+     "seed": 1004,
+     "survived": false,
+     "length": 288,
+     "return": 1625.5021692157954,
+     "speed": 0.8425893122008818
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 548,
+     "return": 3036.5135924060473,
+     "speed": 0.7567989595243271
+    },
+    {
+     "seed": 1006,
+     "survived": false,
+     "length": 82,
+     "return": 402.6209904260593,
+     "speed": 0.30152747353498055
+    },
+    {
+     "seed": 1007,
+     "survived": false,
+     "length": 118,
+     "return": 639.4250806753629,
+     "speed": 0.736650545367424
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 112,
+     "return": 591.545585952986,
+     "speed": 0.5555431004842084
+    },
+    {
+     "seed": 1009,
+     "survived": false,
+     "length": 369,
+     "return": 2008.713683814809,
+     "speed": 0.7010227364467937
+    }
+   ]
+  }
+ },
+ "runs/sac_jax_hum_base_s0/checkpoints/actor_2905600.pkl": {
+  "deterministic": {
+   "survival": 0.1,
+   "return_mean": 2926.138531487919,
+   "speed_mean": 0.9591526702711513,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 130,
+     "return": 701.8105370213407,
+     "speed": 0.6801566054258232
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 642,
+     "return": 3822.8390951559304,
+     "speed": 1.0596988549632251
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 314,
+     "return": 1850.2825913777262,
+     "speed": 1.030856015638267
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 141,
+     "return": 800.8230627089745,
+     "speed": 0.937449478777056
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 5926.682968673772,
+     "speed": 1.0131053647621797
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 698,
+     "return": 4146.752762657006,
+     "speed": 1.0443068068987575
+    },
+    {
+     "seed": 1006,
+     "survived": false,
+     "length": 349,
+     "return": 2040.4551262380019,
+     "speed": 0.9914838699710777
+    },
+    {
+     "seed": 1007,
+     "survived": false,
+     "length": 770,
+     "return": 4525.235946504348,
+     "speed": 1.0079501721791488
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 622,
+     "return": 3642.3044049661407,
+     "speed": 0.9955389483910396
+    },
+    {
+     "seed": 1009,
+     "survived": false,
+     "length": 320,
+     "return": 1804.198819575953,
+     "speed": 0.8309805857049382
+    }
+   ]
+  },
+  "stochastic": {
+   "survival": 0.5,
+   "return_mean": 4634.871462234829,
+   "speed_mean": 1.0873380840033717,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 817,
+     "return": 4889.723663972481,
+     "speed": 1.0937874476347453
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 378,
+     "return": 2218.20627875876,
+     "speed": 1.0044474936736343
+    },
+    {
+     "seed": 1002,
+     "survived": true,
+     "length": 1000,
+     "return": 6059.082661679466,
+     "speed": 1.1448142252586968
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 554,
+     "return": 3298.382724990984,
+     "speed": 1.0850181768102307
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 6041.777914282398,
+     "speed": 1.119003505169134
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 266,
+     "return": 1549.25724069592,
+     "speed": 0.9919673898776774
+    },
+    {
+     "seed": 1006,
+     "survived": true,
+     "length": 1000,
+     "return": 5959.618592642921,
+     "speed": 1.064508500573749
+    },
+    {
+     "seed": 1007,
+     "survived": true,
+     "length": 1000,
+     "return": 6091.391895801848,
+     "speed": 1.1673367424111507
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 699,
+     "return": 4121.928399328963,
+     "speed": 1.017434392492871
+    },
+    {
+     "seed": 1009,
+     "survived": true,
+     "length": 1000,
+     "return": 6119.34525019454,
+     "speed": 1.1850629661318295
+    }
+   ]
+  }
+ },
+ "runs/sac_jax_hum_base_s0/checkpoints/actor_3008000.pkl": {
+  "deterministic": {
+   "survival": 0.7,
+   "return_mean": 4845.639710158607,
+   "speed_mean": 1.0076913994306669,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": true,
+     "length": 1000,
+     "return": 6046.601495069411,
+     "speed": 1.129735780133821
+    },
+    {
+     "seed": 1001,
+     "survived": true,
+     "length": 1000,
+     "return": 5871.932951357843,
+     "speed": 1.016582158514295
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 81,
+     "return": 410.4616835551314,
+     "speed": 0.42035589862636674
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 776,
+     "return": 4581.761741617995,
+     "speed": 1.0285899167125518
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 5998.226165687313,
+     "speed": 1.1111020568456618
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 278,
+     "return": 1617.3371580239082,
+     "speed": 0.9942226179656403
+    },
+    {
+     "seed": 1006,
+     "survived": true,
+     "length": 1000,
+     "return": 6009.0968749816775,
+     "speed": 1.1101221755358452
+    },
+    {
+     "seed": 1007,
+     "survived": true,
+     "length": 1000,
+     "return": 6020.485463232625,
+     "speed": 1.111322292730422
+    },
+    {
+     "seed": 1008,
+     "survived": true,
+     "length": 1000,
+     "return": 5923.114495122116,
+     "speed": 1.0657439791460488
+    },
+    {
+     "seed": 1009,
+     "survived": true,
+     "length": 1000,
+     "return": 5977.379072938055,
+     "speed": 1.0891371180960163
+    }
+   ]
+  },
+  "stochastic": {
+   "survival": 0.4,
+   "return_mean": 3981.466964538458,
+   "speed_mean": 0.9752087815994622,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 166,
+     "return": 905.2745655965048,
+     "speed": 0.6988867639226866
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 354,
+     "return": 2053.6931250735893,
+     "speed": 0.9644082959346477
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 195,
+     "return": 1065.634969529069,
+     "speed": 0.716650383627597
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 937,
+     "return": 5662.822474110579,
+     "speed": 1.1478317552787962
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 5937.7247386570125,
+     "speed": 1.0633019989653336
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 861,
+     "return": 5145.548212503374,
+     "speed": 1.096665054560416
+    },
+    {
+     "seed": 1006,
+     "survived": true,
+     "length": 1000,
+     "return": 6009.666292812651,
+     "speed": 1.1136918261312274
+    },
+    {
+     "seed": 1007,
+     "survived": true,
+     "length": 1000,
+     "return": 6006.965643198961,
+     "speed": 1.1236375291631366
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 187,
+     "return": 1013.9854495352729,
+     "speed": 0.6964269092744981
+    },
+    {
+     "seed": 1009,
+     "survived": true,
+     "length": 1000,
+     "return": 6013.354174367563,
+     "speed": 1.1305872991362818
+    }
+   ]
+  }
+ },
+ "runs/sac_jax_hum_base_s1/checkpoints/actor_2803200.pkl": {
+  "deterministic": {
+   "survival": 0.1,
+   "return_mean": 2923.436019488428,
+   "speed_mean": 0.9602567640519288,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 747,
+     "return": 4519.916141925718,
+     "speed": 1.1514826322193288
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 75,
+     "return": 387.953818791136,
+     "speed": 0.4677806159128741
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 319,
+     "return": 1882.822451761269,
+     "speed": 1.0330163775892225
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 82,
+     "return": 430.8739727349235,
+     "speed": 0.5830579930978848
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 6108.368093413687,
+     "speed": 1.1857794606096888
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 680,
+     "return": 4138.033354989272,
+     "speed": 1.1905290639631156
+    },
+    {
+     "seed": 1006,
+     "survived": false,
+     "length": 803,
+     "return": 4877.497434767702,
+     "speed": 1.1657213141929816
+    },
+    {
+     "seed": 1007,
+     "survived": false,
+     "length": 90,
+     "return": 480.12109093070603,
+     "speed": 0.6185794553710962
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 565,
+     "return": 3395.7281859895793,
+     "speed": 1.1086320113421975
+    },
+    {
+     "seed": 1009,
+     "survived": false,
+     "length": 502,
+     "return": 3013.0456495802896,
+     "speed": 1.0979887162208986
+    }
+   ]
+  },
+  "stochastic": {
+   "survival": 0.0,
+   "return_mean": 2004.2804759185988,
+   "speed_mean": 0.9319997888621254,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": false,
+     "length": 234,
+     "return": 1316.1205192848522,
+     "speed": 0.829890619026686
+    },
+    {
+     "seed": 1001,
+     "survived": false,
+     "length": 239,
+     "return": 1377.5407366625586,
+     "speed": 0.9143247513474043
+    },
+    {
+     "seed": 1002,
+     "survived": false,
+     "length": 148,
+     "return": 835.1794008755942,
+     "speed": 0.8561372943884388
+    },
+    {
+     "seed": 1003,
+     "survived": false,
+     "length": 165,
+     "return": 918.1991916037557,
+     "speed": 0.7979636817292358
+    },
+    {
+     "seed": 1004,
+     "survived": false,
+     "length": 904,
+     "return": 5479.697633846245,
+     "speed": 1.1707828391534143
+    },
+    {
+     "seed": 1005,
+     "survived": false,
+     "length": 317,
+     "return": 1876.9636716792593,
+     "speed": 1.0638101564597457
+    },
+    {
+     "seed": 1006,
+     "survived": false,
+     "length": 612,
+     "return": 3705.7133331279024,
+     "speed": 1.1652174306778598
+    },
+    {
+     "seed": 1007,
+     "survived": false,
+     "length": 144,
+     "return": 790.2145133734483,
+     "speed": 0.75716405967254
+    },
+    {
+     "seed": 1008,
+     "survived": false,
+     "length": 511,
+     "return": 3041.517890058579,
+     "speed": 1.064813453202635
+    },
+    {
+     "seed": 1009,
+     "survived": false,
+     "length": 129,
+     "return": 701.657868673793,
+     "speed": 0.6998936029632932
+    }
+   ]
+  }
+ },
+ "runs/sac_jax_hum_base_s1/checkpoints/actor_2956800.pkl": {
+  "deterministic": {
+   "survival": 1.0,
+   "return_mean": 6061.202980916116,
+   "speed_mean": 1.1618278359342762,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": true,
+     "length": 1000,
+     "return": 6057.106256559879,
+     "speed": 1.1632495664971907
+    },
+    {
+     "seed": 1001,
+     "survived": true,
+     "length": 1000,
+     "return": 6050.528395774782,
+     "speed": 1.1543415623739315
+    },
+    {
+     "seed": 1002,
+     "survived": true,
+     "length": 1000,
+     "return": 6042.407478161785,
+     "speed": 1.141084400868314
+    },
+    {
+     "seed": 1003,
+     "survived": true,
+     "length": 1000,
+     "return": 6074.979894769374,
+     "speed": 1.1804515535416626
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 6061.5747629525,
+     "speed": 1.159577925480126
+    },
+    {
+     "seed": 1005,
+     "survived": true,
+     "length": 1000,
+     "return": 6076.47511329556,
+     "speed": 1.1723523877401754
+    },
+    {
+     "seed": 1006,
+     "survived": true,
+     "length": 1000,
+     "return": 6062.655031459386,
+     "speed": 1.1604862465076744
+    },
+    {
+     "seed": 1007,
+     "survived": true,
+     "length": 1000,
+     "return": 6050.7238783475805,
+     "speed": 1.1586395928981876
+    },
+    {
+     "seed": 1008,
+     "survived": true,
+     "length": 1000,
+     "return": 6059.807949121047,
+     "speed": 1.1597197691073962
+    },
+    {
+     "seed": 1009,
+     "survived": true,
+     "length": 1000,
+     "return": 6075.771048719268,
+     "speed": 1.1683753543281055
+    }
+   ]
+  },
+  "stochastic": {
+   "survival": 1.0,
+   "return_mean": 6047.629275908211,
+   "speed_mean": 1.147901313576972,
+   "episodes": [
+    {
+     "seed": 1000,
+     "survived": true,
+     "length": 1000,
+     "return": 6044.815061436927,
+     "speed": 1.1473015237560362
+    },
+    {
+     "seed": 1001,
+     "survived": true,
+     "length": 1000,
+     "return": 6023.198065981145,
+     "speed": 1.125175648839688
+    },
+    {
+     "seed": 1002,
+     "survived": true,
+     "length": 1000,
+     "return": 6028.113763988255,
+     "speed": 1.13403463468082
+    },
+    {
+     "seed": 1003,
+     "survived": true,
+     "length": 1000,
+     "return": 6062.712190447764,
+     "speed": 1.1634227879342163
+    },
+    {
+     "seed": 1004,
+     "survived": true,
+     "length": 1000,
+     "return": 6053.637808132326,
+     "speed": 1.1527150055802955
+    },
+    {
+     "seed": 1005,
+     "survived": true,
+     "length": 1000,
+     "return": 6039.558368089503,
+     "speed": 1.1398485699876548
+    },
+    {
+     "seed": 1006,
+     "survived": true,
+     "length": 1000,
+     "return": 6021.534338050977,
+     "speed": 1.129092975929799
+    },
+    {
+     "seed": 1007,
+     "survived": true,
+     "length": 1000,
+     "return": 6078.009309932875,
+     "speed": 1.182660821505535
+    },
+    {
+     "seed": 1008,
+     "survived": true,
+     "length": 1000,
+     "return": 6085.855400085589,
+     "speed": 1.1680446960460027
+    },
+    {
+     "seed": 1009,
+     "survived": true,
+     "length": 1000,
+     "return": 6038.8584529367445,
+     "speed": 1.1367164715096711
+    }
+   ]
+  }
+ }
+}
