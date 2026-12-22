@@ -7,6 +7,7 @@ Short running log of where Telos stands. Newest first.
 - **Search before rabbit holes (2026-12-21):** when stuck or debugging something unexpected, first search the web and literature to see whether others have hit and solved it. Record what was found, with links, in `docs/notes/`.
 - **Pictures:** save the exact picture when asked (never a redrawn one); report pictures go in `docs/figures/phaseN/`. See `docs/figures/README.md`.
 - **Logs:** dated, append-only experiment log; failure analysis for every failure or odd result; log compute time for everything.
+- **Long runs (2026-12-22, replaces the "25 GPU-hour cap"):** no GPU-hour budget. Ask Michael before launching a very long run (many hours, e.g. ~24 h).
 - **Scope:** SAC is primary (PPO secondary). Fix and verify the setup before tuning; no FastSAC (Stage 3) without Michael's review.
 
 ## 2026-12-22 (06:00): overnight setup checks done (D005); Stage 2 report final, awaiting Michael
@@ -16,7 +17,7 @@ Short running log of where Telos stands. Newest first.
 - E020: the gap is real, not eval noise (78% vs ~95% late survival on 50 fresh seeds).
 - E021: held-out results agree on MJX and CPU; SB3 policies walk as well on MJX.
 - Unexplained: the JAX policies' slower gait (1.0-1.1 vs 1.3-1.5 m/s).
-- Proposed (needs Michael): adopt the std cap; run the cap on seed 2 plus cap+32 envs (~4.5 GPU-h). GPU-hours used ~16 of 25.
+- Proposed (needs Michael): adopt the std cap; run the cap on seed 2 plus cap+32 envs (~4.5 GPU-h). GPU-hours used ~16 (cap cancelled, D006). D007 follow-up E022/E023 running since 07:20.
 - Report: `reports/Telos_stage2_report.pdf`. Figures: `docs/figures/phase1/`.
 
 ## 2026-12-21 (late): Stage 2 done; investigating the gap to SB3

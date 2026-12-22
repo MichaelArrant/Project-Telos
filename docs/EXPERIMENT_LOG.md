@@ -865,3 +865,17 @@ Same final checkpoints and seeds (5000–5049) as E015 (CPU). 50 episodes each, 
 - So the physics differences (Newton vs PGS, RK4) are not what makes the JAX policies walk slower. This lowers the priority of ranked item 5.
 
 **Compute:** ~0.5 GPU-h.
+
+## 2026-12-22 07:20 — D006: 25 GPU-hour cap cancelled; D007: follow-up runs approved and launched
+
+**D006 (Michael, by voice).** "cancel whatever that is. All I was saying with that was like, don't go launch some 24-hour run without like asking me." There is no GPU-hour budget now; I still ask before any very long run.
+
+**D007 (Michael).** "you can run that other 4.5-hour test." He also said he wished it had run overnight. Lesson: when a likely follow-up is cheap and inside the approved scope, queue it instead of leaving the GPU idle while waiting.
+
+**Launched** `experiments/run_stage2_followup.sh` at 07:20. It is detached and crash-tolerant, writes a heartbeat to `runs/logs/followup_heartbeat.log`, and runs CPU evals after each training run.
+- **E022:** std cap (`--log-std-max 0`), seed 2, 256 envs, 3M steps (~1.6 h). Completes 3 seeds of the cap.
+- **E023:** std cap plus 32 envs, seed 0, 3M steps (~2.8 h). Tests whether the two partial fixes combine.
+
+**Decision rules (written before any results):**
+- **E022 (extends E019's rule):** the cap helps on seed 2 if survival over 1.5–3M beats baseline s2's 76%, AND no fewer late checkpoints pass than baseline s2's 4/10.
+- **E023:** it reaches SB3 level if survival over 1.5–3M is ≥ 94% (the lower SB3 seed), AND mean speed over the same window is ≥ 1.19 m/s (the lower SB3 seed).
