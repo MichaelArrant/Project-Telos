@@ -1092,3 +1092,16 @@ Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
 **Caveats:**
 - One seed per side, and 67% is only 2 points above the cutoff. The rule's "in between" band (59–65%) is close.
 - A second seed pair would be needed to call it firmly.
+
+## 2026-12-22 16:05 — D009: Michael changes approach. Literature-guided audit (no training)
+
+Michael: stop investigating parallel SAC (a known problem). Audit our code against Sabatini et al. 2605.24975, FastSAC 2512.01996 and Raffin's blog. Prioritize existing data, propose short pilots before any full run, and conclude Phase 1 soon. No 13-h CPU runs. **Nothing is running.**
+
+The audit is in `docs/notes/2026-12-22_literature_audit.md`. Key findings from existing logs:
+- (1) Entropy sits exactly at the −17 target in every run with σ ≈ 0.5, so the tanh term must carry about −29 nats. **The low entropy target is being met through saturation.** FastSAC uses target 0.
+- (2) We do not normalize observations; scales range from 0.05 to 3,300. Both papers normalize.
+- (3) Critic and α look healthy (Q/MC 0.94–1.00, α 0.01–0.03).
+- (4) Timeout handling is already correct.
+- (5) The papers' action-bounds fix targets PD-target action spaces and does not apply to our torque control.
+
+Proposed pilots, pending Michael's go: P1 obs-norm and P2 target entropy 0 + α₀ 1e-3, each 1M steps on seed 0 on top of E025. Then freeze, 3 seeds × 3M, and validate on the reserved seeds.
