@@ -62,3 +62,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | E024 gait + E024b saturation-vs-steps analysis (CPU) | CPU (Windows, MuJoCo) | 2.5 min | no GPU |
 | 2026-12-22 | E026 fall + gait-quality analysis (7 policies x 50 dev seeds, 2 passes) | CPU (Windows, MuJoCo) | ~5 min | no GPU |
 | 2026-12-22 | E022 std cap s2 (sac_jax_hum_lsmax0_s2, 3M, 256 envs) | RTX 2080 SUPER (WSL, MJX) | 1.58 h (evals 2,524 s) | 529 env steps/s overall |
+| 2026-12-22 | E023 std cap + 32 envs s0 (sac_jax_hum_env32_lsmax0_s0, 3M) | RTX 2080 SUPER (WSL, MJX) | 2.70 h (compile 198 s, evals 2,607 s) | 308 env steps/s overall |

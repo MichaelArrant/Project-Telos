@@ -994,3 +994,29 @@ Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
 - **Side observation:** this run's final checkpoint has low saturation, 20% (mean |mu| 1.3), unlike cap s0 and s1 (46% and 38%). So saturation varies a lot between seeds even with the same setup.
 
 **Next:** E023 (cap + 32 envs) started at 08:57.
+
+## 2026-12-22 11:42 — E023 result: std cap + 32 envs, seed 0. Pre-set rule: does NOT reach SB3 level (narrow miss). Best JAX config so far
+
+**Run:** `runs/sac_jax_hum_env32_lsmax0_s0`, 3.0M steps in 9,729 s (**2.70 GPU-h**). Compile took 198 s (new trace); evals took 2,607 s. Overall 308 env steps/s.
+
+| seed 0, 1.5–3M window | survival | speed (m/s) | late CPU passes | final-ckpt saturation |
+|---|---|---|---|---|
+| 256 envs (baseline) | 66% | 0.80 | 2/10 | 47% (E024b) |
+| 256 envs + cap (E019) | 80% | 1.30 | 3/10 | 46% (E024) |
+| **32 envs + cap (E023)** | **89%** | **1.17** | **6/10** | **24%** |
+| SB3 s0 / s1 | 96% / 94% | 1.19 / 1.27 | 8/10, 9/10 | 13% / 16% |
+
+**Verdict (rule set before the run: survival ≥ 94% AND speed ≥ 1.19):** does NOT reach SB3 level. It misses both bars narrowly: 89% survival and 1.17 m/s.
+
+**Reading:**
+- On seed 0 the two partial fixes add up: 66% → 80% (cap) → 89% (cap + 32 envs) late survival.
+- Late passes reach 6/10, the most of any JAX seed-0 configuration.
+- The final checkpoint passes with 100% survival at 1.46 m/s.
+- Final saturation is 24%, about halfway between our 256-env runs (34–48%) and SB3 (13–16%).
+- **Caveats:**
+  - one seed;
+  - 32 envs costs ~1.7× the wall-clock of 256 envs (2.7 h vs 1.6 h per 3M steps), which is still ~5× faster than SB3's 13.4 h.
+
+**Failure analysis for the miss:** survival dips in two places, around 1.7–2.4M and at some late checkpoints (90% at 4 of the last 10). That matches the saturation/fall pattern from E024–E026. The remaining gap to SB3 is small but real.
+
+**Next:** E025 (cap + pre-tanh penalty, 256 envs) started at 11:41. E027 (parallelism) follows.

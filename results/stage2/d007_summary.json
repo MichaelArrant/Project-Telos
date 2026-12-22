@@ -18,7 +18,15 @@
   "text": "E022 (std cap, seed 2): survival 1.5-3M 85% vs baseline 76%; speed 0.92 vs 0.97 m/s; late passes 3/10 vs 4/10. Verdict: does NOT help on seed 2."
  },
  "E023": {
-  "pending": true
+  "run": {
+   "survival": 0.887096768425357,
+   "speed": 1.1660111315788761,
+   "n": 31,
+   "last_step": 3000000.0
+  },
+  "passes": 6,
+  "sb3_level": false,
+  "text": "E023 (std cap + 32 envs, seed 0): survival 1.5-3M 89%, speed 1.17 m/s, late passes 6/10. Bar: >= 94% and >= 1.19 m/s. Verdict: does NOT reach SB3 level."
  },
  "E025": {
   "pending": true
@@ -33,6 +41,13 @@
    "abs_mu": 1.306098272450414,
    "survival": 0.8,
    "speed": 0.9302887572406456
+  },
+  "sac_jax_hum_env32_lsmax0_s0": {
+   "ckpt": "actor_3000000.pkl",
+   "sat": 0.24000588235294112,
+   "abs_mu": 1.2142269395390373,
+   "survival": 1.0,
+   "speed": 1.4606070374791393
   }
  }
 }
