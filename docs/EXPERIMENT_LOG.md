@@ -537,3 +537,23 @@ So (2) is ruled out and (1) is the cause. Our code did not cause the NaN. The de
 3. *A remaining implementation difference.* The SB3 parity test (E010) checks one update from identical weights, not long-horizon dynamics such as Adam state across the α/critic/actor ordering. Re-check: the α trajectory over the first 50k updates of a num_envs=1 run vs SB3.
 
 **Next.** Finish seeds 1 and 2 (chain), then run the env-count A/B (within Stage 2 scope: investigating differences from SB3). No hyperparameter changes until that's done.
+
+## 2026-12-21 — E013 correction: JAX vs SB3 diagnostics at matched steps
+
+E013 said "α at 3M is ~0.007 (JAX) vs 0.020 (SB3)". **That is wrong.** It compared the JAX value at ~1.5M with SB3's value at 3M.
+
+At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.6k steps; JAX s0 vs SB3 s0 / s1):
+
+| steps | α (temperature) | critic loss | −actor loss (≈ Q − α·logπ) |
+|---|---|---|---|
+| 0.05M | 0.058 vs 0.024 / 0.023 | — | — |
+| 1.0M | 0.0125 vs 0.0150 / 0.0166 | 29 vs 28 / 48 | 461 vs 469 / 430 |
+| 1.5M | 0.0073 vs 0.0098 / 0.0113 | 11 vs 11 / 19 | 516 vs 530 / 512 |
+| 2.95M | 0.0161 vs 0.0171 / 0.0242 | 12 vs 20 / 37 | 555 vs 593 / 590 |
+
+**Reading:**
+- α starts higher in JAX at 50k. Hypothesis: the JAX run does 256 updates per vector step on a young buffer (learning_starts 10k = 39 vector steps).
+- After that, α is within about 25% of SB3's at the same step and follows the same shape (a dip around 1.5M, then a rise). So the "3x lower α" clue is withdrawn.
+- Critic loss is comparable.
+- The value of the current policy matches up to 1.5M, then falls behind SB3 (~555 vs ~590 at 3M). That fits the lower walking speed (forward reward 1.25·vx).
+- The gap opens in the late phase, not in the learning dynamics early on. Env-count A/B (E014) still stands as the main test.
