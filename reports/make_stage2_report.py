@@ -144,7 +144,7 @@ def build():
         "the simulator (MJX and CPU agree checkpoint by checkpoint) and deterministic evaluation (bad "
         "checkpoints also fall when played stochastically). Leading hypothesis: the parallel-env data regime "
         "(E014, 32 vs 256 envs).",
-        "<b>Decision for you:</b> which Stage 3 ablations to authorise (section 6).",
+        "<b>Overnight setup checks</b> (section 6) and the ranked list of remaining differences from SB3 (section 7).",
     ]:
         st.append(P("&bull; " + b))
     st.append(PageBreak())
@@ -222,27 +222,54 @@ def build():
                   ["Deterministic play is brittle", "stochastic vs deterministic play (E016)", "ruled out"],
                   ["Seed luck", "3 JAX seeds vs 2 SB3 seeds", "partly: seed 1 is much better than seed 0, but all 3 sit below SB3"],
                   ["Parallel-env data regime", "32 vs 256 envs, 1.5M steps (E014)",
-                   "see below" if e14_done else "running"]],
+                   "partial: survival halfway to SB3 (one seed)" if e14_done else "running"]],
                  [1.9, 2.4, 2.7]), Spacer(1, 6),
            img("stage2_envcount_ab.png", 7.0),
-           P(e14_txt["text"] if e14_txt else "E014 (32 envs, seed 0) result pending at the time this report was "
-             "generated.", S),
+           P("Thick green: 32 envs (E014). Verdict and numbers in section 6." if e14_txt else
+             "E014 (32 envs, seed 0) result pending at the time this report was generated.", S),
            PageBreak()]
 
-    st += [P("6. Proposed next step (for your decision)", H1),
-           P("Stage 3 is a controlled set of FastSAC-style changes, each tested against this baseline with 3 "
-             "seeds. The baseline points at instability late in training, so the changes most justified by "
-             "the evidence are the ones that stabilise the critic and the policy updates:"),
-           table([["Priority", "Change", "Why the baseline points to it"],
-                  ["1", "LayerNorm in the critic (and actor)", "late-training swings in policy quality between nearby checkpoints"],
-                  ["2", "Observation normalisation", "348 inputs with very different scales (contact forces vs angles)"],
-                  ["3", "Larger batch / tuned UTD for 256 envs", "the data regime differs from SB3's (pending E014)"],
-                  ["4", "Clipped double-Q (min) vs mean of twin critics", "FastSAC uses the mean; test, don't copy"],
-                  ["later", "C51 distributional critic, gamma 0.97, weight decay", "bigger changes; only if 1-3 don't close the gap"]],
-                 [0.7, 2.6, 3.7]),
-           P("Each ablation: 3 seeds x 3M steps, about 5 GPU-hours, run one at a time overnight. That keeps "
-             "Stage 3 inside the remaining ~18 GPU-hours of the cap. The research question (actuator dynamics) "
-             "starts once a stable nominal baseline is chosen.")]
+    ov = jl("results/stage2/overnight_summary.json") or {}
+    ov_txt = [v["text"] for k, v in sorted(ov.items()) if isinstance(v, dict) and v.get("text")]
+    st += [P("6. Overnight setup checks (D005)", H1),
+           P("You asked to fix and verify the setup before any tuning or FastSAC work. Overnight, one change per "
+             "run, each with a decision rule written before launch (docs/notes/2026-12-22_overnight_plan.md):"),
+           table([["Run", "One change vs the 256-env baseline", "What it tells us"],
+                  ["E014", "32 envs instead of 256 (seed 0, 1.5M)", "is the parallel data regime the cause?"],
+                  ["E017", "our exact SAC code fed like SB3: 1 CPU env, 1M", "is the gap in our code or in the setup?"],
+                  ["E019", "exploration cap: pre-tanh std <= 1 instead of e^2 (seeds 0-1, 3M)",
+                   "the instability cause the FastSAC paper names"]],
+                 [0.7, 3.2, 3.1]), Spacer(1, 6)]
+    for t in ([e14_txt["text"]] if e14_txt else []) + ov_txt:
+        st.append(P("&bull; " + t, S))
+    if not ov_txt:
+        st.append(P("E017 and E019 results pending when this report was generated.", S))
+    st += [P("What others have found (literature check)", H2),
+           P("The problem is known: plain SAC is widely reported as unstable or hard to scale with massively "
+             "parallel simulation, and published fixes are specific design changes. FastSAC (arXiv:2512.01996) "
+             "reports that a straightforward version was unstable and names the e^2 std bound with a large "
+             "initial temperature as a cause of excessive exploration; its main stabilisers are normalisation "
+             "layers and averaging the twin critics. Parallel Q-Learning (ICML 2023) found SAC worse than DDPG at "
+             "scale and links it to how parallel envs change the replay buffer. Full notes with links: "
+             "docs/notes/2026-12-21_literature_parallel_sac.md.", S),
+           PageBreak(),
+           P("7. Remaining setup differences from SB3, ranked", H1),
+           table([["#", "Difference", "Status", "Cost to check"],
+                  ["1", "Parallel data regime: 256 transitions per policy version, updates in bursts of 256",
+                   "E014: partial effect (one seed)", "2 more 32-env seeds: ~2.8 GPU-h"],
+                  ["2", "Exploration bound (std up to e^2) with start temperature 1.0 (SB3 defaults)",
+                   "E019 overnight", "done tonight (~3.5 GPU-h)"],
+                  ["3", "Our learner vs SB3's (any remaining code difference over long runs)",
+                   "E017 overnight", "done tonight (CPU, ~1.7 h)"],
+                  ["4", "Evaluation noise: 10 episodes per checkpoint", "not checked",
+                   "CPU only: 50-episode evals of late checkpoints, ~20 min"],
+                  ["5", "Physics: MJX solver settings vs CPU MuJoCo", "checkpoints agree across sims",
+                   "open-loop trajectory comparison, minutes"],
+                  ["6", "Vectorised reset / truncation bookkeeping", "unit-tested (E010)", "code review, minutes"]],
+                 [0.3, 2.9, 1.8, 2.0]), Spacer(1, 6),
+           P("<b>Decision for you:</b> which setup fix to adopt, given the overnight results, before any Stage 3 "
+             "(FastSAC) ablations. FastSAC-specific changes (LayerNorm, critic averaging, C51, larger batch) stay "
+             "parked until then. GPU-hours used so far: about 11 of the 25-hour cap before tonight's E017/E019.")]
 
     SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.7 * inch, rightMargin=0.7 * inch,
                       topMargin=0.6 * inch, bottomMargin=0.6 * inch,
