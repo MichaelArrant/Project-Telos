@@ -950,3 +950,26 @@ Flagged for the baseline review, not acted on: baseline smoothness may matter a 
 **Fix during the analysis:** the first pass computed cost of transport in actuator units and actuator order, which made it ~100× too small. I fixed it to use joint-space torque and re-ran.
 
 **Compute:** ~5 min CPU.
+
+## 2026-12-22 08:25 — E027 queued: separate burst size from env count (D008 item 1)
+
+Analysis and design: `docs/notes/2026-12-22_parallelism_question.md`.
+
+**The confound.** Going from 1 env to 256 envs at UTD 1 changes four things together:
+- the update burst size;
+- the data collected per policy version;
+- the state diversity of fresh data;
+- the number of policy versions in the buffer.
+
+Total updates stay equal.
+
+**E027 setup.** Same as E014 (32 envs, seed 0, 1.5M steps, no cap), plus one change: `--collect-per-update 8`. The run collects 256 transitions with a fixed policy, then does 256 updates. That keeps E014's env count but uses the baseline's burst size.
+- New code path, used only when K > 1; the default path is unchanged.
+- Smoke test: Pendulum on CPU, K = 1 and K = 4 both solve it (−148) with equal update counts.
+
+**Pre-set rule** (mean eval survival over 1.0–1.5M):
+- ≤ 59%: burst size / staleness explains it.
+- ≥ 65%: env count / diversity explains it.
+- Between the two: inconclusive; run seed 1 of both E014 and E027.
+
+Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.

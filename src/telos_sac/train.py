@@ -60,6 +60,8 @@ class TrainConfig:
     utd: float = 1.0                 # gradient updates per env transition
     buffer_size: int = 1_000_000
     chunk_vec_steps: int = 250       # vector steps per jitted chunk
+    collect_per_update: int = 1      # E027: K vector steps collected with a fixed policy, then K*N*utd updates
+                                     # (1 = original per-vector-step path, unchanged)
     eval_every: int = 5_000          # env transitions
     eval_episodes: int = 10
     checkpoint: bool = True
@@ -139,6 +141,53 @@ def build(tc: TrainConfig, sc: SACConfig, env):
                "rew": jnp.mean(tr["rew"])}
         return (state, buf, env_carry, ep_ret, env_steps, key), out
 
+    K = tc.collect_per_update
+    if K > 1:
+        # E027 path: K collect-only vector steps with a fixed policy, then K*N*utd updates in one burst.
+        # Same updates per transition as K=1; only the burst size / data per policy version changes.
+        assert tc.chunk_vec_steps % K == 0, "chunk_vec_steps must be a multiple of collect_per_update"
+        g_block = max(1, int(round(K * n * tc.utd)))
+
+        def updates_block(state, buf, key):
+            def one(st, k):
+                kb, ku = jax.random.split(k)
+                return update(sc, st, replay.sample(buf, kb, sc.batch_size), ku)
+            return jax.lax.scan(one, state, jax.random.split(key, g_block))
+
+        def collect(carry, _):
+            state, buf, env_carry, ep_ret, env_steps, key = carry
+            key, k_act, k_env = jax.random.split(key, 3)
+            obs = env_carry[1]
+            rand_a = jax.random.uniform(k_act, (n, env.act_dim), minval=-1.0, maxval=1.0)
+            pol_a = act(sc, state.actor, obs, k_act)
+            a = jnp.where(env_steps < tc.learning_starts, rand_a, pol_a)
+            env_carry, tr, info = step_fn(env_carry, a, k_env)
+            buf = replay.add_batch(buf, tr["obs"], tr["act"], tr["rew"], tr["next_obs"], tr["terminated"],
+                                   tr["truncated"])
+            env_steps = env_steps + n
+            ep_ret = ep_ret + tr["rew"]
+            done = info["done"]
+            o = {"fin_ret": jnp.sum(jnp.where(done, ep_ret, 0.0)), "fin_len": jnp.sum(jnp.where(done, info["ep_t"], 0)),
+                 "fin_n": jnp.sum(done), "fin_term": jnp.sum(tr["terminated"]), "rew": jnp.mean(tr["rew"])}
+            ep_ret = jnp.where(done, 0.0, ep_ret)
+            return (state, buf, env_carry, ep_ret, env_steps, key), o
+
+        def block_step(carry, _):
+            carry, o = jax.lax.scan(collect, carry, None, length=K)
+            state, buf, env_carry, ep_ret, env_steps, key = carry
+            key, k_upd = jax.random.split(key)
+            training = env_steps > tc.learning_starts
+            s2, m = updates_block(state, buf, k_upd)
+            state = jax.tree.map(lambda new, old: jnp.where(training, new, old), s2, state)
+            m = jax.tree.map(lambda x: jnp.where(training, jnp.mean(x), jnp.nan), m)
+            out = {"m": m, "fin_ret": o["fin_ret"].sum(), "fin_len": o["fin_len"].sum(), "fin_n": o["fin_n"].sum(),
+                   "fin_term": o["fin_term"].sum(), "rew": o["rew"].mean()}
+            return (state, buf, env_carry, ep_ret, env_steps, key), out
+
+        @partial(jax.jit, donate_argnums=0)
+        def chunk_k(carry):
+            return jax.lax.scan(block_step, carry, None, length=tc.chunk_vec_steps // K)
+
     # donate the carry: the replay buffer (2 x 1M x 348 float32 = 2.8 GB) is updated in place instead of
     # being copied each chunk (E012: without donation a 1M buffer ran out of the 8 GB GPU memory)
     @partial(jax.jit, donate_argnums=0)
@@ -177,6 +226,8 @@ def build(tc: TrainConfig, sc: SACConfig, env):
         (_, _, _, ret, disc, length, term, sums), _ = jax.lax.scan(body, init, jnp.arange(env.max_steps))
         return {"ret": ret, "len": length, "term": term, "mc0": disc, "q0": q0, **sums}
 
+    if tc.collect_per_update > 1:
+        return reset_fn, chunk_k, evaluate, g_block
     return reset_fn, chunk, evaluate, grad_steps
 
 
