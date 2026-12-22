@@ -1183,3 +1183,33 @@ Michael's conditions:
 **Failure analysis:**
 - Most likely too much exploration for this reward scale. α₀ 0.001 only matters for the first few thousand updates; α then rose to ~0.1 to meet the target.
 - A softer target (e.g. −8.5) might sit between, but that is an untested change. **Not run.**
+
+## 2026-12-22 17:25 — Pilot P1 result (observation normalization, on E025): FAILS the rule set beforehand. Both pilots fail
+
+**Run:** `runs/sac_jax_hum_pilot_p1_obsnorm_s0`, 1.011M steps, 2,431 s (**0.68 GPU-h**; compile 189 s, evals 957 s). Pilots total: **1.34 GPU-h** (budget 1.5).
+
+| seed 0, 0.5–1M | survival | speed | final ckpt (CPU, 1000–1009) | late CPU passes |
+|---|---|---|---|---|
+| E025 (cap + penalty) | **82%** | 0.45 | 26% sat at 1.01M | – |
+| P2 (+ exploration config) | 36% | 0.33 | 7% sat, 40% surv | 0/5 |
+| **P1 (+ obs norm)** | **35%** | **0.80** | 19% sat, 0% surv | 0/5 |
+
+**Verdict:** fails (35% < 85%). Not worth a full run. **Neither pilot is selected.** The baseline config stays E025.
+
+**Reading:**
+- Obs-norm learned to walk **faster** (0.8 m/s in the window, ~1.1 m/s at some checkpoints vs 0.45 for E025), but much less reliably.
+- Survival swung 0–100% between neighbouring evals, and the final checkpoint fell on all 10 CPU seeds.
+- α ran higher early (0.23 at 51k vs ~0.03) and settled at 0.03.
+- MJX and CPU evals of the same checkpoints roughly agree (last 5: 64% vs 60%), so the frozen stats load correctly on CPU.
+
+**Failure analysis (hypotheses, not tested):**
+- 13 of 348 observation dims are nearly constant (std < 1e-3, down to 1.6e-5), e.g. static inertia and contact-force entries.
+- Dividing by such a std amplifies tiny numerical changes by up to ~10⁵×, up to the ±10 clip. That feeds noise into the actor and critic, which the raw obs never had.
+- The papers' observations are hand-designed for policies. Humanoid-v5's raw 348-dim obs includes such constant terms.
+- A fix would be a std floor or excluding constant dims. That is an untested change. **Not run.**
+- One seed, 1M steps.
+
+**Resource monitoring (D010), 16:02–17:20:**
+- GPU: busy (>50%) in 78% of 30-s samples, peak memory 4.7 of 8 GB. The idle samples are the latency-bound in-training evals and compiles, which supports moving evals to CPU.
+- CPU: 27% mean, 72% peak (during the 4-worker E028 sweep).
+- Committed memory: 76–79%. No contention.
