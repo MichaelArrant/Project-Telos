@@ -905,3 +905,48 @@ Same final checkpoints and seeds (5000–5049) as E015 (CPU). 50 episodes each, 
 - Run: seed 0, 256 envs, 3M steps.
 - The code change is off by default. A unit test was added, and the math tests pass.
 - **Pre-set rule** (vs cap-only s0): survival over 1.5–3M > 80%, AND final saturation < 46%, AND late passes ≥ 3/10.
+
+## 2026-12-22 08:10 — D008: Michael's direction after the status summary; new untouched validation seeds
+
+**Michael's direction:**
+- Finish the three queued runs (E022, E023, E025) and compare them before any FastSAC modification.
+- Investigate five things:
+  1. Is the parallel degradation caused by env count itself, or by experience collection, buffer diversity or update frequency?
+  2. Is saturation a cause of falls, or a recovery response? Plot actuator commands, joint positions, joint velocities and foot contacts around falls.
+  3. Document the exact math of the new penalty.
+  4. Reserve a new, untouched validation set.
+  5. Quantify gait quality (the animation looks stiff-legged and vibrating).
+- Keep making controlled changes, preserve all artifacts, and report failures.
+- No scope creep. Stay in Phase 1; Phase 2 waits for a joint review.
+
+**Done now (item 4):** seeds 5000–5049 are reclassified as development seeds. A new set of 100 seeds is reserved in `docs/VALIDATION_SEEDS.md`, drawn with rng 20261222 from 100000–999999. It is unused until the baseline is frozen and Michael agrees to run final validation.
+
+## 2026-12-22 08:20 — E026: saturation around falls, and gait quality (D008 items 2 and 5), CPU only
+
+Full write-up: `docs/notes/2026-12-22_falls_and_gait_quality.md`. Setup: final checkpoints of 7 policies on dev seeds 2000–2049.
+
+Outputs:
+- raw per-step data: `data/e026/` (local, git-ignored);
+- summary: `results/stage2/falls/e026_summary.json`;
+- figures: `docs/figures/phase1/e026_*`.
+
+**Cause or consequence: both, in time order.**
+- During a fall, 63–95% of actuators sit at their limit, in every policy including SB3. That is recovery or flailing.
+- Before balance is visibly lost, our falling episodes are already more saturated than survivors: 0.44 vs 0.38 two seconds before onset, climbing to ~0.75 at onset. So saturation is a leading indicator.
+- There are two kinds of fall:
+  - **Mid-walk falls:** saturation clearly leads (256 s0: 0.65 vs 0.39).
+  - **Start-up falls:** onset within 2 s, and saturation is no higher than survivors'. All 8 cap-s0 falls and both SB3 falls are of this kind.
+- Leading in time is not proof of cause. E025 is the intervention test.
+
+**Gait quality.** The stiff, vibrating look is real, and SB3 shares it:
+- knees nearly locked straight (2–8° mean bend);
+- 73–89% of command energy above 5 Hz;
+- feet toggling contact 22–36 times per second.
+
+So it comes from SAC on the Humanoid-v5 reward (which has no smoothness term), not from our code. The literature agrees (CAPS, arXiv:2012.06644; arXiv:2410.16632). The only gait metric that separates us from SB3 is saturation.
+
+Flagged for the baseline review, not acted on: baseline smoothness may matter a lot for Phase 2 (actuator dynamics). Adding a smoothness term would change the task definition, so that decision is Michael's.
+
+**Fix during the analysis:** the first pass computed cost of transport in actuator units and actuator order, which made it ~100× too small. I fixed it to use joint-space torque and re-ran.
+
+**Compute:** ~5 min CPU.

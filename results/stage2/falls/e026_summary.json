@@ -1,0 +1,709 @@
+{
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040,
+  2041,
+  2042,
+  2043,
+  2044,
+  2045,
+  2046,
+  2047,
+  2048,
+  2049
+ ],
+ "actuators": [
+  "abdomen_y",
+  "abdomen_z",
+  "abdomen_x",
+  "right_hip_x",
+  "right_hip_z",
+  "right_hip_y",
+  "right_knee",
+  "left_hip_x",
+  "left_hip_z",
+  "left_hip_y",
+  "left_knee",
+  "right_shoulder1",
+  "right_shoulder2",
+  "right_elbow",
+  "left_shoulder1",
+  "left_shoulder2",
+  "left_elbow"
+ ],
+ "joints": [
+  "abdomen_z",
+  "abdomen_y",
+  "abdomen_x",
+  "right_hip_x",
+  "right_hip_z",
+  "right_hip_y",
+  "right_knee",
+  "left_hip_x",
+  "left_hip_z",
+  "left_hip_y",
+  "left_knee",
+  "right_shoulder1",
+  "right_shoulder2",
+  "right_elbow",
+  "left_shoulder1",
+  "left_shoulder2",
+  "left_elbow"
+ ],
+ "dt": 0.015,
+ "policies": {
+  "jax_base_s0": {
+   "survival": 0.42,
+   "gait": {
+    "knee_flex_mean_deg": 3.445931911468506,
+    "knee_range_deg": 20.50269317626953,
+    "action_hf_power_frac": 0.8803682923316956,
+    "action_sign_flip_rate": 0.17804919765704078,
+    "action_big_jump_rate": 0.11648903805766553,
+    "leg_joint_vel_rms": 3.64982008934021,
+    "raw_contact_toggles_per_s": 28.803174603174604,
+    "touchdown_LR_ratio": 0.9489708404802744,
+    "mech_cost_of_transport": 2.449371814727783,
+    "speed": 1.0984023809432983,
+    "sat_frac": 0.40900840336134453
+   },
+   "falls": {
+    "z_band_lo": 1.1521574258804321,
+    "tilt_band_hi": 58.737586975097656,
+    "falls": [
+     {
+      "T": 553,
+      "onset": 516,
+      "fall_s": 0.5549999999999999,
+      "sat_pre1s": 0.6611062335381913,
+      "sat_post": 0.8282988871224165,
+      "sat_own_early": 0.45617712563867413,
+      "sat_matched_survivors": 0.44282787741962465
+     },
+     {
+      "T": 75,
+      "onset": 59,
+      "fall_s": 0.24,
+      "sat_pre1s": 0.5672981056829511,
+      "sat_post": 0.9816176470588235,
+      "sat_own_early": 0.47058823529411764,
+      "sat_matched_survivors": 0.3071737169444049
+     },
+     {
+      "T": 717,
+      "onset": 660,
+      "fall_s": 0.855,
+      "sat_pre1s": 0.649692712906058,
+      "sat_post": 0.9628482972136223,
+      "sat_own_early": 0.38676718579506,
+      "sat_matched_survivors": 0.4108031272210377
+     },
+     {
+      "T": 101,
+      "onset": 89,
+      "fall_s": 0.18,
+      "sat_pre1s": 0.7743634767339771,
+      "sat_post": 0.9656862745098039,
+      "sat_own_early": 0.33957219251336895,
+      "sat_matched_survivors": 0.36895355156988174
+     },
+     {
+      "T": 78,
+      "onset": 69,
+      "fall_s": 0.135,
+      "sat_pre1s": 0.6172080772607551,
+      "sat_post": 1.0,
+      "sat_own_early": 0.5588235294117647,
+      "sat_matched_survivors": 0.31995484761068604
+     },
+     {
+      "T": 319,
+      "onset": 303,
+      "fall_s": 0.24,
+      "sat_pre1s": 0.9525899912203687,
+      "sat_post": 0.9963235294117647,
+      "sat_own_early": 0.5438683948155532,
+      "sat_matched_survivors": 0.39675571721225805
+     },
+     {
+      "T": 327,
+      "onset": 267,
+      "fall_s": 0.8999999999999999,
+      "sat_pre1s": 0.5812115891132573,
+      "sat_post": 0.8862745098039215,
+      "sat_own_early": 0.4244117647058824,
+      "sat_matched_survivors": 0.3902755131903507
+     },
+     {
+      "T": 176,
+      "onset": 170,
+      "fall_s": 0.09,
+      "sat_pre1s": 0.6988586479367865,
+      "sat_post": 0.9607843137254902,
+      "sat_own_early": 0.424328954882924,
+      "sat_matched_survivors": 0.45419959028387474
+     },
+     {
+      "T": 840,
+      "onset": 830,
+      "fall_s": 0.15,
+      "sat_pre1s": 0.8287971905179983,
+      "sat_post": 0.9882352941176471,
+      "sat_own_early": 0.3834708195204688,
+      "sat_matched_survivors": 0.40879635436264056
+     },
+     {
+      "T": 297,
+      "onset": 274,
+      "fall_s": 0.345,
+      "sat_pre1s": 0.5338015803336259,
+      "sat_post": 0.9974424552429667,
+      "sat_own_early": 0.3699914748508099,
+      "sat_matched_survivors": 0.38902128015385257
+     },
+     {
+      "T": 789,
+      "onset": 775,
+      "fall_s": 0.21,
+      "sat_pre1s": 0.6110623353819139,
+      "sat_post": 0.9369747899159664,
+      "sat_own_early": 0.4522266533732137,
+      "sat_matched_survivors": 0.39270036372758066
+     },
+     {
+      "T": 217,
+      "onset": 197,
+      "fall_s": 0.3,
+      "sat_pre1s": 0.7778753292361722,
+      "sat_post": 0.9941176470588236,
+      "sat_own_early": 0.40452488687782806,
+      "sat_matched_survivors": 0.4408629123291107
+     },
+     {
+      "T": 284,
+      "onset": 274,
+      "fall_s": 0.15,
+      "sat_pre1s": 0.56540825285338,
+      "sat_post": 0.9764705882352942,
+      "sat_own_early": 0.437055981813015,
+      "sat_matched_survivors": 0.38902128015385257
+     },
+     {
+      "T": 514,
+      "onset": 509,
+      "fall_s": 0.075,
+      "sat_pre1s": 0.8033362598770852,
+      "sat_post": 0.9882352941176471,
+      "sat_own_early": 0.48429598083577324,
+      "sat_matched_survivors": 0.4420753375977257
+     },
+     {
+      "T": 453,
+      "onset": 439,
+      "fall_s": 0.21,
+      "sat_pre1s": 0.5847234416154521,
+      "sat_post": 0.9327731092436975,
+      "sat_own_early": 0.4683744465528147,
+      "sat_matched_survivors": 0.3922822860487478
+     },
+     {
+      "T": 301,
+      "onset": 287,
+      "fall_s": 0.21,
+      "sat_pre1s": 0.8191395961369623,
+      "sat_post": 0.9873949579831933,
+      "sat_own_early": 0.43315508021390375,
+      "sat_matched_survivors": 0.39428905890714494
+     },
+     {
+      "T": 71,
+      "onset": 51,
+      "fall_s": 0.3,
+      "sat_pre1s": 0.5455594002306805,
+      "sat_post": 0.9970588235294118,
+      "sat_own_early": 0.5882352941176471,
+      "sat_matched_survivors": 0.29609490855165593
+     },
+     {
+      "T": 620,
+      "onset": 596,
+      "fall_s": 0.36,
+      "sat_pre1s": 0.5785776997366111,
+      "sat_post": 0.7916666666666666,
+      "sat_own_early": 0.40931835872345157,
+      "sat_matched_survivors": 0.4236381119612024
+     },
+     {
+      "T": 751,
+      "onset": 740,
+      "fall_s": 0.16499999999999998,
+      "sat_pre1s": 0.7655838454784899,
+      "sat_post": 0.9946524064171123,
+      "sat_own_early": 0.40494712000699234,
+      "sat_matched_survivors": 0.3822484217567623
+     },
+     {
+      "T": 108,
+      "onset": 79,
+      "fall_s": 0.435,
+      "sat_pre1s": 0.5294117647058822,
+      "sat_post": 0.9411764705882353,
+      "sat_own_early": 0.36764705882352944,
+      "sat_matched_survivors": 0.3418621179815209
+     },
+     {
+      "T": 841,
+      "onset": 830,
+      "fall_s": 0.16499999999999998,
+      "sat_pre1s": 0.5645302897278313,
+      "sat_post": 0.9679144385026738,
+      "sat_own_early": 0.4325032765399738,
+      "sat_matched_survivors": 0.40879635436264056
+     },
+     {
+      "T": 672,
+      "onset": 633,
+      "fall_s": 0.585,
+      "sat_pre1s": 0.5627743634767339,
+      "sat_post": 0.770739064856712,
+      "sat_own_early": 0.43109540636042404,
+      "sat_matched_survivors": 0.4077511601655588
+     },
+     {
+      "T": 831,
+      "onset": 819,
+      "fall_s": 0.18,
+      "sat_pre1s": 0.6646180860403862,
+      "sat_post": 0.9803921568627452,
+      "sat_own_early": 0.45572590738423024,
+      "sat_matched_survivors": 0.405493540699862
+     },
+     {
+      "T": 738,
+      "onset": 726,
+      "fall_s": 0.18,
+      "sat_pre1s": 0.5153643546971026,
+      "sat_post": 0.8431372549019609,
+      "sat_own_early": 0.42435062036954385,
+      "sat_matched_survivors": 0.3784021071115013
+     },
+     {
+      "T": 604,
+      "onset": 554,
+      "fall_s": 0.75,
+      "sat_pre1s": 0.5320456540825287,
+      "sat_post": 0.9247058823529412,
+      "sat_own_early": 0.3278173692474936,
+      "sat_matched_survivors": 0.4501860445670806
+     },
+     {
+      "T": 163,
+      "onset": 154,
+      "fall_s": 0.135,
+      "sat_pre1s": 0.5504828797190519,
+      "sat_post": 0.9542483660130718,
+      "sat_own_early": 0.3576741041244084,
+      "sat_matched_survivors": 0.45846398260796867
+     },
+     {
+      "T": 68,
+      "onset": 56,
+      "fall_s": 0.18,
+      "sat_pre1s": 0.6039915966386554,
+      "sat_post": 0.9950980392156863,
+      "sat_own_early": 0.5294117647058824,
+      "sat_matched_survivors": 0.30342136854741897
+     },
+     {
+      "T": 298,
+      "onset": 287,
+      "fall_s": 0.16499999999999998,
+      "sat_pre1s": 0.8393327480245829,
+      "sat_post": 1.0,
+      "sat_own_early": 0.5545454545454546,
+      "sat_matched_survivors": 0.39428905890714494
+     },
+     {
+      "T": 701,
+      "onset": 637,
+      "fall_s": 0.96,
+      "sat_pre1s": 0.566286215978929,
+      "sat_post": 0.7205882352941178,
+      "sat_own_early": 0.43849329205366355,
+      "sat_matched_survivors": 0.4071240436473097
+     }
+    ]
+   }
+  },
+  "jax_base_s1": {
+   "survival": 0.92,
+   "gait": {
+    "knee_flex_mean_deg": 1.8789597749710083,
+    "knee_range_deg": 13.641178131103516,
+    "action_hf_power_frac": 0.7904783487319946,
+    "action_sign_flip_rate": 0.12783883627873396,
+    "action_big_jump_rate": 0.06735123870673744,
+    "leg_joint_vel_rms": 3.0137598514556885,
+    "raw_contact_toggles_per_s": 22.115942028985508,
+    "touchdown_LR_ratio": 0.863725012189176,
+    "mech_cost_of_transport": 2.037564277648926,
+    "speed": 1.144952416419983,
+    "sat_frac": 0.2511419437340153
+   },
+   "falls": {
+    "z_band_lo": 1.2163313627243042,
+    "tilt_band_hi": 39.0722770690918,
+    "falls": [
+     {
+      "T": 82,
+      "onset": 35,
+      "fall_s": 0.705,
+      "sat_pre1s": 0.2672268907563025,
+      "sat_post": 0.8873591989987484,
+      "sat_own_early": 0.35294117647058826,
+      "sat_matched_survivors": 0.21260504201680666
+     },
+     {
+      "T": 196,
+      "onset": 52,
+      "fall_s": 2.16,
+      "sat_pre1s": 0.2986425339366515,
+      "sat_post": 0.6760620915032679,
+      "sat_own_early": 0.23529411764705882,
+      "sat_matched_survivors": 0.27210800708243166
+     },
+     {
+      "T": 111,
+      "onset": 94,
+      "fall_s": 0.255,
+      "sat_pre1s": 0.7146619841966637,
+      "sat_post": 0.9826989619377163,
+      "sat_own_early": 0.20043572984749453,
+      "sat_matched_survivors": 0.38683818757873034
+     },
+     {
+      "T": 83,
+      "onset": 33,
+      "fall_s": 0.75,
+      "sat_pre1s": 0.2531194295900178,
+      "sat_post": 0.9,
+      "sat_own_early": 0.35294117647058826,
+      "sat_matched_survivors": 0.20665736650391378
+     }
+    ]
+   }
+  },
+  "jax_base_s2": {
+   "survival": 0.88,
+   "gait": {
+    "knee_flex_mean_deg": 4.697775363922119,
+    "knee_range_deg": 32.842437744140625,
+    "action_hf_power_frac": 0.850706160068512,
+    "action_sign_flip_rate": 0.23262165909224733,
+    "action_big_jump_rate": 0.15669011257246554,
+    "leg_joint_vel_rms": 5.042943000793457,
+    "raw_contact_toggles_per_s": 29.44545454545455,
+    "touchdown_LR_ratio": 0.7835410557184751,
+    "mech_cost_of_transport": 3.358743190765381,
+    "speed": 1.2158868312835693,
+    "sat_frac": 0.3438088235294118
+   },
+   "falls": {
+    "z_band_lo": 1.240750789642334,
+    "tilt_band_hi": 26.267820358276367,
+    "falls": [
+     {
+      "T": 584,
+      "onset": 564,
+      "fall_s": 0.3,
+      "sat_pre1s": 0.6180860403863037,
+      "sat_post": 0.9205882352941176,
+      "sat_own_early": 0.33980352704462063,
+      "sat_matched_survivors": 0.3566725197541704
+     },
+     {
+      "T": 501,
+      "onset": 471,
+      "fall_s": 0.44999999999999996,
+      "sat_pre1s": 0.3810359964881475,
+      "sat_post": 0.8215686274509805,
+      "sat_own_early": 0.3147932440302854,
+      "sat_matched_survivors": 0.3523425652486232
+     },
+     {
+      "T": 507,
+      "onset": 469,
+      "fall_s": 0.57,
+      "sat_pre1s": 0.3336259877085162,
+      "sat_post": 0.7941176470588235,
+      "sat_own_early": 0.35191688615744804,
+      "sat_matched_survivors": 0.35304094500758243
+     },
+     {
+      "T": 687,
+      "onset": 625,
+      "fall_s": 0.9299999999999999,
+      "sat_pre1s": 0.3871817383669886,
+      "sat_post": 0.6650853889943071,
+      "sat_own_early": 0.33048703352308667,
+      "sat_matched_survivors": 0.34452071194828
+     },
+     {
+      "T": 355,
+      "onset": 323,
+      "fall_s": 0.48,
+      "sat_pre1s": 0.45215100965759436,
+      "sat_post": 0.8345588235294117,
+      "sat_own_early": 0.3412224264705882,
+      "sat_matched_survivors": 0.3456979806848113
+     },
+     {
+      "T": 872,
+      "onset": 840,
+      "fall_s": 0.48,
+      "sat_pre1s": 0.42669007901668127,
+      "sat_post": 0.7904411764705882,
+      "sat_own_early": 0.3283616163153489,
+      "sat_matched_survivors": 0.3487708516242318
+     }
+    ]
+   }
+  },
+  "jax_cap_s0": {
+   "survival": 0.84,
+   "gait": {
+    "knee_flex_mean_deg": 3.1228854656219482,
+    "knee_range_deg": 26.895925521850586,
+    "action_hf_power_frac": 0.8640908598899841,
+    "action_sign_flip_rate": 0.21206080029609436,
+    "action_big_jump_rate": 0.14251085819713272,
+    "leg_joint_vel_rms": 5.765511989593506,
+    "raw_contact_toggles_per_s": 29.861904761904768,
+    "touchdown_LR_ratio": 1.084070796460177,
+    "mech_cost_of_transport": 3.386557102203369,
+    "speed": 1.6990461349487305,
+    "sat_frac": 0.40329971988795504
+   },
+   "falls": {
+    "z_band_lo": 1.2263767719268799,
+    "tilt_band_hi": 33.98648452758789,
+    "falls": [
+     {
+      "T": 120,
+      "onset": 102,
+      "fall_s": 0.27,
+      "sat_pre1s": 0.6286215978928884,
+      "sat_post": 0.7352941176470588,
+      "sat_own_early": 0.3109243697478991,
+      "sat_matched_survivors": 0.3961704084618922
+     },
+     {
+      "T": 113,
+      "onset": 49,
+      "fall_s": 0.96,
+      "sat_pre1s": 0.34453781512605036,
+      "sat_post": 0.6470588235294118,
+      "sat_own_early": 0.7058823529411765,
+      "sat_matched_survivors": 0.3152689647287486
+     },
+     {
+      "T": 109,
+      "onset": 48,
+      "fall_s": 0.9149999999999999,
+      "sat_pre1s": 0.32230392156862747,
+      "sat_post": 0.6432015429122467,
+      "sat_own_early": 0.7058823529411765,
+      "sat_matched_survivors": 0.3143090569561158
+     },
+     {
+      "T": 98,
+      "onset": 46,
+      "fall_s": 0.78,
+      "sat_pre1s": 0.2928388746803069,
+      "sat_post": 0.6742081447963801,
+      "sat_own_early": 0.8235294117647058,
+      "sat_matched_survivors": 0.3118073316283035
+     },
+     {
+      "T": 103,
+      "onset": 58,
+      "fall_s": 0.6749999999999999,
+      "sat_pre1s": 0.34482758620689663,
+      "sat_post": 0.6575163398692812,
+      "sat_own_early": 0.6470588235294118,
+      "sat_matched_survivors": 0.3227566888824495
+     },
+     {
+      "T": 94,
+      "onset": 34,
+      "fall_s": 0.8999999999999999,
+      "sat_pre1s": 0.31660899653979235,
+      "sat_post": 0.5921568627450982,
+      "sat_own_early": 0.7647058823529411,
+      "sat_matched_survivors": 0.3108831768001318
+     },
+     {
+      "T": 138,
+      "onset": 83,
+      "fall_s": 0.825,
+      "sat_pre1s": 0.3546971027216857,
+      "sat_post": 0.7005347593582888,
+      "sat_own_early": 0.34191176470588236,
+      "sat_matched_survivors": 0.3540281784355533
+     },
+     {
+      "T": 124,
+      "onset": 69,
+      "fall_s": 0.825,
+      "sat_pre1s": 0.31343283582089554,
+      "sat_post": 0.6588235294117646,
+      "sat_own_early": 0.7352941176470589,
+      "sat_matched_survivors": 0.32858815167858185
+     }
+    ]
+   }
+  },
+  "jax_cap_s1": {
+   "survival": 0.96,
+   "gait": {
+    "knee_flex_mean_deg": 2.635188102722168,
+    "knee_range_deg": 21.030588150024414,
+    "action_hf_power_frac": 0.8205180168151855,
+    "action_sign_flip_rate": 0.13248051973542171,
+    "action_big_jump_rate": 0.09658432942746668,
+    "leg_joint_vel_rms": 3.909959316253662,
+    "raw_contact_toggles_per_s": 23.876388888888886,
+    "touchdown_LR_ratio": 1.0610339875538535,
+    "mech_cost_of_transport": 2.5347564220428467,
+    "speed": 1.287724494934082,
+    "sat_frac": 0.38350245098039215
+   },
+   "falls": {
+    "z_band_lo": 1.1526340246200562,
+    "tilt_band_hi": 59.26743698120117,
+    "falls": [
+     {
+      "T": 108,
+      "onset": 82,
+      "fall_s": 0.39,
+      "sat_pre1s": 0.5618964003511853,
+      "sat_post": 0.8710407239819004,
+      "sat_own_early": 0.3372549019607843,
+      "sat_matched_survivors": 0.3852794849282997
+     },
+     {
+      "T": 405,
+      "onset": 394,
+      "fall_s": 0.16499999999999998,
+      "sat_pre1s": 0.7032484635645302,
+      "sat_post": 0.8716577540106953,
+      "sat_own_early": 0.48084187803561795,
+      "sat_matched_survivors": 0.3858830845771144
+     }
+    ]
+   }
+  },
+  "sb3_s0": {
+   "survival": 0.98,
+   "gait": {
+    "knee_flex_mean_deg": 3.869828701019287,
+    "knee_range_deg": 20.954591751098633,
+    "action_hf_power_frac": 0.8939081430435181,
+    "action_sign_flip_rate": 0.2228939623897607,
+    "action_big_jump_rate": 0.13480106757417679,
+    "leg_joint_vel_rms": 4.1840057373046875,
+    "raw_contact_toggles_per_s": 36.32244897959184,
+    "touchdown_LR_ratio": 0.9318116151401329,
+    "mech_cost_of_transport": 2.6971468925476074,
+    "speed": 1.108764886856079,
+    "sat_frac": 0.13101080432172868
+   },
+   "falls": {
+    "z_band_lo": 1.2320688962936401,
+    "tilt_band_hi": 32.28947067260742,
+    "falls": [
+     {
+      "T": 134,
+      "onset": 81,
+      "fall_s": 0.7949999999999999,
+      "sat_pre1s": 0.48112379280070233,
+      "sat_post": 0.9456159822419534,
+      "sat_own_early": 0.2815126050420168,
+      "sat_matched_survivors": 0.18949669420006807
+     }
+    ]
+   }
+  },
+  "sb3_s1": {
+   "survival": 0.98,
+   "gait": {
+    "knee_flex_mean_deg": 8.035111427307129,
+    "knee_range_deg": 30.720476150512695,
+    "action_hf_power_frac": 0.7304967045783997,
+    "action_sign_flip_rate": 0.15429234756965848,
+    "action_big_jump_rate": 0.08197993912279627,
+    "leg_joint_vel_rms": 4.330793380737305,
+    "raw_contact_toggles_per_s": 23.11020408163265,
+    "touchdown_LR_ratio": 1.278714859437751,
+    "mech_cost_of_transport": 2.217313289642334,
+    "speed": 1.462810754776001,
+    "sat_frac": 0.1588331332533013
+   },
+   "falls": {
+    "z_band_lo": 1.1411112546920776,
+    "tilt_band_hi": 60.27509689331055,
+    "falls": [
+     {
+      "T": 97,
+      "onset": 30,
+      "fall_s": 1.005,
+      "sat_pre1s": 0.21568627450980388,
+      "sat_post": 0.626865671641791,
+      "sat_own_early": 0.17647058823529413,
+      "sat_matched_survivors": 0.20924369747899157
+     }
+    ]
+   }
+  }
+ },
+ "wall_s": 156.40554428100586
+}
