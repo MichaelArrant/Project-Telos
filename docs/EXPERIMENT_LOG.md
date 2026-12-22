@@ -1163,3 +1163,23 @@ Michael's conditions:
 - Zero-shot test of policies trained without lag. 20 seeds each. A first-order filter is one simple model of actuator dynamics.
 - The policy observes qfrc_actuator (the applied torque), so it partly "sees" the lag.
 - Preliminary, not Phase 2.
+
+## 2026-12-22 16:45 — Pilot P2 result (exploration config: target entropy 0 + α₀ 0.001, on E025): FAILS the rule set beforehand
+
+**Run:** `runs/sac_jax_hum_pilot_p2_explore_s0`, 1.011M steps, 2,368 s (**0.66 GPU-h**; compile 215 s, evals 867 s).
+
+| seed 0, 0.5–1M | survival | speed | final saturation (CPU, seeds 1000–1009) | late CPU passes |
+|---|---|---|---|---|
+| E025 (cap + penalty) | 82% | 0.45 | 26% (at 1.01M), |μ| 1.40 | – |
+| **P2 (+ target 0, α₀ 1e-3)** | **36%** | 0.33 | **7%**, |μ| 0.75 | 0/5 |
+
+**Verdict:** fails (36% < 85%). Not worth a full run.
+
+**What it shows:**
+- The combined exploration change did what it was meant to do: α settled at 0.07–0.14 (vs 0.01–0.03), entropy held at the new target 0, and saturation fell to ~3% (training) / 7% (deterministic). But survival got much worse and erratic (0–100% between neighbouring evals), and the gait was slower.
+- **On the entropy→saturation hypothesis:** consistent with it, since raising the target removed most of the saturation. It also shows that lower saturation is not sufficient for reliability. The entropy bonus (α ≈ 0.1 × per-step entropy) is now large relative to Humanoid's ~5–6 per-step reward and keeps the policy noisy. FastSAC's 0 target was tuned for their reward scale and PD-target action space, not Humanoid-v5 torques.
+- Still a hypothesis: one seed, 1M steps, and two settings changed together (as Michael specified).
+
+**Failure analysis:**
+- Most likely too much exploration for this reward scale. α₀ 0.001 only matters for the first few thousand updates; α then rose to ~0.1 to meet the target.
+- A softer target (e.g. −8.5) might sit between, but that is an untested change. **Not run.**

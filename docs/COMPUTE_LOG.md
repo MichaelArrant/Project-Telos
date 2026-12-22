@@ -65,3 +65,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | E023 std cap + 32 envs s0 (sac_jax_hum_env32_lsmax0_s0, 3M) | RTX 2080 SUPER (WSL, MJX) | 2.70 h (compile 198 s, evals 2,607 s) | 308 env steps/s overall |
 | 2026-12-22 | E025 cap + mean_reg 1e-3 s0 (sac_jax_hum_lsmax0_mreg_s0, 3M, 256 envs) | RTX 2080 SUPER (WSL, MJX) | 1.67 h (compile 193 s, evals 2,510 s) | 500 env steps/s overall |
 | 2026-12-22 | E027 32 envs burst256 s0 (sac_jax_hum_env32_burst256_s0, 1.5M; relaunch after OOM fix) | RTX 2080 SUPER (WSL, MJX) | 1.24 h (+~0.1 h failed launch, compile 44 s, evals 1,230 s) | 339 env steps/s overall |
+| 2026-12-22 | Pilot P2 exploration config (sac_jax_hum_pilot_p2_explore_s0, 1M) | RTX 2080 SUPER (WSL, MJX) | 0.66 h (compile 215 s, evals 867 s) | 427 env steps/s overall |

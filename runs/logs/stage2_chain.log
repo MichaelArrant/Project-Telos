@@ -54,3 +54,6 @@
 2026-12-22T15:16:30-06:00 cpu-eval sac_jax_hum_env32_burst256_s0 rc=0
 2026-12-22T15:16:30-06:00 E027 done
 2026-12-22T15:57:51-06:00 start sac_jax_hum_pilot_p2_explore_s0
+2026-12-22T16:37:27-06:00 end sac_jax_hum_pilot_p2_explore_s0 rc=0
+2026-12-22T16:37:58-06:00 cpu-eval sac_jax_hum_pilot_p2_explore_s0 rc=0
+2026-12-22T16:38:22-06:00 start sac_jax_hum_pilot_p1_obsnorm_s0
