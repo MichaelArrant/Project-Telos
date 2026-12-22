@@ -21,7 +21,7 @@
       }
     ],
     "matches": true,
-    "text": "E017 (our SAC code, 1 CPU env, SB3's data regime), 0.5-1.0M: survival 71%, return 4,498; SB3 seeds: survival 84%/88%, return 5,042/4,897 (mean 4,970). Verdict: MATCHES SB3, so our learner is fine in SB3's regime and the gap comes from the MJX/parallel setup."
+    "text": "E017 (our SAC code, 1 CPU env, SB3's data regime), 0.5-1.0M: survival 71%, return 4,498; SB3 seeds: survival 84%/88%, return 5,042/4,897 (mean 4,970). Verdict: MATCHES SB3 under the pre-set rule: no sign of a bug in our learner, so the gap points to the MJX/parallel setup. Caveats: one seed; survival is still ~15 points below SB3's two seeds; only tested to 1M steps."
   },
   "E019": {
     "pending": true

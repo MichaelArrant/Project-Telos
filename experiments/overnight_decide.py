@@ -46,8 +46,9 @@ def main():
         txt = (f"E017 (our SAC code, 1 CPU env, SB3's data regime), 0.5-1.0M: survival {e17['survival']:.0%}, "
                f"return {e17['return']:,.0f}; SB3 seeds: survival {sb3[0]['survival']:.0%}/{sb3[1]['survival']:.0%}, "
                f"return {sb3[0]['return']:,.0f}/{sb3[1]['return']:,.0f} (mean {sb3_ret:,.0f}). "
-               + ("Verdict: MATCHES SB3, so our learner is fine in SB3's regime and the gap comes from the "
-                  "MJX/parallel setup." if ok else
+               + ("Verdict: MATCHES SB3 under the pre-set rule: no sign of a bug in our learner, so the gap points "
+                  "to the MJX/parallel setup. Caveats: one seed; survival is still ~15 points below SB3's two "
+                  "seeds; only tested to 1M steps." if ok else
                   "Verdict: does NOT match SB3 under the pre-set rule, so the learner itself is suspect."))
         out["E017"] = {"run": e17, "sb3": sb3, "matches": ok, "text": txt}
     else:

@@ -238,9 +238,21 @@ def build():
                   ["E014", "32 envs instead of 256 (seed 0, 1.5M)", "is the parallel data regime the cause?"],
                   ["E017", "our exact SAC code fed like SB3: 1 CPU env, 1M", "is the gap in our code or in the setup?"],
                   ["E019", "exploration cap: pre-tanh std <= 1 instead of e^2 (seeds 0-1, 3M)",
-                   "the instability cause the FastSAC paper names"]],
+                   "the instability cause the FastSAC paper names"],
+                  ["E020", "no training: late checkpoints re-evaluated on 50 new start seeds",
+                   "is the gap just evaluation noise?"]],
                  [0.7, 3.2, 3.1]), Spacer(1, 6)]
-    for t in ([e14_txt["text"]] if e14_txt else []) + ov_txt:
+    e20 = jl("results/stage2/eval50/e020_result.json")
+    e20_txt = ([f"E020 (evaluation noise), last 10 checkpoints x 50 new start seeds: JAX runs average "
+                f"{e20['jax_mean_surv']:.0%} survival, SB3 {e20['sb3_mean_surv']:.0%} (gap "
+                f"{e20['gap_points']:.0f} points). Verdict: the gap is real, not noise. JAX seed 2 (93%) matches SB3 "
+                "seed 0 (92%) on survival, but every JAX run walks slower (1.0-1.1 vs 1.3-1.5 m/s). With 50 "
+                "episodes the strict pass counts fall for everyone (SB3: 4 and 5 of 10), so 10-episode pass counts "
+                "overstate reliability."] if e20 else [])
+    if (REPO / "reports" / "figures" / "stage2_setup_checks.png").exists():
+        st += [img("stage2_setup_checks.png", 7.0),
+               P("All setup checks against the 256-env baseline and SB3 (same hyperparameters everywhere).", S)]
+    for t in ([e14_txt["text"]] if e14_txt else []) + ov_txt + e20_txt:
         st.append(P("&bull; " + t, S))
     if not ov_txt:
         st.append(P("E017 and E019 results pending when this report was generated.", S))
@@ -259,10 +271,10 @@ def build():
                    "E014: partial effect (one seed)", "2 more 32-env seeds: ~2.8 GPU-h"],
                   ["2", "Exploration bound (std up to e^2) with start temperature 1.0 (SB3 defaults)",
                    "E019 overnight", "done tonight (~3.5 GPU-h)"],
-                  ["3", "Our learner vs SB3's (any remaining code difference over long runs)",
-                   "E017 overnight", "done tonight (CPU, ~1.7 h)"],
-                  ["4", "Evaluation noise: 10 episodes per checkpoint", "not checked",
-                   "CPU only: 50-episode evals of late checkpoints, ~20 min"],
+                  ["3", "Our learner vs SB3's (any remaining code difference)",
+                   "E017: matches SB3 to 1M in SB3's regime", "beyond 1M: 3M in 1-env regime, ~5.7 h"],
+                  ["4", "Evaluation noise: 10 episodes per checkpoint", "E020: gap is real",
+                   "done (CPU, 31 min)"],
                   ["5", "Physics: MJX solver settings vs CPU MuJoCo", "checkpoints agree across sims",
                    "open-loop trajectory comparison, minutes"],
                   ["6", "Vectorised reset / truncation bookkeeping", "unit-tested (E010)", "code review, minutes"]],
