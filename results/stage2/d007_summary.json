@@ -29,7 +29,35 @@
   "text": "E023 (std cap + 32 envs, seed 0): survival 1.5-3M 89%, speed 1.17 m/s, late passes 6/10. Bar: >= 94% and >= 1.19 m/s. Verdict: does NOT reach SB3 level."
  },
  "E025": {
-  "pending": true
+  "run": {
+   "survival": 0.8903225718006011,
+   "speed": 1.058205460348437,
+   "n": 31,
+   "last_step": 3008000.0
+  },
+  "cap_only": {
+   "survival": 0.8032258018370597,
+   "speed": 1.3012180914801936,
+   "n": 31,
+   "last_step": 3008000.0
+  },
+  "passes": 6,
+  "final_sat": {
+   "ckpt": "actor_3008000.pkl",
+   "sat": 0.19658823529411765,
+   "abs_mu": 1.2772073963001396,
+   "survival": 1.0,
+   "speed": 1.1924613652418348
+  },
+  "cap_only_final_sat": {
+   "ckpt": "actor_3008000.pkl",
+   "sat": 0.46117497629510124,
+   "abs_mu": 2.020277173775052,
+   "survival": 0.6,
+   "speed": 1.45909972519414
+  },
+  "helps": true,
+  "text": "E025 (std cap + pre-tanh reg 1e-3, seed 0): survival 1.5-3M 89% vs cap-only 80%; final saturation 20% vs 46% (|mu| 1.28 vs 2.02); late passes 6/10 (need >= 3). Verdict: HELPS under the pre-set rule."
  },
  "E027": {
   "pending": true
@@ -48,6 +76,13 @@
    "abs_mu": 1.2142269395390373,
    "survival": 1.0,
    "speed": 1.4606070374791393
+  },
+  "sac_jax_hum_lsmax0_mreg_s0": {
+   "ckpt": "actor_3008000.pkl",
+   "sat": 0.19658823529411765,
+   "abs_mu": 1.2772073963001396,
+   "survival": 1.0,
+   "speed": 1.1924613652418348
   }
  }
 }

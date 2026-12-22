@@ -35,6 +35,9 @@ POLICIES = {
     "jax_base_s2": ("jax", "runs/sac_jax_hum_base_s2/checkpoints/actor_3008000.pkl"),
     "jax_cap_s0": ("jax", "runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_3008000.pkl"),
     "jax_cap_s1": ("jax", "runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_3008000.pkl"),
+    "jax_cap_s2": ("jax", "runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_3008000.pkl"),          # E022
+    "jax_cap32_s0": ("jax", "runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_3000000.pkl"),  # E023
+    "jax_capreg_s0": ("jax", "runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_3008000.pkl"),  # E025
     "sb3_s0": ("sb3", "runs/sac_nominal_s0_3m/final_actor.npz"),
     "sb3_s1": ("sb3", "runs/sac_nominal_s1_3m/final_actor.npz"),
 }

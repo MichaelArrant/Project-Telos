@@ -642,6 +642,133 @@
     ]
    }
   },
+  "jax_cap_s2": {
+   "survival": 0.86,
+   "gait": {
+    "knee_flex_mean_deg": 3.5198779106140137,
+    "knee_range_deg": 22.53592872619629,
+    "action_hf_power_frac": 0.7041037678718567,
+    "action_sign_flip_rate": 0.21656129453667072,
+    "action_big_jump_rate": 0.12937561364373948,
+    "leg_joint_vel_rms": 3.4069130420684814,
+    "raw_contact_toggles_per_s": 23.944186046511625,
+    "touchdown_LR_ratio": 1.0519756032882526,
+    "mech_cost_of_transport": 2.9555606842041016,
+    "speed": 0.9176265001296997,
+    "sat_frac": 0.19032968536251713
+   },
+   "falls": {
+    "z_band_lo": 1.182715892791748,
+    "tilt_band_hi": 54.08818817138672,
+    "falls": [
+     {
+      "T": 134,
+      "onset": 119,
+      "fall_s": 0.22499999999999998,
+      "sat_pre1s": 0.46619841966637404,
+      "sat_post": 0.9372549019607844,
+      "sat_own_early": 0.11877828054298642,
+      "sat_matched_survivors": 0.16730301978479697
+     },
+     {
+      "T": 832,
+      "onset": 765,
+      "fall_s": 1.005,
+      "sat_pre1s": 0.16066725197541698,
+      "sat_post": 0.8244073748902545,
+      "sat_own_early": 0.21852351255688518,
+      "sat_matched_survivors": 0.19645956265185702
+     },
+     {
+      "T": 602,
+      "onset": 509,
+      "fall_s": 1.395,
+      "sat_pre1s": 0.1878841088674276,
+      "sat_post": 0.8393421884882984,
+      "sat_own_early": 0.1813947298376364,
+      "sat_matched_survivors": 0.1698348204259142
+     },
+     {
+      "T": 628,
+      "onset": 585,
+      "fall_s": 0.645,
+      "sat_pre1s": 0.10798946444249341,
+      "sat_post": 0.73187414500684,
+      "sat_own_early": 0.2232568703156938,
+      "sat_matched_survivors": 0.1900279723135349
+     },
+     {
+      "T": 561,
+      "onset": 554,
+      "fall_s": 0.105,
+      "sat_pre1s": 0.719929762949956,
+      "sat_post": 0.7899159663865546,
+      "sat_own_early": 0.19821234448604907,
+      "sat_matched_survivors": 0.18041121342671046
+     },
+     {
+      "T": 982,
+      "onset": 934,
+      "fall_s": 0.72,
+      "sat_pre1s": 0.18700614574187885,
+      "sat_post": 0.7757352941176471,
+      "sat_own_early": 0.1516385100753104,
+      "sat_matched_survivors": 0.20285031749596746
+     },
+     {
+      "T": 964,
+      "onset": 884,
+      "fall_s": 1.2,
+      "sat_pre1s": 0.22300263388937663,
+      "sat_post": 0.8036764705882353,
+      "sat_own_early": 0.1455828353373173,
+      "sat_matched_survivors": 0.20293198848439065
+     }
+    ]
+   }
+  },
+  "jax_cap32_s0": {
+   "survival": 1.0,
+   "gait": {
+    "knee_flex_mean_deg": 5.961487293243408,
+    "knee_range_deg": 26.308652877807617,
+    "action_hf_power_frac": 0.9152684807777405,
+    "action_sign_flip_rate": 0.20819643172584348,
+    "action_big_jump_rate": 0.11725490196078431,
+    "leg_joint_vel_rms": 4.9795918464660645,
+    "raw_contact_toggles_per_s": 29.121333333333332,
+    "touchdown_LR_ratio": 1.0334510314068017,
+    "mech_cost_of_transport": 2.5377235412597656,
+    "speed": 1.4587516784667969,
+    "sat_frac": 0.2379094117647059
+   },
+   "falls": {
+    "z_band_lo": 1.2428556680679321,
+    "tilt_band_hi": 30.187435150146484,
+    "falls": []
+   }
+  },
+  "jax_capreg_s0": {
+   "survival": 1.0,
+   "gait": {
+    "knee_flex_mean_deg": 2.8277018070220947,
+    "knee_range_deg": 20.05318832397461,
+    "action_hf_power_frac": 0.861264705657959,
+    "action_sign_flip_rate": 0.19843255019725606,
+    "action_big_jump_rate": 0.12713419301654594,
+    "leg_joint_vel_rms": 4.222519874572754,
+    "raw_contact_toggles_per_s": 29.969333333333335,
+    "touchdown_LR_ratio": 1.1251415628539072,
+    "mech_cost_of_transport": 2.6461479663848877,
+    "speed": 1.1961523294448853,
+    "sat_frac": 0.19759764705882352
+   },
+   "falls": {
+    "z_band_lo": 1.2312394380569458,
+    "tilt_band_hi": 31.416004180908203,
+    "falls": []
+   }
+  },
   "sb3_s0": {
    "survival": 0.98,
    "gait": {
@@ -705,5 +832,5 @@
    }
   }
  },
- "wall_s": 156.40554428100586
+ "wall_s": 226.37600564956665
 }

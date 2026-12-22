@@ -22,7 +22,8 @@ DT, ACT, JN = S["dt"], S["actuators"], S["joints"]
 SAT = 0.95 * 0.4
 BLUE, ORANGE, GREEN, INK, MUTED, GRID = "#257de0", "#f47230", "#008a17", "#1f1f1f", "#6b6b6b", "#e6e6e6"
 DIV = LinearSegmentedColormap.from_list("div", ["#257de0", "#efefef", "#ec4647"])
-GROUP = {"jax_base": (BLUE, "ours, 256 envs"), "jax_cap": (GREEN, "ours, 256 envs + std cap"), "sb3": (ORANGE, "SB3, 1 env")}
+GROUP = {"jax_base": (BLUE, "ours, 256 envs"), "jax_capreg": ("#7a5ccf", "ours, 256 envs + cap + pre-tanh penalty"),
+         "jax_cap32": ("#00b894", "ours, 32 envs + cap"), "jax_cap": (GREEN, "ours, 256 envs + std cap"), "sb3": (ORANGE, "SB3, 1 env")}
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
                      "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6})
@@ -95,7 +96,8 @@ def fig_aligned():
     pre, post = int(2 / DT), int(1 / DT)
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.6), sharey=True)
     for c, grp in enumerate(("jax", "sb3")):
-        names = [n for n in S["policies"] if n.startswith(grp)]
+        names = [n for n in S["policies"] if n.startswith(grp) and n in ("jax_base_s0", "jax_base_s1", "jax_base_s2",
+                 "jax_cap_s0", "jax_cap_s1", "sb3_s0", "sb3_s1")]  # E026 set; later runs in the gait figure only
         curves, base = [], []
         for n in names:
             eps, fw = load(n), S["policies"][n]["falls"]

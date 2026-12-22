@@ -1020,3 +1020,36 @@ Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
 **Failure analysis for the miss:** survival dips in two places, around 1.7–2.4M and at some late checkpoints (90% at 4 of the last 10). That matches the saturation/fall pattern from E024–E026. The remaining gap to SB3 is small but real.
 
 **Next:** E025 (cap + pre-tanh penalty, 256 envs) started at 11:41. E027 (parallelism) follows.
+
+## 2026-12-22 13:30 — E025 result: std cap + pre-tanh penalty (1e-3), 256 envs, seed 0. Pre-set rule: HELPS
+
+**Run:** `runs/sac_jax_hum_lsmax0_mreg_s0`, 3.008M steps in 6,022 s (**1.67 GPU-h**). Compile 193 s (new trace); evals 2,510 s; 500 env steps/s overall.
+
+| seed 0, window 1.5–3M | survival | speed (m/s) | late CPU passes | final-ckpt saturation | final mean pre-tanh value |
+|---|---|---|---|---|---|
+| 256 envs + cap (E019) | 80% | 1.30 | 3/10 | 46% | 2.02 |
+| **256 envs + cap + penalty (E025)** | **89%** | 1.06 | **6/10** | **20%** | **1.28** |
+| 32 envs + cap (E023) | 89% | 1.17 | 6/10 | 24% | 1.21 |
+| SB3 s0 / s1 | 96% / 94% | 1.19 / 1.27 | 8/10, 9/10 | 13% / 16% | – |
+
+**Verdict:** HELPS under the rule set beforehand. All three conditions hold:
+- survival 89% > 80%;
+- final saturation 20% < 46%;
+- late passes 6/10 ≥ 3.
+
+**Reading:**
+- The penalty did what it was meant to do. Saturation is halved, and the pre-tanh means stay small.
+- The policy falls less. In the early window (0.5–1M) survival was already 82% vs 55% without the penalty.
+- It reaches the same survival and pass count as the 32-env setup at the 256-env wall-clock cost (1.67 h vs 2.70 h).
+- **Trade-off:** late-window speed is lower than with the cap alone (1.06 vs 1.30 m/s) and below SB3. The final checkpoint walks at 1.19 m/s with 100% survival.
+- **Causal reading for D008 item 2:** an intervention that lowers saturation also lowers falls, on this seed. That supports saturation being partly a *cause* of falls. One seed, so it is not proof.
+
+**Caveats:**
+- One seed, seed 0. Cap-only s0 was one of the weaker cap seeds.
+- The log-σ half of the penalty also changes exploration (`docs/notes/2026-12-22_mean_reg_penalty.md`).
+- Still ~5–7 points of survival short of SB3.
+
+**Gait quality** (E026 method, 50 dev seeds; `results/stage2/falls/e026_summary.json` now includes E022, E023 and E025):
+- E025 and E023 both survive 50/50.
+- Their gait signature is unchanged: knees 3–6° bent, 86–92% of command energy above 5 Hz, ~30 contact toggles/s.
+- So neither fix changes the stiff, vibrating gait. They only lower saturation and falls.

@@ -1,0 +1,8 @@
+{
+  "run": "runs/sac_jax_hum_env32_burst256_s0",
+  "sim": "CPU Gymnasium Humanoid-v5 (mujoco)",
+  "seeds": "1000-1009 (dev)",
+  "checkpoints": [],
+  "n_pass": 0,
+  "n": 0
+}

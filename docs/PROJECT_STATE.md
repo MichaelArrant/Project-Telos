@@ -7,6 +7,7 @@ Short running log of where Telos stands. Newest first.
 - **Search before rabbit holes (2026-12-21):** when stuck or debugging something unexpected, first search the web and literature to see whether others have hit and solved it. Record what was found, with links, in `docs/notes/`.
 - **Pictures:** save the exact picture when asked (never a redrawn one); report pictures go in `docs/figures/phaseN/`. See `docs/figures/README.md`.
 - **Logs:** dated, append-only experiment log; failure analysis for every failure or odd result; log compute time for everything.
+- **HOLD (Michael, 2026-12-22 13:26 CT):** no new experiments after E027 until Michael has aligned with his other advisor. Analysis and reporting of finished runs is fine.
 - **Long runs (2026-12-22, replaces the "25 GPU-hour cap"):** no GPU-hour budget. Ask Michael before launching a very long run (many hours, e.g. ~24 h).
 - **Validation seeds (D008, 2026-12-22):** 5000-5049 are now development seeds (already looked at). Final validation uses the untouched set in `docs/VALIDATION_SEEDS.md`, only after Michael reviews the frozen baseline.
 - **Scope (Michael, 2026-12-22):** stay in Phase 1. Fixing parallel SAC is only a means to a reliable baseline; no FastSAC modifications until the three D007/E025 runs are compared; no Phase 2 until Michael reviews the baseline. Report failed experiments too; preserve checkpoints, raw data, configs and plots.
