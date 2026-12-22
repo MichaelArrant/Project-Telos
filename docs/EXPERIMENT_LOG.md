@@ -613,3 +613,28 @@ At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.
 - No systematic difference: bad checkpoints are bad both ways, and good ones are good both ways (1 of 4 non-trivial cases favours stochastic, 2 favour deterministic). The "brittle mean action" hypothesis is rejected.
 - The earlier "clue" came from comparing aggregate training episodes, which span many policy versions, with single-checkpoint evals.
 - The instability is in the policy itself across updates: policy quality oscillates between nearby checkpoints, 51k env steps (~51k gradient updates) apart. Remaining candidates: the data regime (E014) and seed variance.
+
+## 2026-12-21 — E013/E015 (cont.): Stage 2 seed 2 result; 3-seed summary
+
+**Seed 2** (`runs/sac_jax_hum_base_s2`):
+- Wall time 5,736 s (1.59 h), 38 s compile, evals 44% of wall time.
+- CPU dev seeds, last 10 checkpoints: survival 90, 100, 80, 90, 100, 100, 100, 100, 90, 90%, speed 0.91–1.26 m/s. **4 of 10 pass.**
+- Held-out (5000–5049), final checkpoint: **90% survival**, return 5,667 ± 1,383, **1.19 m/s**.
+
+**Three-seed Stage 2 summary** (JAX SAC, MJX, 256 envs; SB3 settings):
+
+| | JAX s0 | JAX s1 | JAX s2 | SB3 s0 | SB3 s1 |
+|---|---|---|---|---|---|
+| wall time for 3M steps | 1.71 h | 1.59 h | 1.59 h | 13.4 h | 13.4 h |
+| late checkpoints passing (dev, CPU) | 2/10 | 5/10 | 4/10 | 8/10 | 9/10 |
+| held-out final: survival | 36% | 98% | 90% | 96% | 100% |
+| held-out final: speed (m/s) | 0.95 | 1.13 | 1.19 | 1.09 | 1.46 |
+
+**Phase 1 criteria status for the JAX baseline:**
+- (1) 100% survival on the fixed seeds: met by some checkpoints of every seed, but not reliably by the final ones.
+- (2) ≥ 1 m/s: met by the final checkpoints of seeds 1 and 2.
+- (3) Forward locomotion on video: yes (E013 GIF).
+- (4) Reproducible across seeds: all three seeds learn to walk at about 1 m/s, but stability varies (2–5/10).
+- (5) Comparable across backends: the in-training MJX evals and the CPU evals agree checkpoint by checkpoint. The formal MJX held-out eval runs after E014 frees the GPU.
+
+**Verdict:** the JAX implementation reaches SB3-level sample efficiency to ~1M steps at ~8x lower wall-clock time. Late in training it is consistently less stable and somewhat slower than SB3 across 3 vs 2 seeds. This is a real difference, not yet explained. E014 (32 vs 256 envs) tests the leading hypothesis.
