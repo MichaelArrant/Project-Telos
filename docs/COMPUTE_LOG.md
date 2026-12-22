@@ -53,3 +53,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-21 | E016 | stochastic vs deterministic CPU eval, 5 checkpoints x 2 modes x 10 eps | cpu | 0 | ~4 min | n/a | results/stage2/diag_stoch_vs_det.json |
 | 2026-12-21 | E013 | JAX SAC humanoid seed 2, 3M steps, 256 envs (incl. 59 in-training evals) | cuda (WSL) | 1.59 | 1.59 h | ~93% GPU | runs/sac_jax_hum_base_s2 |
 | 2026-12-21 | E015 | seed 2: CPU dev eval (10 ckpts) + held-out (50 eps) | cpu | 0 | ~5 min | n/a | results/stage2 |
+| 2026-12-21/22 | E014 32-env A/B (sac_jax_hum_env32_s0, 1.5M) | RTX 2080 SUPER (WSL, MJX) | 1.38 h (compile 204 s, evals 1,279 s) | 302 env steps/s overall |

@@ -670,3 +670,32 @@ The plan and decision rules were written before launch: `docs/notes/2026-12-22_o
 - **Code change for E019:** `SACConfig.log_std_max` and `--log-std-max`; the default of 2.0 is unchanged.
 - **Literature basis:** `docs/notes/2026-12-21_literature_parallel_sac.md`.
 - **Launch hiccup:** the first queue launch had the eval step pointed at the WSL python. Under WSL, `evaluate.py` fails importing SB3, which it needs for env info. Caught by a test before E014 finished. Fixed by using the Windows `.venv` through WSL interop, and relaunched at 23:59.
+
+## 2026-12-22 00:12 — E014 result: 32 envs vs 256 envs (seed 0, 1.5M steps)
+
+**Run:** `runs/sac_jax_hum_env32_s0`. Wall time 4,984 s (1.38 h), of which compile took 204 s and evals 1,279 s. Throughput was 302 env steps/s overall vs ~1,000 at 256 envs. 1.49M gradient updates.
+
+**Pre-set rule (D004):** mean in-training eval survival over 1.0–1.5M.
+
+| run | survival | speed (m/s) |
+|---|---|---|
+| 32 envs s0 | **71%** | 0.60 |
+| 256 envs s0 | 45% | 0.51 |
+| 256 envs s1 | 54% | 0.50 |
+| 256 envs s2 | 43% | 0.66 |
+| SB3 s0 | 83% | 0.76 |
+| SB3 s1 | 88% | 0.57 |
+
+**Verdict: NO.** 32 envs beats every 256-env seed but stays below SB3's lower seed, so it is not a clear fix.
+
+**CPU evals (last 10 checkpoints, 1.06–1.50M):** survival 20–100%, 0/10 pass. At this point in training no run is above 1 m/s, including SB3 (0.57–0.76 in this window), so the pass count here mainly reflects speed.
+
+**Reading:**
+- Fewer envs moved survival about halfway from the 256-env level toward SB3 (+17 to +28 points over the three 256-env seeds), on one seed.
+- That is consistent with the parallel data regime being *part* of the gap, as the literature also suggests (PQL; NeurIPS 2026 buffer-dynamics paper).
+- It is not the whole story. Checkpoint-to-checkpoint swings remain large (20% → 90% → 30% within 150k steps).
+- Caveat: one seed, so the 17–28 point difference is within plausible seed noise. Not confirmed.
+
+**Failure analysis:** this is not a failure, but the result is inconclusive. Per D005 the queue moved on to E017 (1 CPU env), which isolates code from setup more sharply than another env count would.
+
+**Compute:** 1.38 GPU-h.

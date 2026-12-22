@@ -1,0 +1,42 @@
+{
+  "window_steps": [
+    1000000.0,
+    1550000.0
+  ],
+  "env32_s0": [
+    0.7090909047560259,
+    0.6004280231215737,
+    11
+  ],
+  "jax256": {
+    "256 envs s0": [
+      0.45454545454545453,
+      0.5064874860373411,
+      11
+    ],
+    "256 envs s1": [
+      0.5363636341961947,
+      0.5005941743200476,
+      11
+    ],
+    "256 envs s2": [
+      0.4272727207704024,
+      0.6626484123143283,
+      11
+    ]
+  },
+  "sb3": {
+    "SB3 s0": [
+      0.8333333333333334,
+      0.7569166666666667,
+      12
+    ],
+    "SB3 s1": [
+      0.875,
+      0.5713333333333334,
+      12
+    ]
+  },
+  "helps": false,
+  "text": "E014 decision rule (fixed in advance): mean in-training eval survival over 1.0-1.5M steps. 32 envs, seed 0: 71% survival, 0.60 m/s (11 evals). 256 envs s0: 45% survival, 0.51 m/s; 256 envs s1: 54% survival, 0.50 m/s; 256 envs s2: 43% survival, 0.66 m/s; SB3 s0: 83% survival, 0.76 m/s; SB3 s1: 88% survival, 0.57 m/s. Verdict: NOT a clear improvement under the pre-set rule."
+}
