@@ -781,3 +781,38 @@ It evaluates the same final checkpoints as the CPU held-out check (E015), on see
 - SB3 s0/s1: `final_model.zip`, exported to `final_actor.npz` with the new `experiments/export_sb3_actor.py`.
 
 Purpose: D003 criterion 5, "comparable on both simulators". Expected to finish around 6 AM.
+
+## 2026-12-22 03:53 — E019 seed 0 result (exploration cap, std ≤ 1), interim
+
+**Run:** `runs/sac_jax_hum_lsmax0_s0`. 256 envs, `--log-std-max 0`, everything else identical to the baseline. 3.008M steps in 6,055 s (1.68 h): compile 191 s, evals 2,546 s.
+
+**Compared with the same seed without the cap, over 1.5–3M (in-training evals):**
+
+| | baseline s0 | cap s0 |
+|---|---|---|
+| survival | 66% | **80%** |
+| speed (m/s) | 0.80 | **1.30** |
+
+For reference, the baseline s1 is 76% / 0.89 m/s.
+
+**CPU evals, last 10 checkpoints:**
+- 3/10 pass Phase 1 (baseline s0: 2/10).
+- Speed 1.30–1.68 m/s on every checkpoint, which is SB3's range (1.3–1.5).
+- Survival 60–100%.
+
+**Diagnostics, mean over 2.5–3M:**
+
+| | cap s0 | baseline s0 | SB3 at 3M (E013) |
+|---|---|---|---|
+| critic Q | **594** | 554 | ~590 |
+| α | 0.022 | 0.014 | |
+| entropy | −17.0 (at target) | | |
+| action saturation | 9.5% | 8.5% | |
+
+**Reading (one seed so far):**
+- Capping the pre-tanh std at 1 closes the *speed* gap entirely.
+- It also closes the value-estimate lag seen in E013, which had been the one learning-dynamics difference from SB3.
+- It improves survival, but survival still swings between checkpoints (60–100%).
+- The D005 rule needs both seeds. Seed 1 started 03:50 and is due ~05:45.
+
+**Why the cap might matter even though it is SB3's own default bound:** with 256 envs, the 256 transitions of one policy version enter the buffer at once. A policy whose std can reach e^2 ≈ 7.4 pre-tanh can then flood the buffer with saturated, near-random actions after a bad update. This is a hypothesis, not tested. Saturation was only slightly higher with the cap (9.5% vs 8.5%).
