@@ -1,0 +1,99 @@
+{
+  "run": "runs/sac_jax_hum_base_s0",
+  "sim": "CPU Gymnasium Humanoid-v5 (mujoco)",
+  "seeds": "1000-1009 (dev)",
+  "checkpoints": [
+    {
+      "checkpoint": "actor_2560000.pkl",
+      "survival": 0.8,
+      "return_mean": 5341.001075073504,
+      "return_std": 1671.1710481879836,
+      "length_mean": 895.5,
+      "speed_mps": 1.0071338419694598,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2611200.pkl",
+      "survival": 0.0,
+      "return_mean": 1778.8618652535195,
+      "return_std": 1309.200152361674,
+      "length_mean": 321.0,
+      "speed_mps": 0.7525008137722151,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2662400.pkl",
+      "survival": 0.0,
+      "return_mean": 2367.4068796576794,
+      "return_std": 813.99254609364,
+      "length_mean": 413.7,
+      "speed_mps": 0.9016162360602638,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2700800.pkl",
+      "survival": 1.0,
+      "return_mean": 5883.980491291593,
+      "return_std": 20.898354684399973,
+      "length_mean": 1000.0,
+      "speed_mps": 1.004696440477521,
+      "passes_phase1": true
+    },
+    {
+      "checkpoint": "actor_2752000.pkl",
+      "survival": 0.7,
+      "return_mean": 4585.873232451873,
+      "return_std": 2153.6480651863526,
+      "length_mean": 774.8,
+      "speed_mps": 0.9763569802209414,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2803200.pkl",
+      "survival": 0.9,
+      "return_mean": 5372.82465015595,
+      "return_std": 1489.6420202372085,
+      "length_mean": 917.1,
+      "speed_mps": 0.9428654629368827,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2854400.pkl",
+      "survival": 0.6,
+      "return_mean": 5018.083088729258,
+      "return_std": 1497.6675756111827,
+      "length_mean": 827.7,
+      "speed_mps": 1.140371236509203,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2905600.pkl",
+      "survival": 0.1,
+      "return_mean": 2926.138531487919,
+      "return_std": 1644.1561576370539,
+      "length_mean": 498.6,
+      "speed_mps": 0.9927689266452442,
+      "passes_phase1": false
+    },
+    {
+      "checkpoint": "actor_2956800.pkl",
+      "survival": 1.0,
+      "return_mean": 6091.626282965233,
+      "return_std": 23.075049475581313,
+      "length_mean": 1000.0,
+      "speed_mps": 1.1581015874799596,
+      "passes_phase1": true
+    },
+    {
+      "checkpoint": "actor_3008000.pkl",
+      "survival": 0.7,
+      "return_mean": 4845.639710158607,
+      "return_std": 1978.9415518572855,
+      "length_mean": 813.5,
+      "speed_mps": 1.024558931390733,
+      "passes_phase1": false
+    }
+  ],
+  "n_pass": 2,
+  "n": 10
+}

@@ -510,3 +510,30 @@ So (2) is ruled out and (1) is the cause. Our code did not cause the NaN. The de
 - ~950–1,030 env steps/s at steady state, about 16x SB3's 62/s at the same UTD.
 - GPU at 93% utilisation, 4.8 GB, 152 W, 64 °C.
 - Compile plus the first chunk took ~7.5 min.
+
+## 2026-12-21 — E013: Stage 2 seed 0 result (JAX SAC, MJX, 3M steps) and the gap to SB3
+
+**Run.** `runs/sac_jax_hum_base_s0`: 3.008M env steps, 2.998M gradient updates, 256 envs, UTD 1, SB3 defaults.
+- Wall time 6,141 s (1.71 h), against 48,117 s (13.4 h) for SB3 seed 0.
+- 188 s compile plus first chunk. In-training evals took 2,652 s, 43% of the wall time (1,000 sequential MJX steps each, 59 evals). Training alone ran at ~950–1,030 env steps/s.
+- GPU 92–95% utilisation, 4.8 GB of 8 GB, ~140–150 W, ≤ 66 °C.
+
+**Phase 1 check on the CPU simulator** (Gymnasium Humanoid-v5, dev seeds 1000–1009, last 10 checkpoints; `experiments/stage2_eval.py`, `results/stage2/summary_cpu_sac_jax_hum_base_s0.json`):
+- Speed 0.75–1.16 m/s.
+- Survival per checkpoint: 80, 0, 0, 100, 70, 90, 60, 10, 100, 70%.
+- **2 of 10 checkpoints pass** (2.70M and 2.96M). SB3 passed on 8/10 (seed 0) and 9/10 (seed 1) on the same test.
+- The 2.96M checkpoint: 100% survival, return 6,092, 1.16 m/s. The video (`results/videos/E013_jax_sac_s0_2.96M_seed1000.gif`) shows forward walking. The SB3 3M video for the same seed is `results/videos/E004_sb3_sac_s0_3M_seed1000.gif`.
+
+**Cross-simulator agreement.** The in-training MJX evals (eval key PRNGKey(1000)) and the CPU evals agree in pattern checkpoint by checkpoint. Example: 2.96M is 100% on both, 2.91M is 10% on both. So the instability is in the policy, not in either simulator.
+
+**Discrepancy vs SB3, a significant difference to investigate (D003).** Sample efficiency to ~5,000 return at 1M is the same. But JAX seed 0 is slower (0.9–1.15 vs 1.1–1.7 m/s) and much less consistent in late checkpoints. Observed differences:
+- Temperature α at 3M is ~0.007 (JAX) vs 0.020 (SB3). Entropy sits at the −17 target in both, so the two runs reach the same entropy with a 3x different price on it.
+- Critic Q ~520 (JAX, 1.6M) vs ~590 (SB3, 2.5M). Not yet compared at matched steps.
+- In training, the stochastic policy terminates in ~10% of episodes in both (JAX 56/546 in the last 0.5M; SB3 ep_len_mean 911).
+
+**Hypotheses, most likely first:**
+1. *Data regime.* 256 parallel envs plus 256 updates per vector step is not SB3's 1 env and 1 update per step. Updates come in bursts of 256 on a buffer that only refreshes every 256 transitions, and data from many starts arrives at once. Test: an env-count A/B (e.g. 16 or 32 envs vs 256) over 1M steps, comparing late-checkpoint consistency and α.
+2. *Seed variance.* One seed is not enough. Seeds 1 and 2 are running now.
+3. *A remaining implementation difference.* The SB3 parity test (E010) checks one update from identical weights, not long-horizon dynamics such as Adam state across the α/critic/actor ordering. Re-check: the α trajectory over the first 50k updates of a num_envs=1 run vs SB3.
+
+**Next.** Finish seeds 1 and 2 (chain), then run the env-count A/B (within Stage 2 scope: investigating differences from SB3). No hyperparameter changes until that's done.
