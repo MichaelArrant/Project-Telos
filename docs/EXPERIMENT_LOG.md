@@ -656,3 +656,17 @@ One seed of 32 envs makes this a screen, not proof.
   - If it matches SB3, the code is fine and the gap is in the setup.
   - If it doesn't, the gap is in the learner.
   - Smoke test: 20k steps ran cleanly at ~100–125 steps/s while sharing the GPU.
+
+## 2026-12-22 00:00 — D005: overnight queue (Michael delegated the plan; finish by 8 AM)
+
+The plan and decision rules were written before launch: `docs/notes/2026-12-22_overnight_plan.md`.
+
+- **What replaced what:** `experiments/run_stage2_queue.sh` replaces `run_stage2_overnight.sh`, which only ever waited and was killed before it ran anything.
+- **Queue:**
+  - after E014, apply the D004 rule;
+  - if HELPS: E018 (32 envs, seeds 1 and 2), then E017 and E019 if time allows;
+  - if NO: E017 (1 CPU env), then E019 (log-std cap 0) on seeds 0 and 1.
+- **Watchdog:** a heartbeat every 5 min, crash-tolerant (log and move on), a 07:00 start cutoff, and automatic CPU evals.
+- **Code change for E019:** `SACConfig.log_std_max` and `--log-std-max`; the default of 2.0 is unchanged.
+- **Literature basis:** `docs/notes/2026-12-21_literature_parallel_sac.md`.
+- **Launch hiccup:** the first queue launch had the eval step pointed at the WSL python. Under WSL, `evaluate.py` fails importing SB3, which it needs for env info. Caught by a test before E014 finished. Fixed by using the Windows `.venv` through WSL interop, and relaunched at 23:59.

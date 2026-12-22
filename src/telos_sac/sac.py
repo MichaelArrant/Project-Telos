@@ -41,6 +41,7 @@ class SACConfig:
     target_entropy: float | None = None  # None -> -act_dim (SB3 "auto")
     layer_norm: bool = False        # ablation hook (FastSAC uses LayerNorm)
     target_reduce: str = "min"      # ablation hook: "min" (clipped double Q) or "mean" (FastSAC)
+    log_std_max: float = 2.0        # SB3 = 2 (std <= e^2); FastSAC caps pre-tanh std at 1 (log_std_max 0). Setup check E019
     logp_sb3_eps: float = 1e-6      # 1e-6 = SB3's log(1-a^2+1e-6) (vanilla baseline); 0 = exact form (ablation)
 
     @property
