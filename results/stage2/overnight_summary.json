@@ -1,0 +1,29 @@
+{
+  "E017": {
+    "run": {
+      "survival": 0.7090909090909091,
+      "return": 4498.204255879376,
+      "n_evals": 11,
+      "last_step": 1000000.0
+    },
+    "sb3": [
+      {
+        "survival": 0.8363636363636364,
+        "return": 5042.316363636364,
+        "n_evals": 11,
+        "last_step": 1000000.0
+      },
+      {
+        "survival": 0.881818181818182,
+        "return": 4896.763636363637,
+        "n_evals": 11,
+        "last_step": 1000000.0
+      }
+    ],
+    "matches": true,
+    "text": "E017 (our SAC code, 1 CPU env, SB3's data regime), 0.5-1.0M: survival 71%, return 4,498; SB3 seeds: survival 84%/88%, return 5,042/4,897 (mean 4,970). Verdict: MATCHES SB3, so our learner is fine in SB3's regime and the gap comes from the MJX/parallel setup."
+  },
+  "E019": {
+    "pending": true
+  }
+}

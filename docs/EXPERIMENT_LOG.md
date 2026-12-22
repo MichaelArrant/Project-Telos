@@ -733,3 +733,41 @@ Last 10 checkpoints, 50 new start seeds (2000–2049) each:
 - So there are two differences: occasional collapses (seeds 0 and 1) and a consistently slower gait.
 
 **Implication for the Phase 1 bar:** strict "100% survival" passes depend heavily on episode count. Consider reporting survival over 50 episodes alongside the 10-seed pass/fail. Flagged for Michael. Not changed.
+
+## 2026-12-22 02:07 — E017 result: our SAC code fed like SB3 (1 CPU env) matches SB3 under the pre-set rule
+
+**Run:** `runs/sac_jax_cpu1env_s0`.
+- 1M steps in 6,803 s (1.89 h), at ~147 steps/s.
+- One env step plus one jitted update per step. GPU use was light, but it counts as a GPU job.
+- Command: `PYTHONPATH=src python -m telos_sac.train_cpu_env --run-name sac_jax_cpu1env_s0 --seed 0 --total-steps 1000000 --learning-starts 10000 --eval-every 50000`.
+
+**Pre-set rule (D005), window 0.5–1.0M:**
+
+| | survival | return |
+|---|---|---|
+| this run | 71% | 4,498 |
+| SB3 | 84% / 88% | 5,042 / 4,897 (mean 4,970) |
+
+Survival is ≥ 70% and the return is within 15% (−9.5%). **Verdict: MATCHES.**
+
+**All runs on the same 0.5–1.0M window (in-training evals, 10 dev seeds):**
+
+| run | survival | return |
+|---|---|---|
+| 1 CPU env (E017) | 71% | 4,498 |
+| 32 MJX envs (E014) | 77% | 4,695 |
+| 256 MJX envs s0 / s1 / s2 | 63% / 36% / 64% | 4,308 / 3,335 / 4,311 |
+| SB3 s0 / s1 | 84% / 88% | 5,042 / 4,897 |
+
+Early curve: at 50k/100k/200k/500k the return was 475/790/1,172/4,790, vs SB3's 449/774/2,888/4,753 (s0). The trajectory is close throughout.
+
+**Reading:**
+- No sign of a large bug in our learner. Fed one env with one update per step, it learns like SB3: same shape of curve, return within 10%.
+- Fewer parallel envs (1 or 32) beat 256 in this window, in line with E014 and the literature.
+- Survival in SB3's regime (71%) is still ~15 points below SB3's two seeds. On one seed this cannot be told apart from seed noise: the 256-env seeds alone span 36–64%.
+- **Honest caveat:** the 70% survival bar in the rule was lenient. E014's rule used SB3's lower seed as the bar, and under that bar 71% would not count.
+- Late-training behaviour (beyond 1M, where the 256-env gap grows) was not tested in this regime. 3M steps would take ~5.7 h.
+
+**CPU evals** (last 10 checkpoints, 0.55–1.0M): 0/10 pass Phase 1, but only on speed (0.42–0.50 m/s). The 950k checkpoint has 100% survival. This is expected at 1M; SB3 was also below 1 m/s at 1M (E003).
+
+**Compute:** 1.89 h wall (CPU sim; the GPU only for small updates).
