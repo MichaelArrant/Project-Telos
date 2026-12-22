@@ -60,9 +60,16 @@ class TrainConfig:
     utd: float = 1.0                 # gradient updates per env transition
     buffer_size: int = 1_000_000
     chunk_vec_steps: int = 250       # vector steps per jitted chunk
+    obs_norm: bool = False           # D010 pilot P1: running mean/std observation normalization (S, F papers).
+                                     # Raw obs stay in the replay buffer; stats live in buf["norm_*"], update from
+                                     # every collected obs, are applied when acting and when sampling, are frozen
+                                     # during evals, and are saved inside each actor checkpoint ("obs_norm").
     collect_per_update: int = 1      # E027: K vector steps collected with a fixed policy, then K*N*utd updates
                                      # (1 = original per-vector-step path, unchanged)
-    eval_every: int = 5_000          # env transitions
+    eval_every: int = 5_000          # env transitions (in-training GPU eval + diagnostics)
+    ckpt_every: int = 0              # D010: actor checkpoint cadence; 0 = same as eval_every (old behaviour).
+                                     # With e.g. --eval-every 500000 --ckpt-every 50000 the dense evals move to the
+                                     # CPU watcher (experiments/cpu_eval_watcher.py) running alongside training.
     eval_episodes: int = 10
     checkpoint: bool = True
     runs_dir: str = "runs"
@@ -100,23 +107,61 @@ def dedupe_buffers(tree):
     return jax.tree.map(fix, tree)
 
 
+OBS_CLIP = 10.0
+
+
+def norm_init(buf, obs_dim):
+    buf = dict(buf)
+    buf["norm_mean"] = jnp.zeros(obs_dim, jnp.float32)
+    buf["norm_var"] = jnp.ones(obs_dim, jnp.float32)
+    buf["norm_count"] = jnp.asarray(1e-4, jnp.float32)  # SB3 RunningMeanStd convention
+    return buf
+
+
+def norm_update(buf, x):
+    """Parallel (Chan et al.) merge of a batch of observations into the running mean/var."""
+    b_mean, b_var, b_n = jnp.mean(x, 0), jnp.var(x, 0), jnp.asarray(x.shape[0], jnp.float32)
+    n = buf["norm_count"]
+    delta = b_mean - buf["norm_mean"]
+    tot = n + b_n
+    m2 = buf["norm_var"] * n + b_var * b_n + delta ** 2 * n * b_n / tot
+    buf = dict(buf)
+    buf["norm_mean"], buf["norm_var"], buf["norm_count"] = buf["norm_mean"] + delta * b_n / tot, m2 / tot, tot
+    return buf
+
+
+def normalize(stats_mean, stats_var, x):
+    return jnp.clip((x - stats_mean) / jnp.sqrt(stats_var + 1e-8), -OBS_CLIP, OBS_CLIP)
+
+
 def build(tc: TrainConfig, sc: SACConfig, env):
     n = tc.num_envs
     reset_fn, step_fn = envs_mod.make_vec(env, n)
     grad_steps = max(1, int(round(n * tc.utd)))
 
+    def nobs(buf, x):
+        return normalize(buf["norm_mean"], buf["norm_var"], x) if tc.obs_norm else x
+
+    def sample_n(buf, kb, bs):
+        b = replay.sample(buf, kb, bs)
+        if tc.obs_norm:  # current (frozen-within-this-update-block) stats, raw obs in the buffer
+            b = dict(b, obs=nobs(buf, b["obs"]), next_obs=nobs(buf, b["next_obs"]))
+        return b
+
     def updates(state, buf, key):
         def one(st, k):
             kb, ku = jax.random.split(k)
-            return update(sc, st, replay.sample(buf, kb, sc.batch_size), ku)
+            return update(sc, st, sample_n(buf, kb, sc.batch_size), ku)
         return jax.lax.scan(one, state, jax.random.split(key, grad_steps))
 
     def vec_step(carry, _):
         state, buf, env_carry, ep_ret, env_steps, key = carry
         key, k_act, k_env, k_upd = jax.random.split(key, 4)
         obs = env_carry[1]
+        if tc.obs_norm:
+            buf = norm_update(buf, obs)
         rand_a = jax.random.uniform(k_act, (n, env.act_dim), minval=-1.0, maxval=1.0)
-        pol_a = act(sc, state.actor, obs, k_act)
+        pol_a = act(sc, state.actor, nobs(buf, obs), k_act)
         a = jnp.where(env_steps < tc.learning_starts, rand_a, pol_a)
         env_carry, tr, info = step_fn(env_carry, a, k_env)
         buf = replay.add_batch(buf, tr["obs"], tr["act"], tr["rew"], tr["next_obs"], tr["terminated"],
@@ -143,6 +188,7 @@ def build(tc: TrainConfig, sc: SACConfig, env):
 
     K = tc.collect_per_update
     if K > 1:
+        assert not tc.obs_norm, "obs_norm is only implemented for collect_per_update == 1"
         # E027 path: K collect-only vector steps with a fixed policy, then K*N*utd updates in one burst.
         # Same updates per transition as K=1; only the burst size / data per policy version changes.
         assert tc.chunk_vec_steps % K == 0, "chunk_vec_steps must be a multiple of collect_per_update"
@@ -204,21 +250,22 @@ def build(tc: TrainConfig, sc: SACConfig, env):
     eval_reset, eval_step = envs_mod.make_vec(env, tc.eval_episodes)
 
     @jax.jit
-    def evaluate(actor, critic, key):
+    def evaluate(actor, critic, key, n_mean, n_var):
         """Deterministic policy, fixed start keys. Per episode: return, length, terminated, summed info
         terms (reward components, x-velocity), discounted Monte-Carlo return from t=0 and the critic's
         Q(s0, a0) (min of the twins) for an over/under-estimation check.
         Caveat: Q is the soft Q of the stochastic policy, the rollout is the deterministic policy."""
         states, obs, t = eval_reset(key)
         n_e = tc.eval_episodes
-        a0 = act(sc, actor, obs, deterministic=True)
-        q0 = nets.critics_forward(critic, obs, a0, sc.layer_norm).min(0)
+        nz = (lambda x: normalize(n_mean, n_var, x)) if tc.obs_norm else (lambda x: x)  # frozen stats
+        a0 = act(sc, actor, nz(obs), deterministic=True)
+        q0 = nets.critics_forward(critic, nz(obs), a0, sc.layer_norm).min(0)
         info_keys = [k for k in jax.eval_shape(lambda: jax.vmap(env.step)(states, a0))[4]
                      if k.startswith("reward_") or k == "x_velocity"]
 
         def body(c, i):
             states, obs, alive, ret, disc, length, term, sums = c
-            a = act(sc, actor, obs, deterministic=True)
+            a = act(sc, actor, nz(obs), deterministic=True)
             states2, obs2, r, terminated, info = jax.vmap(env.step)(states, a)
             ret = ret + alive * r
             disc = disc + alive * r * sc.gamma ** i
@@ -257,6 +304,8 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
     key, k_init, k_reset = jax.random.split(key, 3)
     state = init_state(sc, k_init)
     buf = replay.init_buffer(tc.buffer_size, env.obs_dim, env.act_dim)
+    if tc.obs_norm:
+        buf = norm_init(buf, env.obs_dim)
     env_carry = reset_fn(k_reset)
     carry = (state, buf, env_carry, jnp.zeros(tc.num_envs), jnp.zeros((), jnp.int32), key)
     eval_key = jax.random.PRNGKey(1000)  # fixed eval start states for every eval of every run
@@ -266,6 +315,8 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
     prog_w = eval_w = None
     steps_per_chunk = tc.chunk_vec_steps * tc.num_envs
     next_eval = tc.eval_every
+    ck_every = tc.ckpt_every or tc.eval_every
+    next_ckpt = ck_every
     compile_s, eval_s = None, 0.0
     env_steps = 0
     while env_steps < tc.total_steps:
@@ -291,10 +342,19 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
             prog_w.writeheader()
         prog_w.writerow(row)
         prog_f.flush()
-        if env_steps >= next_eval or env_steps >= tc.total_steps:
+        do_eval = env_steps >= next_eval or env_steps >= tc.total_steps
+        do_ckpt = tc.checkpoint and (env_steps >= next_ckpt or env_steps >= tc.total_steps)
+        if do_ckpt:
+            while next_ckpt <= env_steps:
+                next_ckpt += ck_every
+        if tc.obs_norm:
+            n_mean, n_var = carry[1]["norm_mean"], carry[1]["norm_var"]
+        else:
+            n_mean, n_var = jnp.zeros(env.obs_dim), jnp.ones(env.obs_dim)
+        if do_eval:
             next_eval += tc.eval_every
             te = time.time()
-            ev = jax.device_get(evaluate(carry[0].actor, carry[0].critic, eval_key))
+            ev = jax.device_get(evaluate(carry[0].actor, carry[0].critic, eval_key, n_mean, n_var))
             eval_s += time.time() - te
             ret, length, term = ev["ret"], ev["len"], ev["term"]
             erow = {"env_steps": env_steps, "wall_s": round(time.time() - t_start, 2),
@@ -316,16 +376,24 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
             print(f"[{tc.run_name}] {env_steps:>9} steps  eval {erow['return_mean']:9.1f} "
                   f"+- {erow['return_std']:7.1f}  len {erow['length_mean']:6.1f}  "
                   f"alpha {m.get('alpha', float('nan')):.4f}  {row['env_steps_per_s']:.0f} steps/s", flush=True)
-            if tc.checkpoint:
-                (run_dir / "checkpoints").mkdir(exist_ok=True)
-                with open(run_dir / "checkpoints" / f"actor_{env_steps}.pkl", "wb") as f:
-                    pickle.dump(jax.device_get(carry[0].actor), f)
+        if do_ckpt:
+            (run_dir / "checkpoints").mkdir(exist_ok=True)
+            ck = dict(jax.device_get(carry[0].actor))
+            if tc.obs_norm:  # frozen stats travel with the checkpoint; CPU evaluators apply them
+                ck["obs_norm"] = {"mean": np.asarray(n_mean), "var": np.asarray(n_var), "clip": OBS_CLIP,
+                                  "count": float(carry[1]["norm_count"])}
+            final = run_dir / "checkpoints" / f"actor_{env_steps}.pkl"
+            with open(final.with_suffix(".tmp"), "wb") as f:  # write-then-rename: the CPU watcher never
+                pickle.dump(ck, f)                             # sees a half-written checkpoint
+            os.replace(final.with_suffix(".tmp"), final)
     prog_f.close()
     eval_f.close()
     wall = time.time() - t_start
     with open(run_dir / "final_state.pkl", "wb") as f:
-        pickle.dump(jax.device_get({"actor": carry[0].actor, "critic": carry[0].critic,
-                                    "log_alpha": carry[0].log_alpha}), f)
+        fs = {"actor": carry[0].actor, "critic": carry[0].critic, "log_alpha": carry[0].log_alpha}
+        if tc.obs_norm:
+            fs["obs_norm"] = {"mean": carry[1]["norm_mean"], "var": carry[1]["norm_var"], "clip": OBS_CLIP}
+        pickle.dump(jax.device_get(fs), f)
     summary = {"finished": time.strftime("%Y-%m-%d %H:%M:%S"), "env_steps": env_steps,
                "grad_updates": int(carry[0].step), "wall_time_s": round(wall, 1),
                "first_chunk_incl_compile_s": round(compile_s, 1), "eval_time_s": round(eval_s, 1),
@@ -356,6 +424,7 @@ def main():
     a = p.parse_args()
     vals = {f: getattr(a, f) for f in TrainConfig.__dataclass_fields__}
     vals["checkpoint"] = str(vals["checkpoint"]).lower() not in ("false", "0", "no")
+    vals["obs_norm"] = str(vals["obs_norm"]).lower() in ("true", "1", "yes")
     tc = TrainConfig(**vals)
     env = make_env(tc.env)
     sc = SACConfig(obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=tuple(int(h) for h in a.hidden.split(",")),

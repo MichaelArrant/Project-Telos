@@ -220,3 +220,19 @@ def test_mean_reg_adds_original_sac_penalty():
     l1, _ = actor_loss_fn(actor, dataclasses.replace(cfg, mean_reg=1e-3), tgt, 0.2, obs, eps)
     expected = 1e-3 * 0.5 * (0.7 ** 2 + np.log(0.5) ** 2)
     assert abs(float(l1 - l0) - expected) < 1e-9
+
+
+def test_obs_norm_running_stats_match_full_batch():
+    """D010: the batched running mean/var merge equals the mean/var of all observations seen."""
+    import numpy as np
+    from telos_sac.train import norm_init, norm_update, normalize
+    rng = np.random.default_rng(0)
+    xs = [rng.normal(3.0, 5.0, (64, 7)).astype(np.float32) for _ in range(5)]
+    buf = norm_init({}, 7)
+    for x in xs:
+        buf = norm_update(buf, jnp.asarray(x))
+    allx = np.concatenate(xs)
+    np.testing.assert_allclose(np.asarray(buf["norm_mean"]), allx.mean(0), rtol=1e-4, atol=1e-4)
+    np.testing.assert_allclose(np.asarray(buf["norm_var"]), allx.var(0), rtol=1e-3)
+    z = np.asarray(normalize(buf["norm_mean"], buf["norm_var"], jnp.asarray(allx)))
+    assert abs(z.mean()) < 1e-3 and abs(z.std() - 1) < 1e-2 and np.abs(z).max() <= 10.0

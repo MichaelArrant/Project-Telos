@@ -106,8 +106,12 @@ def jax_actor_act_fn(pkl_path, action_scale=0.4):
     layers = [(np.asarray(l["W"], np.float64), np.asarray(l["b"], np.float64)) for l in p["trunk"]]
     w_mu, b_mu = np.asarray(p["mu"]["W"], np.float64), np.asarray(p["mu"]["b"], np.float64)
 
+    nrm = p.get("obs_norm")  # D010: frozen observation-normalization stats saved with the checkpoint
+
     def act(obs):
         h = np.asarray(obs, np.float64)
+        if nrm is not None:
+            h = np.clip((h - nrm["mean"]) / np.sqrt(nrm["var"] + 1e-8), -nrm["clip"], nrm["clip"])
         for w, b in layers:
             h = np.maximum(h @ w + b, 0.0)
         return (action_scale * np.tanh(h @ w_mu + b_mu)).astype(np.float32)

@@ -1105,3 +1105,61 @@ The audit is in `docs/notes/2026-12-22_literature_audit.md`. Key findings from e
 - (5) The papers' action-bounds fix targets PD-target action spaces and does not apply to our torque control.
 
 Proposed pilots, pending Michael's go: P1 obs-norm and P2 target entropy 0 + α₀ 1e-3, each 1M steps on seed 0 on top of E025. Then freeze, 3 seeds × 3M, and validate on the reserved seeds.
+
+## 2026-12-22 16:10 — D010: Michael approves the two pilots (1.5 GPU-h budget), CPU-side work, async evals
+
+Michael's conditions:
+- Save obs-norm stats with checkpoints and freeze them in eval.
+- Entropy target and α₀ count as ONE combined exploration config.
+- Evaluate survival, speed and saturation.
+- Entropy→saturation stays a **hypothesis**.
+- Pick the best pilot; do not auto-combine untested changes.
+- Investigate async CPU evals.
+- Run preliminary actuator-bandwidth tests on CPU with existing policies, and monitor CPU/GPU/RAM.
+- Reserved seeds stay untouched. No other FastSAC changes. Conclude Phase 1 and document the limitations.
+
+**Pilots (seed 0, 256 envs, 1M steps, E025 config underneath).** Rule set beforehand: "worth a full run" if survival over 0.5–1M ≥ 85% (E025: 82%) AND final saturation ≤ E025's.
+- **P2** `sac_jax_hum_pilot_p2_explore_s0`: target entropy 0 + α₀ 0.001. Started 15:57 (compile ~6 min).
+- **P1** `sac_jax_hum_pilot_p1_obsnorm_s0`: running mean/std obs normalization, queued after P2.
+  - Implemented in `train.py` (`--obs-norm true`). Raw obs stay in the buffer. Stats (Chan merge, SB3 init count 1e-4, clip ±10) update from every collected obs and are applied when acting and when sampling batches.
+  - Stats are frozen in evals and saved in every checkpoint as `obs_norm`. `evaluate.py` and `gait_analysis.py` apply them.
+  - New unit test (running stats = full-batch stats); 21/21 pass. CPU pendulum smoke test learns (−149) and the checkpoint carries the stats.
+
+**Async evals (investigation + implementation, not used by the pilots, so they stay comparable to E025).**
+- E025 spent 2,510 of 6,022 s on in-training GPU evals: 61 evals × ~41 s, because 10 episodes × 1,000 sequential MJX steps is latency-bound on the GPU.
+- The same 10-episode eval of a checkpoint on CPU MuJoCo takes ~6–7 s (stage2_eval logs), and E021 showed CPU and MJX agree.
+- New `--ckpt-every` (checkpoint cadence separate from `--eval-every`; 0 = old behaviour). Checkpoints are written atomically (tmp + rename).
+- New `experiments/cpu_eval_watcher.py` evaluates each new checkpoint on CPU (dev seeds 1000–1009) into `evals_cpu.csv` while training runs.
+- **Reproducibility:** training is unaffected. The eval uses a fixed key, never the training RNG, and the watcher only reads finished files. CPU results are deterministic per checkpoint.
+- **Trade-off:** the dense survival curve becomes CPU-sim instead of MJX. Keep a sparse GPU eval (every 500k) for the Q(s0)/MC diagnostics.
+- **Expected saving:** ~40% wall time (3M run ≈ 1.0 h instead of 1.67 h; 3 seeds ≈ 3 h instead of 5 h).
+- Smoke-tested on CPU pendulum in both modes: old mode gives an identical checkpoint/eval cadence; new mode gives 3 checkpoints and 1 eval as intended.
+
+## 2026-12-22 16:05 — E028: preliminary actuator-bandwidth sweep on existing policies (CPU only, 41 s with 4 workers)
+
+**Setup** (`experiments/actuator_bandwidth_prelim.py`):
+- First-order low-pass on the commanded torque, `a_app += k (a_cmd − a_app)`, k = dt/(τ+dt), τ = 1/(2π f_c), dt = 15 ms.
+- Cutoffs f_c ∈ {∞, 20, 10, 6, 4, 3, 2, 1} Hz.
+- 5 final policies, dev seeds 2000–2019; reserved seeds unused.
+- Output: `results/stage2/bandwidth/e028_bandwidth.json`.
+
+| policy | ∞ | 20 Hz | 10 Hz | 6 Hz | ≤ 4 Hz |
+|---|---|---|---|---|---|
+| ours base s0 | 45% | 60% | 0% | 0% | 0% |
+| ours cap+penalty s0 (E025) | 100% | 90% | 0% | 0% | 0% |
+| ours 32 envs + cap s0 (E023) | 100% | 100% | 40% | 0% | 0% |
+| SB3 s0 | 95% | 100% | 80% | 0% | 0% |
+| SB3 s1 | 100% | 100% | 40% | 0% | 0% |
+
+(survival; speed and saturation are in the JSON)
+
+**Reading:**
+- Every nominal policy, SB3 included, needs actuators faster than ~10 Hz. All fall at 6 Hz and below, and commanded saturation rises to 40–55% as the lag grows.
+- This fits E026: 70–92% of command energy is above 5 Hz. The jittery gait depends on high actuator bandwidth.
+- SB3 tolerates 10 Hz better (80% / 40%) than our 256-env policies (0%). E023 (32 envs) sits in between.
+- First real data point for the research question: **nominal SAC policies are brittle to actuator bandwidth.**
+
+**Caveats:**
+- Zero-shot test of policies trained without lag. 20 seeds each. A first-order filter is one simple model of actuator dynamics.
+- The policy observes qfrc_actuator (the applied torque), so it partly "sees" the lag.
+- Preliminary, not Phase 2.

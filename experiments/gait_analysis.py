@@ -56,8 +56,12 @@ def load_actor(kind, path):
                   (d["latent_pi.2.weight"].T.astype(np.float64), d["latent_pi.2.bias"].astype(np.float64))]
         wm, bm = d["mu.weight"].T.astype(np.float64), d["mu.bias"].astype(np.float64)
 
+    nrm = p.get("obs_norm") if kind == "jax" else None  # D010 frozen obs-norm stats
+
     def act(obs):
         h = np.asarray(obs, np.float64)
+        if nrm is not None:
+            h = np.clip((h - nrm["mean"]) / np.sqrt(nrm["var"] + 1e-8), -nrm["clip"], nrm["clip"])
         for w, b in layers:
             h = np.maximum(h @ w + b, 0.0)
         mu = h @ wm + bm
