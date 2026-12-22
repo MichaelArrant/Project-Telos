@@ -24,6 +24,44 @@
     "text": "E017 (our SAC code, 1 CPU env, SB3's data regime), 0.5-1.0M: survival 71%, return 4,498; SB3 seeds: survival 84%/88%, return 5,042/4,897 (mean 4,970). Verdict: MATCHES SB3 under the pre-set rule: no sign of a bug in our learner, so the gap points to the MJX/parallel setup. Caveats: one seed; survival is still ~15 points below SB3's two seeds; only tested to 1M steps."
   },
   "E019": {
-    "pending": true
+    "seeds": {
+      "0": {
+        "cap": {
+          "survival": 0.8032258018370597,
+          "return": 5624.205706196447,
+          "n_evals": 31,
+          "last_step": 3008000.0
+        },
+        "base": {
+          "survival": 0.6580645134372096,
+          "return": 4523.337437783518,
+          "n_evals": 31,
+          "last_step": 3008000.0
+        },
+        "pass_cap": 3,
+        "pass_base": 2,
+        "helps": true
+      },
+      "1": {
+        "cap": {
+          "survival": 0.8709677419354839,
+          "return": 5233.162668535786,
+          "n_evals": 31,
+          "last_step": 3008000.0
+        },
+        "base": {
+          "survival": 0.761290317581546,
+          "return": 4942.339662613407,
+          "n_evals": 31,
+          "last_step": 3008000.0
+        },
+        "pass_cap": 6,
+        "pass_base": 5,
+        "helps": true
+      }
+    },
+    "helps": true,
+    "complete": true,
+    "text": "E019 (exploration cap, std <= 1, 256 envs), 1.5-3M: seed 0: survival 80% vs 66% baseline, late ckpts passing 3/10 vs 2/10; seed 1: survival 87% vs 76% baseline, late ckpts passing 6/10 vs 5/10. Verdict: HELPS on both seeds."
   }
 }

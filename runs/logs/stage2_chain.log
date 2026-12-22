@@ -24,3 +24,7 @@
 2026-12-22T03:48:49-06:00 end sac_jax_hum_lsmax0_s0 rc=0
 2026-12-22T03:49:54-06:00 cpu-eval sac_jax_hum_lsmax0_s0 rc=0
 2026-12-22T03:49:54-06:00 start sac_jax_hum_lsmax0_s1
+2026-12-22T05:25:19-06:00 end sac_jax_hum_lsmax0_s1 rc=0
+2026-12-22T05:26:30-06:00 cpu-eval sac_jax_hum_lsmax0_s1 rc=0
+2026-12-22T05:26:30-06:00 overnight queue done
+2026-12-22T05:27:00-06:00 start E021 MJX held-out

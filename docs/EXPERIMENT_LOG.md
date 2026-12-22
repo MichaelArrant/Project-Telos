@@ -816,3 +816,31 @@ For reference, the baseline s1 is 76% / 0.89 m/s.
 - The D005 rule needs both seeds. Seed 1 started 03:50 and is due ~05:45.
 
 **Why the cap might matter even though it is SB3's own default bound:** with 256 envs, the 256 transitions of one policy version enter the buffer at once. A policy whose std can reach e^2 ≈ 7.4 pre-tanh can then flood the buffer with saturated, near-random actions after a bad update. This is a hypothesis, not tested. Saturation was only slightly higher with the cap (9.5% vs 8.5%).
+
+## 2026-12-22 05:30 — E019 final (exploration cap, std ≤ 1, seeds 0 and 1): HELPS under the pre-set rule, modestly
+
+**Seed 1:** `runs/sac_jax_hum_lsmax0_s1`, 3.008M steps in 5,720 s (1.59 h). The compile cache hit (38 s). Evals took 2,500 s.
+
+**Over 1.5–3M (in-training evals, 10 dev seeds):**
+
+| run | survival, with cap | survival, baseline | speed with cap (m/s) | speed baseline (m/s) |
+|---|---|---|---|---|
+| seed 0 | **80%** | 66% | **1.30** | 0.80 |
+| seed 1 | **87%** | 76% | 0.83 | 0.89 |
+| baseline s2 (no cap run) | | 76% | | 0.97 |
+| SB3 s0 / s1 | 96% / 94% | | 1.19 / 1.27 | |
+
+**Late CPU checkpoints passing Phase 1:** seed 0 3/10 (baseline 2/10), seed 1 6/10 (baseline 5/10). Seed 1's last 7 checkpoints all reach 100% survival, and its final checkpoint does 100% at 1.29 m/s.
+
+**Pre-set rule (D005):** both seeds beat their baseline on survival, and pass counts are no lower. **Verdict: HELPS.**
+
+**Correction to the interim entry (03:53).** Two seed-0 effects did NOT replicate on seed 1:
+- *Speed:* 0.83 vs 0.89 m/s, so no gain.
+- *Critic value:* Q 549 vs 553 at 2.5–3M, so no gain.
+"Closes the speed gap and value lag" is therefore a seed-0 observation only, not an effect of the cap.
+
+**What holds on both seeds:** +11 to +14 points of survival late in training, and slightly more passing checkpoints. Survival is still ~10 points below SB3 (94–96%).
+
+**Interpretation:** the cap is a real but partial improvement on the "occasional collapse" half of the gap. It does not explain the slower gait.
+
+**Compute:** 1.59 GPU-h (seed 1). E019 total: 3.27 GPU-h.
