@@ -482,3 +482,31 @@ So (2) is ruled out and (1) is the cause. Our code did not cause the NaN. The de
 - Actor loss ≈ −Q falls from −150 to −590 by 2.5M. With γ = 0.99, staying alive alone is worth ≈ 5/(1−0.99) = 500, while forward motion at 1.5 m/s adds ≈ 1.9/step ≈ 190 at most. **Most of the value the critic learns is the survival bonus.** This is consistent with E003's finding that ~90% of the return is the healthy reward, and with the slow appearance of forward speed (survival is learned by ~0.6M, speed ≥ 1 m/s only by ~1.65M). It is a hypothesis for Stage 3 and the reward analysis, not yet tested.
 
 **Compute.** 2 × 13.4 h (parallel; total 26.8 run-hours, 13.4 h wall).
+
+## 2026-12-21 — E012: Stage 2 launch failures (GPU memory), fixes; baseline running
+
+**Setup.** `experiments/run_stage2_baseline.sh` is a detached chain: setsid/nohup in WSL, plus a Windows-side `wsl_keepalive.sh` that keeps the distro open. It trains seeds 0, 1 and 2 one after another. Each seed runs 3M steps with 256 envs, UTD 1 (256 updates per vector step), learning_starts 10k, a 1M buffer and an eval every 50k. Everything else uses SB3 defaults (E010). A GPU monitor writes every 10 s to `runs/logs/stage2_gpu_monitor.csv`.
+
+**Why 256 envs.** E011 showed that an MJX step costs ~90–170 ms almost regardless of batch size, while the learner does ~700–1,700 updates/s. At UTD 1, the env cost per transition shrinks as the number of envs grows. I picked 256 as a middle value without a clean re-measurement, because I cut the uncontended benchmark short to start training.
+
+**Agent stall (process issue, no data lost).** The agent session stopped after the 10:45 update and only resumed when Michael asked at 17:15. The SB3 runs finished normally at 11:16 and 11:49, but about 5.5 h of GPU time went unused. From now on, long jobs run detached so they don't depend on the agent session.
+
+**Failure 1: out of GPU memory** (`runs/failed_oom_sac_jax_hum_base_s0`).
+- *Symptom:* allocating 1.39 GB (one 1M×348 float32 array) failed with 6.8 GB already in use.
+- *Hypothesis:* the jitted chunk's carry, which holds the 2.8 GB buffer, was not donated, so input and output both existed at once.
+- *Fix:* `donate_argnums=0` on the chunk.
+
+**Failure 2: "Attempt to donate the same buffer twice"** (`runs/failed_donate_...`).
+- *Cause:* two leaves of the carry shared one device buffer, for example identical zero arrays from env reset or optimizer init.
+- *Fix:* `dedupe_buffers()` copies only the duplicated leaves before each chunk.
+
+**Failure 3: out of memory again, allocating 2.86 GB, the size of the whole buffer** (`runs/failed_oom2_...`).
+- *Hypothesis:* `lax.cond(env_steps > learning_starts, train, no_train)` passed the buffer into an XLA conditional, which copied it.
+- *Fix:* removed the conditional. Updates are always computed and kept only after learning_starts, using `jnp.where`. The extra work covers only the first 39 vector steps.
+
+**The fixes don't change results.** A Pendulum run (seed 0, 4k steps) gives eval −153.065 ± 122.40 both before and after the fixes. Chunk throughput on Pendulum also went up, from 1,585 to 1,704 steps/s, earlier ~800.
+
+**Launch 4 is running** (`runs/sac_jax_hum_base_s0`, started 17:54 CST):
+- ~950–1,030 env steps/s at steady state, about 16x SB3's 62/s at the same UTD.
+- GPU at 93% utilisation, 4.8 GB, 152 W, 64 °C.
+- Compile plus the first chunk took ~7.5 min.

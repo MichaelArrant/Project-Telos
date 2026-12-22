@@ -30,6 +30,7 @@ import platform  # noqa: E402
 import subprocess  # noqa: E402
 import time  # noqa: E402
 from dataclasses import asdict, dataclass  # noqa: E402
+from functools import partial  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import jax  # noqa: E402
@@ -80,6 +81,23 @@ def git_commit():
         return "unknown"
 
 
+def dedupe_buffers(tree):
+    """Buffer donation fails if two leaves share one device buffer (E012: e.g. identical zero leaves
+    from env.reset / optimizer init). Give every duplicate leaf its own copy; cheap (only duplicates)."""
+    seen = set()
+
+    def fix(x):
+        try:
+            ptr = x.unsafe_buffer_pointer()
+        except Exception:  # noqa: BLE001
+            return x
+        if ptr in seen:
+            return jnp.array(x, copy=True)
+        seen.add(ptr)
+        return x
+    return jax.tree.map(fix, tree)
+
+
 def build(tc: TrainConfig, sc: SACConfig, env):
     n = tc.num_envs
     reset_fn, step_fn = envs_mod.make_vec(env, n)
@@ -110,20 +128,20 @@ def build(tc: TrainConfig, sc: SACConfig, env):
         fin_term = jnp.sum(tr["terminated"])
         ep_ret = jnp.where(done, 0.0, ep_ret)
 
-        def do_train(s):
-            s2, m = updates(s, buf, k_upd)
-            return s2, jax.tree.map(jnp.mean, m)
-
-        def no_train(s):
-            _, m = jax.eval_shape(lambda: updates(s, buf, k_upd))
-            return s, jax.tree.map(lambda x: jnp.full(x.shape[1:], jnp.nan, x.dtype), m)
-
-        state, m = jax.lax.cond(env_steps > tc.learning_starts, do_train, no_train, state)
+        # Always compute the updates and keep them only after learning_starts. (A lax.cond here made XLA
+        # copy the whole replay buffer into the conditional -> out of GPU memory with a 1M buffer, E012.
+        # The wasted work is only the first learning_starts / num_envs vector steps.)
+        training = env_steps > tc.learning_starts
+        s2, m = updates(state, buf, k_upd)
+        state = jax.tree.map(lambda new, old: jnp.where(training, new, old), s2, state)
+        m = jax.tree.map(lambda x: jnp.where(training, jnp.mean(x), jnp.nan), m)
         out = {"m": m, "fin_ret": fin_ret, "fin_len": fin_len, "fin_n": fin_n, "fin_term": fin_term,
                "rew": jnp.mean(tr["rew"])}
         return (state, buf, env_carry, ep_ret, env_steps, key), out
 
-    @jax.jit
+    # donate the carry: the replay buffer (2 x 1M x 348 float32 = 2.8 GB) is updated in place instead of
+    # being copied each chunk (E012: without donation a 1M buffer ran out of the 8 GB GPU memory)
+    @partial(jax.jit, donate_argnums=0)
     def chunk(carry):
         return jax.lax.scan(vec_step, carry, None, length=tc.chunk_vec_steps)
 
@@ -194,7 +212,7 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
     env_steps = 0
     while env_steps < tc.total_steps:
         t0 = time.time()
-        carry, out = chunk(carry)
+        carry, out = chunk(dedupe_buffers(carry))
         jax.block_until_ready(carry[0].log_alpha)
         dt = time.time() - t0
         if compile_s is None:

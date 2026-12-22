@@ -1,0 +1,18 @@
+2026-12-21 17:38:37.713522: W external/xla/xla/hlo/transforms/simplifiers/hlo_rematerialization.cc:3023] Can't reduce memory use below 3.14GiB (3376852839 bytes) by rematerialization; only reduced to 8.01GiB (8601990776 bytes), down from 8.01GiB (8603713256 bytes) originally
+E1221 17:40:15.260917   70436 pjrt_stream_executor_client.cc:2916] Execution of replica 0 failed: INVALID_ARGUMENT: Attempt to donate the same buffer twice in Execute() (flattened argument 180, replica 0, partition 0, first use: 171). Toy example for this bug: `f(donate(a), donate(a))`.
+jax.errors.SimplifiedTraceback: For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/mnt/c/Users/Michael/Project-Telos/src/telos_sac/train.py", line 294, in <module>
+    main()
+  File "/mnt/c/Users/Michael/Project-Telos/src/telos_sac/train.py", line 290, in main
+    train(tc, sc, env)
+  File "/mnt/c/Users/Michael/Project-Telos/src/telos_sac/train.py", line 200, in train
+    carry, out = chunk(carry)
+jaxlib._jax.XlaRuntimeError: INVALID_ARGUMENT: Attempt to donate the same buffer twice in Execute() (flattened argument 180, replica 0, partition 0, first use: 171). Toy example for this bug: `f(donate(a), donate(a))`.
