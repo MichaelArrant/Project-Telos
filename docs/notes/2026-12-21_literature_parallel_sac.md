@@ -36,3 +36,10 @@ Yes, this is known. Vanilla SAC with thousands of parallel envs is widely report
   2. **Normalisation** (observations, then LayerNorm), which every scalable variant uses.
 - Changes like CDQ→mean, C51, batch 8K and γ 0.97 are Stage 3 (FastSAC) material and wait for Michael's review.
 - Caveat: the FastSAC paper uses a different robot, rewards and action space (PD targets). Its exact values should be tested, not copied (D003).
+
+## Addendum, 2026-12-22 ~04:10: why a std cap might matter (after E019 seed 0)
+
+- **Std growth in tanh-Gaussian SAC on humanoids.** [Entropy Regularizing Activation, arXiv:2510.08549](https://arxiv.org/pdf/2510.08549) reports that SAC's tanh-squashed Gaussian with a learned std can fail badly on humanoid-run and humanoid-walk. The learned std grows as the policy pushes actions toward the tanh boundary. A bounded alternative was much more stable.
+  - This is the closest published match to E019 seed 0, where capping std at 1 lifted speed from 0.80 to 1.30 m/s.
+- **The default bound.** SB3's `[-20, 2]` log-std clamp ([SB3 source](https://stable-baselines3.readthedocs.io/en/master/_modules/stable_baselines3/sac/policies.html)) is a numerical guard, not an exploration setting. FastSAC's §2.1 is the only source found that recommends tightening it (std ≤ 1) for stability at scale.
+- **Not found:** a source tying the upper bound specifically to *parallel-env* instability. Why it would matter more at 256 envs than at 1 env remains our hypothesis.
