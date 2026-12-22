@@ -699,3 +699,13 @@ The plan and decision rules were written before launch: `docs/notes/2026-12-22_o
 **Failure analysis:** this is not a failure, but the result is inconclusive. Per D005 the queue moved on to E017 (1 CPU env), which isolates code from setup more sharply than another env count would.
 
 **Compute:** 1.38 GPU-h.
+
+## 2026-12-22 00:50 — E020 launched: is the late-checkpoint gap partly evaluation noise? (CPU only)
+
+The Stage 2 comparison (2/5/4 of 10 late JAX checkpoints pass vs 8/9 for SB3) rests on 10 episodes per checkpoint.
+
+**What E020 does:** `experiments/eval50.py` re-evaluates the same last-10 checkpoints of all five 3M runs on 50 NEW start seeds, 2000–2049. These are not the dev seeds and not the reserved held-out seeds 5000–5049.
+
+**Pre-set rule:** noise "explains" the gap if, at 50 episodes, the JAX mean late survival (mean of 3 runs) and the SB3 mean late survival (mean of 2 runs) differ by under 5 points. Otherwise the gap is real.
+
+**How it runs:** one Windows background process (PID 3612), alongside E017. No GPU.
