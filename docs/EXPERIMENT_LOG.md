@@ -1053,3 +1053,17 @@ Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
 - E025 and E023 both survive 50/50.
 - Their gait signature is unchanged: knees 3–6° bent, 86–92% of command energy above 5 Hz, ~30 contact toggles/s.
 - So neither fix changes the stiff, vibrating gait. They only lower saturation and falls.
+
+## 2026-12-22 13:55 — E027 first launch FAILED (engineering, not a result). Michael's hold is in force: E027 is the last experiment until he aligns with his other advisor
+
+**What happened:** E027 started at 13:22 and died at 13:27 while compiling, with XLA `RESOURCE_EXHAUSTED`. XLA wanted 8.0 GB and could not rematerialize below 3.2 GB. The chain script logged `rc=0` because the runner's exit code was masked, so the failure only showed up in the `.err` log.
+
+**Cause:** the `collect_per_update` path put the replay-buffer update inside a nested `lax.scan`. The outer scan runs over blocks, the inner scan over K collect steps. XLA could not alias the 2.8 GB buffer through both scans, so it kept a second copy. It is the same failure class as E012 (lax.cond copying the buffer). The CPU pendulum smoke test used a tiny buffer, so it could not catch this.
+
+**Fix attempt 1, failed:** unroll the K steps in Python. The WSL compile was OOM-killed at 15.6 GB host RAM, and the WSL VM became unresponsive for a while.
+
+**Fix attempt 2:** the inner scan only steps the envs and returns transitions as scan outputs. The block then inserts all K·N transitions with one `add_batch`, in step-major order, the same order as K=1. The buffer is no longer in the inner carry. Sampling semantics are unchanged.
+
+**Lesson:** any new jitted training path gets a short **full-size-buffer** GPU memory test before a long launch, not just a CPU smoke test.
+
+**14:05 update:** fix 2 passed a 32k-step GPU test with the full 1M buffer (`--collect-per-update 8`, 32 envs): no OOM, 21,760 updates, ~500 env steps/s after compile. A second bug was found: the chain script's `rc=$?` read the exit code of `$(date)`, not of the trainer. That is why the OOM was logged as rc=0; fixed. The failed run is archived as `runs/failed_oom_sac_jax_hum_env32_burst256_s0`. **E027 relaunched at ~14:04**, unchanged otherwise (32 envs, seed 0, 1.5M, burst 256). Its decision rule from `2026-12-22_parallelism_question.md` stands.

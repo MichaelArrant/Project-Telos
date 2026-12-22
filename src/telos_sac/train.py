@@ -154,27 +154,34 @@ def build(tc: TrainConfig, sc: SACConfig, env):
                 return update(sc, st, replay.sample(buf, kb, sc.batch_size), ku)
             return jax.lax.scan(one, state, jax.random.split(key, g_block))
 
+        # The replay buffer is NOT in the inner scan's carry: the K steps return their transitions as scan
+        # outputs and are inserted once per block. With the buffer inside a nested scan XLA kept a second
+        # 2.8 GB copy -> GPU out of memory (E027 first launch, 2026-12-22 13:27); unrolling instead blew
+        # 15 GB of host RAM while compiling.
         def collect(carry, _):
-            state, buf, env_carry, ep_ret, env_steps, key = carry
+            actor, env_carry, ep_ret, env_steps, key = carry
             key, k_act, k_env = jax.random.split(key, 3)
             obs = env_carry[1]
             rand_a = jax.random.uniform(k_act, (n, env.act_dim), minval=-1.0, maxval=1.0)
-            pol_a = act(sc, state.actor, obs, k_act)
+            pol_a = act(sc, actor, obs, k_act)
             a = jnp.where(env_steps < tc.learning_starts, rand_a, pol_a)
             env_carry, tr, info = step_fn(env_carry, a, k_env)
-            buf = replay.add_batch(buf, tr["obs"], tr["act"], tr["rew"], tr["next_obs"], tr["terminated"],
-                                   tr["truncated"])
             env_steps = env_steps + n
             ep_ret = ep_ret + tr["rew"]
             done = info["done"]
             o = {"fin_ret": jnp.sum(jnp.where(done, ep_ret, 0.0)), "fin_len": jnp.sum(jnp.where(done, info["ep_t"], 0)),
                  "fin_n": jnp.sum(done), "fin_term": jnp.sum(tr["terminated"]), "rew": jnp.mean(tr["rew"])}
             ep_ret = jnp.where(done, 0.0, ep_ret)
-            return (state, buf, env_carry, ep_ret, env_steps, key), o
+            trs = {k: tr[k] for k in ("obs", "act", "rew", "next_obs", "terminated", "truncated")}
+            return (actor, env_carry, ep_ret, env_steps, key), (o, trs)
 
         def block_step(carry, _):
-            carry, o = jax.lax.scan(collect, carry, None, length=K)
             state, buf, env_carry, ep_ret, env_steps, key = carry
+            (_, env_carry, ep_ret, env_steps, key), (o, trs) = jax.lax.scan(
+                collect, (state.actor, env_carry, ep_ret, env_steps, key), None, length=K)
+            flat = {k: v.reshape((K * n,) + v.shape[2:]) for k, v in trs.items()}  # step-major, like K=1
+            buf = replay.add_batch(buf, flat["obs"], flat["act"], flat["rew"], flat["next_obs"], flat["terminated"],
+                                   flat["truncated"])
             key, k_upd = jax.random.split(key)
             training = env_steps > tc.learning_starts
             s2, m = updates_block(state, buf, k_upd)

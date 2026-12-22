@@ -10,12 +10,14 @@ echo current=$name > runs/logs/followup_current.txt
 ( while grep -q $name runs/logs/followup_current.txt 2>/dev/null; do
     echo "$(date -Is) alive; $name; $(tail -1 runs/$name/progress.csv 2>/dev/null | cut -d, -f1-3)" >> runs/logs/followup_heartbeat.log; sleep 300; done ) &
 HB=$!
-echo "$(date -Is) start $name" >> $LOG
+echo "$(date -Is) start $name (relaunch after OOM fix)" >> $LOG
 PYTHONPATH=src $PY -m telos_sac.train --env humanoid --run-name $name --seed 0 --num-envs 32 --utd 1.0 \
   --total-steps 1500000 --learning-starts 10000 --buffer-size 1000000 --chunk-vec-steps 248 --eval-every 50000 \
   --collect-per-update 8 > runs/logs/$name.out.txt 2> runs/logs/$name.err.txt
-echo "$(date -Is) end $name rc=$?" >> $LOG
+rc=$?  # capture first: "$(date)" inside the echo reset $? and masked the 13:27 OOM as rc=0
+echo "$(date -Is) end $name rc=$rc" >> $LOG
 $EVPY experiments/stage2_eval.py runs/$name --last 10 > runs/logs/eval_$name.txt 2>&1
-echo "$(date -Is) cpu-eval $name rc=$?" >> $LOG
+rc=$?
+echo "$(date -Is) cpu-eval $name rc=$rc" >> $LOG
 echo current=done > runs/logs/followup_current.txt; kill $HB 2>/dev/null
 echo "$(date -Is) E027 done" >> $LOG
