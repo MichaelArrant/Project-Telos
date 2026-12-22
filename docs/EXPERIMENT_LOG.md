@@ -973,3 +973,24 @@ Total updates stay equal.
 - Between the two: inconclusive; run seed 1 of both E014 and E027.
 
 Queued after E025. ETA ~3:15 PM CT, ~1.4 GPU-h.
+
+## 2026-12-22 09:00 — E022 result: std cap on seed 2. Pre-set rule says does NOT help (fails on pass count by 1)
+
+**Run:** `runs/sac_jax_hum_lsmax0_s2`, 3.008M steps in 5,690 s (1.58 GPU-h). Compile cache hit (38 s); evals 2,524 s.
+
+| | survival over 1.5–3M | speed over 1.5–3M (m/s) | late CPU passes |
+|---|---|---|---|
+| std cap, seed 2 (E022) | **85%** | 0.92 | 3/10 |
+| baseline, seed 2 | 76% | 0.97 | 4/10 |
+
+**Verdict (rule written before the run):** does NOT help on seed 2.
+- Survival improved, which satisfies the first condition.
+- Late passes went down by one checkpoint (3 vs 4), which fails the second condition.
+
+**Failure analysis:**
+- **The survival gain does replicate.** With the cap, late survival is higher on all three seeds: +14, +11 and +9 points (s0, s1, s2).
+- **The pass-count condition is noisy.** A checkpoint passes only with 10 of 10 survivals at ≥ 1 m/s. Seed 2's final checkpoints hover right at 1.0 m/s (0.93–1.14), so a single episode or 0.05 m/s flips a pass. One checkpoint fewer is within that noise. Still, the rule was set in advance, and it says no.
+- **Overall reading of the cap across 3 seeds:** fewer falls during training, consistently. Not more Phase-1-passing checkpoints, and no speed gain.
+- **Side observation:** this run's final checkpoint has low saturation, 20% (mean |mu| 1.3), unlike cap s0 and s1 (46% and 38%). So saturation varies a lot between seeds even with the same setup.
+
+**Next:** E023 (cap + 32 envs) started at 08:57.

@@ -1,0 +1,38 @@
+{
+ "E022": {
+  "run": {
+   "survival": 0.8483870952360092,
+   "speed": 0.9160295830618951,
+   "n": 31,
+   "last_step": 3008000.0
+  },
+  "baseline": {
+   "survival": 0.7580645161290323,
+   "speed": 0.9652575985077889,
+   "n": 31,
+   "last_step": 3008000.0
+  },
+  "passes": 3,
+  "baseline_passes": 4,
+  "helps": false,
+  "text": "E022 (std cap, seed 2): survival 1.5-3M 85% vs baseline 76%; speed 0.92 vs 0.97 m/s; late passes 3/10 vs 4/10. Verdict: does NOT help on seed 2."
+ },
+ "E023": {
+  "pending": true
+ },
+ "E025": {
+  "pending": true
+ },
+ "E027": {
+  "pending": true
+ },
+ "final_saturation": {
+  "sac_jax_hum_lsmax0_s2": {
+   "ckpt": "actor_3008000.pkl",
+   "sat": 0.19585027816749773,
+   "abs_mu": 1.306098272450414,
+   "survival": 0.8,
+   "speed": 0.9302887572406456
+  }
+ }
+}
