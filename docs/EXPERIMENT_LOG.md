@@ -638,3 +638,21 @@ At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.
 - (5) Comparable across backends: the in-training MJX evals and the CPU evals agree checkpoint by checkpoint. The formal MJX held-out eval runs after E014 frees the GPU.
 
 **Verdict:** the JAX implementation reaches SB3-level sample efficiency to ~1M steps at ~8x lower wall-clock time. Late in training it is consistently less stable and somewhat slower than SB3 across 3 vs 2 seeds. This is a real difference, not yet explained. E014 (32 vs 256 envs) tests the leading hypothesis.
+
+## 2026-12-21 — D004: overnight plan (Michael's choice) and the pre-set E014 decision rule
+
+**Michael (card, ~11:21 PM):** "Follow-up to the test". If 32 humanoids helps, rerun seeds at 32. If not, run one cheap check of another suspect. No FastSAC yet. Later (~11:25 PM): fix and verify the setup first; no rush on tuning or FastSAC.
+
+**Decision rule, written before E014 finished** (`experiments/e014_decide.py`). 32 envs "clearly helps" iff its mean in-training eval survival over 1.0–1.5M steps:
+- beats every 256-env seed over the same window, and
+- is at least the lower SB3 seed's value.
+
+One seed of 32 envs makes this a screen, not proof.
+
+**Automatic follow-up** (`experiments/run_stage2_overnight.sh`, detached):
+- **HELPS → E018:** seeds 1 and 2 at 32 envs, 1.5M steps each, ~2.6 GPU-h. This is 1.5M rather than the 3M mentioned on the card: matching E014's budget keeps the comparison clean and stays well inside the 25 GPU-h cap.
+- **NO → E017:** our JAX learner on ONE CPU Gymnasium env (`src/telos_sac/train_cpu_env.py`), SB3's exact data regime (1 env, 1 update per transition, same warm-up and evals), seed 0, 1M steps.
+  - This separates "our SAC code" from "the MJX / parallel setup".
+  - If it matches SB3, the code is fine and the gap is in the setup.
+  - If it doesn't, the gap is in the learner.
+  - Smoke test: 20k steps ran cleanly at ~100–125 steps/s while sharing the GPU.
