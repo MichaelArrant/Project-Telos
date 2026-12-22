@@ -49,3 +49,4 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-21 | E013 | JAX SAC humanoid seed 0, 3M steps, 256 envs (incl. 59 in-training evals) | cuda (WSL) | 1.71 | 1.71 h | 92-95% GPU, 4.8 GB | runs/sac_jax_hum_base_s0 |
 | 2026-12-21 | E013 | CPU eval of last 10 checkpoints + 2 GIFs | cpu | 0 | ~6 min | n/a | results/stage2, results/videos |
 | 2026-12-21 | E013 | JAX SAC humanoid seed 1, 3M steps, 256 envs (incl. 59 in-training evals) | cuda (WSL) | 1.59 | 1.59 h | ~93% GPU | runs/sac_jax_hum_base_s1 |
+| 2026-12-21 | E015 | held-out CPU eval, 4 final checkpoints x 50 episodes | cpu | 0 | ~6 min | n/a | results/stage2/heldout |

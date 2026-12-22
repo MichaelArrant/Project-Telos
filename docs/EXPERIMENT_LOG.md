@@ -575,3 +575,22 @@ At matched steps (`results/stage2/jax_vs_sb3_diagnostics.json`, means over ±25.
 - So part of the E013 gap is seed-to-seed variation. But both JAX seeds still sit below both SB3 seeds, in consistency (2 and 5 vs 8 and 9 out of 10) and in speed (JAX ~1.0–1.2 m/s vs SB3 1.1–1.7 m/s late).
 - The JAX seeds also have occasional single-checkpoint collapses (seed 1 at 2.80M: 10%). SB3 had these too, but less often.
 - With two seeds per side this is suggestive, not conclusive. The env-count A/B (E014) remains the planned test of the data-regime hypothesis.
+
+## 2026-12-21 — E015: held-out validation (seeds 5000–5049), CPU simulator, final checkpoints
+
+**Rule, fixed before looking:** each run's *final* checkpoint (3M; JAX `actor_3008000.pkl`, SB3 `final_model.zip`), 50 held-out episodes, deterministic policy, Gymnasium Humanoid-v5 on CPU. No checkpoint selection. Results are in `results/stage2/heldout/`.
+
+| run | survival | return | speed (m/s) | Phase 1 (100% and ≥ 1 m/s) |
+|---|---|---|---|---|
+| SB3 seed 0 | 96% | 5,813 ± 988 | 1.09 | no (2 of 50 falls) |
+| SB3 seed 1 | 100% | 6,448 ± 42 | 1.46 | **yes** |
+| JAX seed 0 | 36% | 3,630 ± 2,247 | 0.95 | no |
+| JAX seed 1 | 98% | 5,913 ± 759 | 1.13 | no (1 of 50 falls) |
+| JAX seed 2 | (pending) | | | |
+
+**Reading.**
+- The held-out set is stricter than the 10 dev seeds. SB3 seed 0's final model was 10/10 on dev but falls in 2 of 50 held-out episodes.
+- "100% survival" on 50 episodes is a demanding bar for these policies. Only SB3 seed 1 meets it.
+- JAX seed 1 is close (98%, 1.13 m/s).
+- JAX seed 0's final checkpoint lands in one of its unstable phases (36%), consistent with its dev-seed result (70%).
+- The ordering is the same as on the dev seeds: SB3 s1 > JAX s1 ≈ SB3 s0 >> JAX s0. Held-out and dev evaluations agree on the picture.
