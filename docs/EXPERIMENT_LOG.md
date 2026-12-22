@@ -880,7 +880,7 @@ Same final checkpoints and seeds (5000–5049) as E015 (CPU). 50 episodes each, 
 - **E022 (extends E019's rule):** the cap helps on seed 2 if survival over 1.5–3M beats baseline s2's 76%, AND no fewer late checkpoints pass than baseline s2's 4/10.
 - **E023:** it reaches SB3 level if survival over 1.5–3M is ≥ 94% (the lower SB3 seed), AND mean speed over the same window is ≥ 1.19 m/s (the lower SB3 seed).
 
-## 2026-12-22 08:00 — E024: gait and saturation analysis (CPU only); E025 queued
+## 2026-12-22 07:30 — E024: gait and saturation analysis (CPU only); E025 queued
 
 **Question.** Why do the JAX policies fall more, and (apparently) walk slower? Michael asked for a web search first. Notes and sources: `docs/notes/2026-12-22_gait_speed_research.md`.
 

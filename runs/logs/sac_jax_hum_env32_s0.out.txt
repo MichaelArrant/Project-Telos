@@ -1,0 +1,33 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+[sac_jax_hum_env32_s0]     56000 steps  eval     396.2 +-    70.2  len   84.7  alpha 0.0218  453 steps/s
+[sac_jax_hum_env32_s0]    104000 steps  eval     535.3 +-   132.8  len  114.1  alpha 0.0225  454 steps/s
+[sac_jax_hum_env32_s0]    152000 steps  eval     894.5 +-   203.5  len  175.0  alpha 0.0242  447 steps/s
+[sac_jax_hum_env32_s0]    200000 steps  eval    1908.7 +-   710.5  len  373.4  alpha 0.0270  454 steps/s
+[sac_jax_hum_env32_s0]    256000 steps  eval     838.3 +-   260.9  len  170.9  alpha 0.0312  475 steps/s
+[sac_jax_hum_env32_s0]    304000 steps  eval    1563.4 +-   668.4  len  316.1  alpha 0.0313  467 steps/s
+[sac_jax_hum_env32_s0]    352000 steps  eval    3547.3 +-  1244.7  len  713.0  alpha 0.0292  466 steps/s
+[sac_jax_hum_env32_s0]    400000 steps  eval    4038.3 +-  1774.3  len  790.0  alpha 0.0280  466 steps/s
+[sac_jax_hum_env32_s0]    456000 steps  eval    3494.1 +-  1256.3  len  693.7  alpha 0.0251  463 steps/s
+[sac_jax_hum_env32_s0]    504000 steps  eval    4825.6 +-   643.7  len  957.6  alpha 0.0239  468 steps/s
+[sac_jax_hum_env32_s0]    552000 steps  eval    4943.8 +-   814.4  len  948.7  alpha 0.0219  473 steps/s
+[sac_jax_hum_env32_s0]    600000 steps  eval    3699.0 +-  2259.2  len  715.6  alpha 0.0215  471 steps/s
+[sac_jax_hum_env32_s0]    656000 steps  eval    5193.8 +-    32.3  len 1000.0  alpha 0.0208  468 steps/s
+[sac_jax_hum_env32_s0]    704000 steps  eval    4389.5 +-  1337.9  len  823.9  alpha 0.0183  460 steps/s
+[sac_jax_hum_env32_s0]    752000 steps  eval    2799.1 +-  2138.2  len  548.4  alpha 0.0183  369 steps/s
+[sac_jax_hum_env32_s0]    800000 steps  eval    5309.6 +-    39.4  len 1000.0  alpha 0.0171  471 steps/s
+[sac_jax_hum_env32_s0]    856000 steps  eval    4555.9 +-  1195.7  len  847.0  alpha 0.0181  464 steps/s
+[sac_jax_hum_env32_s0]    904000 steps  eval    5376.6 +-    22.1  len 1000.0  alpha 0.0175  466 steps/s
+[sac_jax_hum_env32_s0]    952000 steps  eval    5263.1 +-   442.9  len  973.6  alpha 0.0168  471 steps/s
+[sac_jax_hum_env32_s0]   1000000 steps  eval    5286.1 +-    17.5  len 1000.0  alpha 0.0165  460 steps/s
+[sac_jax_hum_env32_s0]   1056000 steps  eval    3967.3 +-  1747.6  len  741.9  alpha 0.0139  472 steps/s
+[sac_jax_hum_env32_s0]   1104000 steps  eval    5404.4 +-    27.7  len 1000.0  alpha 0.0120  468 steps/s
+[sac_jax_hum_env32_s0]   1152000 steps  eval    3109.3 +-  1803.5  len  574.2  alpha 0.0107  481 steps/s
+[sac_jax_hum_env32_s0]   1200000 steps  eval    3662.5 +-  1658.1  len  665.0  alpha 0.0108  469 steps/s
+[sac_jax_hum_env32_s0]   1256000 steps  eval    5256.3 +-   658.0  len  945.6  alpha 0.0116  459 steps/s
+[sac_jax_hum_env32_s0]   1304000 steps  eval    2259.5 +-  1773.8  len  423.0  alpha 0.0107  471 steps/s
+[sac_jax_hum_env32_s0]   1352000 steps  eval    4984.3 +-  1412.9  len  917.6  alpha 0.0106  462 steps/s
+[sac_jax_hum_env32_s0]   1400000 steps  eval    5726.0 +-    38.7  len 1000.0  alpha 0.0113  467 steps/s
+[sac_jax_hum_env32_s0]   1456000 steps  eval    5153.7 +-  1173.5  len  934.0  alpha 0.0114  469 steps/s
+[sac_jax_hum_env32_s0]   1504000 steps  eval    5056.0 +-  1247.0  len  925.1  alpha 0.0106  465 steps/s
+{"finished": "2026-12-22 00:12:06", "env_steps": 1504000, "grad_updates": 1494016, "wall_time_s": 4984.4, "first_chunk_incl_compile_s": 203.9, "eval_time_s": 1279.1, "env_steps_per_s_overall": 301.7}
