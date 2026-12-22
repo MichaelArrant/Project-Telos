@@ -134,7 +134,41 @@ def fig_late_checkpoints():
     plt.close(fig)
 
 
+def fig_envcount():
+    """E014: 32 envs vs 256 envs (same settings), eval survival and speed vs env steps, up to 1.5M."""
+    e32 = jax_evals("sac_jax_hum_env32_s0")
+    if e32 is None or not len(e32["x"]):
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.1))
+    for i, run in enumerate(JAX):
+        e = jax_evals(run)
+        if e is None:
+            continue
+        m = e["x"] <= 1.55e6
+        axes[0].plot(e["x"][m] / 1e6, e["surv"][m], STY[i], color=C["blue"], lw=1.1, alpha=0.8,
+                     label=f"256 envs, seed {i}")
+        axes[1].plot(e["x"][m] / 1e6, e["speed"][m], STY[i], color=C["blue"], lw=1.1, alpha=0.8)
+    for i, run in enumerate(SB3):
+        e = sb3_evals(run)
+        m = e["x"] <= 1.55e6
+        axes[0].plot(e["x"][m] / 1e6, e["surv"][m], STY[i], color=C["orange"], lw=1.1, alpha=0.8,
+                     label=f"SB3 (1 env), seed {i}")
+        axes[1].plot(e["x"][m] / 1e6, e["speed"][m], STY[i], color=C["orange"], lw=1.1, alpha=0.8)
+    axes[0].plot(e32["x"] / 1e6, e32["surv"], "-", color=C["aqua"], lw=2.2, label="32 envs, seed 0 (E014)")
+    axes[1].plot(e32["x"] / 1e6, e32["speed"], "-", color=C["aqua"], lw=2.2)
+    axes[0].set_title("Eval survival (%)")
+    axes[1].set_title("Eval forward speed (m/s)")
+    for ax in axes:
+        ax.set_xlabel("environment steps (millions)")
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=3, fontsize=7.5,
+               bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.16, 1, 1))
+    fig.savefig(FIG / "stage2_envcount_ab.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_envcount()
     fig_curves()
     fig_wall()
     fig_late_checkpoints()
