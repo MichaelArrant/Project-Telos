@@ -1,0 +1,43 @@
+{
+  "runs": {
+    "sac_jax_hum_base_s0": {
+      "mean_surv": 0.59,
+      "min_surv": 0.02,
+      "n100": 1,
+      "n_pass": 1,
+      "mean_speed": 0.9892933074216634
+    },
+    "sac_jax_hum_base_s1": {
+      "mean_surv": 0.82,
+      "min_surv": 0.04,
+      "n100": 3,
+      "n_pass": 3,
+      "mean_speed": 1.0918927932704772
+    },
+    "sac_jax_hum_base_s2": {
+      "mean_surv": 0.9280000000000002,
+      "min_surv": 0.82,
+      "n100": 2,
+      "n_pass": 2,
+      "mean_speed": 1.0822960633187706
+    },
+    "sac_nominal_s0_3m": {
+      "mean_surv": 0.9179999999999999,
+      "min_surv": 0.36,
+      "n100": 4,
+      "n_pass": 4,
+      "mean_speed": 1.2797763840154575
+    },
+    "sac_nominal_s1_3m": {
+      "mean_surv": 0.9720000000000001,
+      "min_surv": 0.86,
+      "n100": 5,
+      "n_pass": 5,
+      "mean_speed": 1.5149719860271813
+    }
+  },
+  "jax_mean_surv": 0.7793333333333333,
+  "sb3_mean_surv": 0.9450000000000001,
+  "gap_points": 16.566666666666674,
+  "noise_explains": false
+}

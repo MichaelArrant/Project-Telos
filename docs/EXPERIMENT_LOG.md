@@ -709,3 +709,27 @@ The Stage 2 comparison (2/5/4 of 10 late JAX checkpoints pass vs 8/9 for SB3) re
 **Pre-set rule:** noise "explains" the gap if, at 50 episodes, the JAX mean late survival (mean of 3 runs) and the SB3 mean late survival (mean of 2 runs) differ by under 5 points. Otherwise the gap is real.
 
 **How it runs:** one Windows background process (PID 3612), alongside E017. No GPU.
+
+## 2026-12-22 01:07 — E020 result: the gap to SB3 is real, not evaluation noise
+
+Correction to the entry above: E020 actually started at about 00:36, not 00:50. It finished at 01:07 (~31 min of CPU, one process). Results are in `results/stage2/eval50/`, summary in `e020_result.json`.
+
+Last 10 checkpoints, 50 new start seeds (2000–2049) each:
+
+| run | mean survival | worst ckpt | ckpts at 100% | pass Phase 1 | mean speed (m/s) |
+|---|---|---|---|---|---|
+| JAX s0 | 59% | 2% | 1 | 1 | 0.99 |
+| JAX s1 | 82% | 4% | 3 | 3 | 1.09 |
+| JAX s2 | 93% | 82% | 2 | 2 | 1.08 |
+| SB3 s0 | 92% | 36% | 4 | 4 | 1.28 |
+| SB3 s1 | 97% | 86% | 5 | 5 | 1.52 |
+
+**Pre-set rule:** the JAX mean is 78% and the SB3 mean is 95%, a gap of 16.6 points (≥ 5). **Verdict: the gap is real.**
+
+**Reading:**
+- The 10-episode numbers did not mislead about direction.
+- With 50 episodes the strict pass counts drop for everyone (SB3: 4 and 5 of 10, vs 8 and 9 at 10 episodes), because 100% survival over 50 episodes is a harder bar. The 10-episode pass counts overstated how reliable *all* runs are.
+- JAX seed 2 (93%) matches SB3 seed 0 (92%) on survival, but every JAX run is slower: 1.0–1.1 vs 1.3–1.5 m/s.
+- So there are two differences: occasional collapses (seeds 0 and 1) and a consistently slower gait.
+
+**Implication for the Phase 1 bar:** strict "100% survival" passes depend heavily on episode count. Consider reporting survival over 50 episodes alongside the 10-seed pass/fail. Flagged for Michael. Not changed.
