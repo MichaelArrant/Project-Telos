@@ -1213,3 +1213,25 @@ Michael's conditions:
 - GPU: busy (>50%) in 78% of 30-s samples, peak memory 4.7 of 8 GB. The idle samples are the latency-bound in-training evals and compiles, which supports moving evals to CPU.
 - CPU: 27% mean, 72% peak (during the 4-worker E028 sweep).
 - Committed memory: 76–79%. No contention.
+
+## 2026-12-22 18:50 — D011: Michael approves 2 more seeds of the frozen config. E029 started; E030 (final validation) queued
+
+**Frozen Phase 1 config** (= E025): our JAX SAC with SB3 defaults, plus:
+- std cap (log σ ≤ 0);
+- pre-tanh penalty 1e-3;
+- 256 envs, 3M steps.
+
+Neither literature pilot was selected.
+
+**E029:** seeds 1 and 2 with async evals (`--eval-every 500000 --ckpt-every 50000`, CPU watcher). Checkpoints land at the same steps as seed 0. Started 18:50.
+
+Seed 0's existing 60 checkpoints were re-evaluated with the same CPU watcher (`runs/sac_jax_hum_lsmax0_mreg_s0/evals_cpu.csv`). Over 1.5–3M:
+- **CPU 91.3%** survival, 1.07 m/s, 27% saturation;
+- vs MJX 89% on the same checkpoints.
+
+**From now on the baseline's late-window metric is the CPU one**, the same simulator as SB3's evals (96/94%).
+
+**E030** (`experiments/run_stage2_validation.sh`) is queued after E029: the one-time final validation on the 100 reserved seeds. They are parsed by `experiments/validation_seeds.py`, which asserts they equal the documented generator output.
+- **Candidates fixed in advance, final checkpoints only:** frozen JAX config s0/s1/s2 (`actor_3008000.pkl`) and SB3 s0/s1.
+- **Simulators:** CPU and MJX.
+- Michael's approval of this step covers rule 1 of `docs/VALIDATION_SEEDS.md`.
