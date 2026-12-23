@@ -1,6 +1,6 @@
 # Phase 3: Robust learning
 
-**Status:** in progress. Plan and acceptance criteria: [PLAN.md](PLAN.md). Data: [raw_data/](raw_data/README.md).
+**Status:** in progress. Plan and acceptance criteria: [PLAN.md](PLAN.md). Data: [raw_data/](raw_data/README.md). Results and lessons learned: [report](report/Phase3_Report.md).
 
 ![Round 1: survival and speed by test bandwidth](figures/p3_round1_curves.png)
 

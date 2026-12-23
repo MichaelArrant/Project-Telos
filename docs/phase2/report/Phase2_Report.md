@@ -224,3 +224,27 @@ No training was run. GPU use was limited to the MJX cross-check.
 3. **Training-seed spread is large.** Phase 3 comparisons need at least 3 training seeds per condition, with evaluation-seed and training-seed uncertainty reported separately, as done here.
 4. **Stage 2D moves to Phase 3:** training with a fixed filter in the loop, as a reference for what can be learned at a given bandwidth.
 5. **Hips first.** The joint-group sweep shows the hips dominate. A Phase 3 study could ask whether training needs slow hips only.
+
+## 12. Lessons learned
+
+**What went well**
+- Writing the test criteria and sweep protocol before running anything. It made the one failed check visible instead of negotiable.
+- Verifying the actuator model against three references (the analytical formula, MuJoCo's own filter, a 100x finer simulation). Each caught something the others could not.
+- Keeping every episode's raw record. Later questions (seed halves, noise, faller comparisons) needed no new design.
+
+**What did not go well, and bugs**
+
+| Problem | How it showed | Fix |
+|---|---|---|
+| Humanoid-v5 computes its control cost from the simulator's motor signal, not from the action. The filter silently changed the reward | A verification test failed with an error of 0.18 | Write the commanded action back after each step |
+| Both of MuJoCo's native timing options are half a physics step (1.5 ms) off | Phase at the cutoff was −35° or −57° instead of −45° | Apply the exact average over each step |
+| The first timing reference was too coarse to decide between options | Ambiguous results | A reference 100x finer |
+| CPU and GPU did not agree cell by cell near the breaking point | 3 of 7 cells outside ±5 points | Noise test: near the threshold, a 1e-8 nudge changes outcomes. Recorded as a failed criterion; it was set tighter than the noise allows |
+| One unperturbed CPU run at 10 Hz was a lucky draw (46% vs 29–36% in repeats) | Looked like a CPU/GPU difference | Repeat before interpreting a single run near the threshold |
+| The PDF footer said "Phase 1" | Seen on a page check | Footer now follows the report title |
+| Work stopped after the approved stages and waited for review, leaving the machine idle | Michael pointed it out | Standing rule: keep working, ask only for very long runs or a change of question |
+
+**To revisit**
+- Why the Phase 1 policy without fixes does better with mild filtering or delay.
+- Whether slowing only the hips during training is enough.
+- A causal test of the saturation explanation.
