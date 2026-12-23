@@ -92,3 +92,4 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-23 | E037 | Phase 3 randomized-env smoke test | cuda (WSL) | ~4k | 328 s | n/a | `results/phase3/smoke_env.json` |
 | 2026-12-23 | E037 | MJX ideal-motor check of the 6 Hz policy (50 episodes) | cuda (WSL) | ~8k | 407 s | n/a | `runs/logs/p3_round2.log` |
 | 2026-12-23 | E038 | Phase 3 round 2: 6 training runs, launched 11:24 | RTX 2080 SUPER (WSL, MJX) | 18M planned | running (~10 h expected) | | `runs/p3*/run_summary.json` |
+| 2026-12-23 | E039 | Round-1 delay + joint-group tests (5,600 episodes), alongside round-2 training | CPU, 6 workers | ~4M | 294 s | n/a | `results/phase3/extensions/` |

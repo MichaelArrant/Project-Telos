@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments")); sys.path.insert(0, str(ROOT / "experiments/phase2"))
 import actuator as A  # noqa: E402
-from sweep import POLICIES  # noqa: E402
+from sweep import POLICIES, P3_POLICIES  # noqa: E402
 
 DELAYS_MS = [0, 3, 6, 9, 15, 30, 45, 60]        # multiples of the 3 ms physics step
 GROUP_CUTS = [6.0, 10.0]
@@ -55,7 +55,7 @@ def episode(job):
     import gymnasium as gym
     from gait_analysis import load_actor
     name, fc_vec, delay, seed, label = job
-    act = load_actor(*POLICIES[name])
+    act = load_actor(*{**POLICIES, **P3_POLICIES}[name])
     env = gym.make("Humanoid-v5")
     Shaped(env, fc_vec, delay)
     obs, _ = env.reset(seed=seed)
@@ -72,10 +72,14 @@ def episode(job):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--out", required=True); p.add_argument("--workers", type=int, default=4)
+    p.add_argument("--policies", default="all"); p.add_argument("--seeds", default="3000-3049")
     a = p.parse_args()
     inf_vec = [float("inf")] * 17
     jobs = []
-    pols = list(POLICIES)
+    pols = list(POLICIES) if a.policies == "all" else a.policies.split(",")
+    lo, hi = map(int, a.seeds.split("-"))
+    global SEEDS
+    SEEDS = list(range(lo, hi + 1))
     for name in pols:  # (a) delay, no filter
         for dms in DELAYS_MS:
             for s in SEEDS:

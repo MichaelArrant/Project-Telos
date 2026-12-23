@@ -1480,3 +1480,9 @@ Follow-up cells were run at 12, 8 and 15 Hz (`run_p2a_mjx_followup.sh`). Referen
   - `analyze_sweep.rule` is tied to the Phase 2 policy names, and returned no cells; Phase 3 uses its own copy of the rule.
 
 **Next (launched 11:24):** `run_phase3_round2.sh`: wide randomization 3–200 Hz (3 seeds), 3–30 Hz (seeds 1 and 2), and 6 Hz (seed 1).
+
+## 2026-12-23 12:50 — E039: round-1 policies under pure delay and single slowed joint groups
+
+Run on spare CPU cores during round-2 training: `extensions.py --policies ours_s0,ours_s1,ours_s2,p3_* --seeds 4000-4049 --workers 6`, 5,600 episodes, 294 s. Results: `results/phase3/extensions/round1_delay_groups.json`.
+- Pure delay, survival at 15 ms: ideal-motor seeds 12–42%, random 3–30 Hz 16%, trained at 10 Hz 8%, trained at 6 or 3 Hz 0%. Filter training did not buy tolerance to a longer pure delay.
+- **Confound, noted:** the joint-group test keeps the other groups ideal, which is itself a failure condition for filter-trained policies. Those cells are not interpretable per group.
