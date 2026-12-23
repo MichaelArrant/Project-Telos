@@ -1,0 +1,68 @@
+{
+ "ladder_ref_policy_seed3000.mp4": [
+  {
+   "seed": 3000,
+   "fc": Infinity,
+   "survived": true,
+   "steps": 1000,
+   "fall_time_s": null,
+   "speed": 1.1838891508583476
+  },
+  {
+   "seed": 3000,
+   "fc": 20.0,
+   "survived": true,
+   "steps": 1000,
+   "fall_time_s": null,
+   "speed": 1.152645383842977
+  },
+  {
+   "seed": 3000,
+   "fc": 10.0,
+   "survived": true,
+   "steps": 1000,
+   "fall_time_s": null,
+   "speed": 1.0376004824819287
+  },
+  {
+   "seed": 3000,
+   "fc": 6.0,
+   "survived": false,
+   "steps": 196,
+   "fall_time_s": 2.94,
+   "speed": 0.6980696703297363
+  }
+ ],
+ "same_10hz_success_vs_failure.mp4": [
+  {
+   "seed": 3000,
+   "fc": 10.0,
+   "survived": true,
+   "steps": 1000,
+   "fall_time_s": null,
+   "speed": 1.0376004824819287
+  },
+  {
+   "seed": 3005,
+   "fc": 10.0,
+   "survived": false,
+   "steps": 357,
+   "fall_time_s": 5.3549999999999995,
+   "speed": 1.0248932278891052
+  }
+ ],
+ "p2_fall_filmstrip_10hz.png": {
+  "seed": 3005,
+  "fc": 10.0,
+  "frames_s_before_fall": [
+   -1.395,
+   -1.2,
+   -1.005,
+   -0.81,
+   -0.6,
+   -0.405,
+   -0.21,
+   0.0
+  ]
+ }
+}

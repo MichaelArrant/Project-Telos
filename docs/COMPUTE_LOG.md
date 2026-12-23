@@ -73,3 +73,7 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | E030 final validation, 100 reserved seeds (5 policies, CPU + MJX) | CPU + RTX 2080 SUPER (WSL, MJX) | 0.61 h wall (MJX ~410 s per policy) | – |
 
 Note (2026-12-22, documentation check): one row (E006 install) contained a Windows-1252 dash byte that GitHub showed as an invalid character; it was replaced by the same dash in UTF-8. No numbers changed.
+| 2026-12-22 | E031 | Phase 2A actuator verification V1–V7 + figures; timing check vs 100x finer reference | CPU | – | 7 s + ~3 min | n/a | `results/phase2/verification/` |
+| 2026-12-22 | E031 | Phase 2A MJX filter unit check + CPU vs MJX (7 cells × 50 seeds, reference policy) | RTX 2080 SUPER (WSL, MJX), one job at a time | 0.35M | 1662 s + 1125 s = 0.78 h | n/a | `runs/logs/p2a_mjx_*.log` |
+| 2026-12-22 | E032 | Phase 2B sweep: 6 policies × 13 cutoffs × 50 seeds, then 35 cells × 50 seeds | CPU, 4 workers | ~4.4M | 346 s + 206 s | n/a | `results/phase2/sweep/*.json` wall_s |
+| 2026-12-22 | E033 | Phase 2C traced re-runs of 3,300 episodes + analysis; media | CPU, 4 workers | ~2.6M | 376 s + ~1 min | n/a | `results/phase2/falls/fall_analysis.json` wall_s |

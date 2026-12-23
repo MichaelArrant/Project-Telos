@@ -15,7 +15,14 @@ Known, unavoidable differences (record with every cross-simulator result):
   * Integrator: RK4 by default, as in the XML; Euler optional for speed.
   * The reset quaternion is re-normalised after noise (MJX does not normalise).
   * Time limit (1000 steps) is applied by the training/eval wrapper, not here.
+
+Phase 2 (D012): optional actuator-bandwidth filter, fc (Hz). fc=None (default) is the unchanged nominal
+env, same code path as before. With fc set, each of the 5 physics substeps applies the exact mean of a
+first-order lag's activation over that substep, and the state advances exactly; activation starts at 0
+and is carried in state.info["act"]. Same model and code as experiments/phase2/actuator.py (mode "mean").
+The reward still uses the commanded action.
 """
+import math
 from pathlib import Path
 
 import jax
@@ -49,7 +56,7 @@ class TelosHumanoidV5(Env):
     def __init__(self, xml=None, integrator="rk4", iterations=4, ls_iterations=8,
                  forward_reward_weight=1.25, ctrl_cost_weight=0.1, contact_cost_weight=5e-7,
                  contact_cost_max=10.0, healthy_reward=5.0, healthy_z_range=(1.0, 2.0),
-                 reset_noise_scale=1e-2, terminate_when_unhealthy=True):
+                 reset_noise_scale=1e-2, terminate_when_unhealthy=True, fc=None):
         self.mj_model = load_mj_model(xml, integrator, iterations, ls_iterations)
         self.sys = mjx.put_model(self.mj_model)
         self._init_q = jnp.array(self.mj_model.qpos0)
@@ -61,6 +68,13 @@ class TelosHumanoidV5(Env):
         self.z_min, self.z_max = healthy_z_range
         self.noise, self.terminate = reset_noise_scale, terminate_when_unhealthy
         self.config = dict(integrator=integrator, iterations=iterations, ls_iterations=ls_iterations)
+        self.fc = None if (fc is None or not math.isfinite(fc)) else float(fc)
+        if self.fc is not None:
+            h = float(self.mj_model.opt.timestep)
+            tau = 1.0 / (2.0 * math.pi * self.fc)
+            self._alpha = 1.0 - math.exp(-h / tau)
+            self._g = (tau / h) * (1.0 - math.exp(-h / tau))
+            self.config["fc"] = self.fc
 
     # --- helpers -----------------------------------------------------------
     def _mass_center_xy(self, d):
@@ -92,17 +106,31 @@ class TelosHumanoidV5(Env):
         d = mjx.forward(self.sys, d)
         obs = self._obs(d, self._cfrc_ext(d))
         zero = jnp.zeros(())
-        return State(d, obs, zero, zero, self._metrics(x_position=qpos[0]), {})
+        info = {} if self.fc is None else {"act": jnp.zeros(self._nu)}
+        return State(d, obs, zero, zero, self._metrics(x_position=qpos[0]), info)
 
     def step(self, state, action):
         d0 = state.pipeline_state
         xy0 = self._mass_center_xy(d0)
-        d = d0.replace(ctrl=action)
+        info = state.info
+        if self.fc is None:
+            d = d0.replace(ctrl=action)
 
-        def body(d, _):
-            return mjx.step(self.sys, d), None
+            def body(d, _):
+                return mjx.step(self.sys, d), None
 
-        d, _ = jax.lax.scan(body, d, None, length=FRAME_SKIP)
+            d, _ = jax.lax.scan(body, d, None, length=FRAME_SKIP)
+        else:
+            al, g = self._alpha, self._g
+
+            def body(carry, _):
+                d, a = carry
+                applied = action + (a - action) * g        # exact mean of a(t) over the substep
+                a = a + al * (action - a)                  # exact state update
+                return (mjx.step(self.sys, d.replace(ctrl=applied)), a), None
+
+            (d, a), _ = jax.lax.scan(body, (d0, info["act"]), None, length=FRAME_SKIP)
+            info = {**info, "act": a}
         cfrc = self._cfrc_ext(d)
         xy1 = self._mass_center_xy(d)
         vx = (xy1[0] - xy0[0]) / self.dt
@@ -116,7 +144,7 @@ class TelosHumanoidV5(Env):
         metrics = self._metrics(reward_survive=r_alive, reward_forward=r_fwd, reward_ctrl=-c_ctrl,
                                 reward_contact=-c_contact, x_position=d.qpos[0], x_velocity=vx)
         return state.replace(pipeline_state=d, obs=self._obs(d, cfrc), reward=reward,
-                             done=done, metrics=metrics)
+                             done=done, metrics=metrics, info=info)
 
     @property
     def observation_size(self):

@@ -1280,3 +1280,153 @@ Michael asked for a completeness check of the Phase 1 documentation. Changes:
 - **Link check:** every path the Phase 1 docs and logs reference exists (179 references checked).
 - `results/README.md` was stale and has been rewritten.
 - One invalid byte in COMPUTE_LOG has been fixed.
+
+## 2026-12-22 22:40 — D012: Phase 2 approved (Stages 2A–2C), with conditions
+
+Michael and ChatGPT reviewed the Phase 2 draft and approved Stages 2A–2C, with 11 conditions. They are recorded in `docs/phase2/PLAN_v2_approved.md`; the draft is kept in `docs/phase2/PLAN_v1_draft.md`. In short:
+- Frozen policies and the original reward.
+- An exact first-order filter at the 3 ms physics step, verified against MuJoCo's `filterexact`, including `actearly`.
+- Step, magnitude, phase and discrete responses, plus oscilloscope plots.
+- Activation starts at 0.
+- The filter acts on the scaled ctrl, before the gear.
+- A 13-bandwidth × 6-policy sweep with a predeclared rule for 50 → 100 seeds.
+- No ankle group (there is none).
+- Stage 2D moves to Phase 3. Delay and joint-group experiments are deferred.
+- A checkpoint after 2A; no new training.
+
+## 2026-12-22 23:20 — E031: Stage 2A, actuator model and verification (D012)
+
+**What.** An exact first-order actuator lag, τ·da/dt = u − a with τ = 1/(2π fc), at the 3 ms physics step.
+- The command is held for the 5 substeps.
+- The filter acts on the scaled ctrl, before the gear. Activation starts at 0.
+- The reward still uses the commanded action. No torque limit was added.
+
+Code:
+- `experiments/phase2/actuator.py` (CPU wrapper; replaces `_step_mujoco_simulation`).
+- `experiments/mjx/telos_humanoid_mjx.py` (`fc=` option; the nominal path is unchanged).
+- `experiments/mjx/evaluate_mjx.py --fc`.
+
+Commands:
+- `.venv/Scripts/python.exe experiments/phase2/verify_actuator.py`
+- `.venv/Scripts/python.exe experiments/phase2/timing_vs_fine_reference.py`
+- in WSL: `experiments/phase2/mjx_filter_unit.py`, `experiments/phase2/run_p2a_mjx_check.sh`, `run_p2a_mjx_followup.sh`
+- `.venv/Scripts/python.exe experiments/phase2/compare_cpu_mjx.py`
+
+**Odd result 1: Humanoid-v5's ctrl cost reads `data.ctrl`, not the action argument** (`humanoid_v5.py:418`). A filter that writes the filtered activation into `data.ctrl` silently changes the reward. V4 caught this on the first run: the error was 0.18.
+- Fix: write the commanded action back into `data.ctrl` after the substeps. The physics is unaffected, because ctrl is rewritten at every substep. V4 error is now 0.0.
+- Note for the record: E028 passed the filtered action to `env.step`, so its reward used the filtered action. E028 reported only survival and speed, so its conclusions stand.
+
+**Odd result 2: which activation value to apply within a 3 ms step.** MuJoCo applies one force per step. Native `filterexact` uses the end-of-step value (`actearly` on) or the start-of-step value (`actearly` off).
+- Hypothesis: both are biased by half a step (±1.5 ms) relative to the continuous filter.
+- Test: replay the same reference-policy commands (fc 6 Hz, seed 3000, 20 policy steps) against a 100x finer step (0.03 ms, RK4). Joint-angle RMS error after 1 step:
+
+| Variant | Error after 1 step |
+|---|---|
+| end value | 2.7e-3 |
+| start value | 2.6e-3 |
+| native RK4, `actearly` on | 4.6e-3 |
+| native RK4, `actearly` off | 4.1e-4 |
+| exact interval mean of a(t) | **9.5e-5** |
+| step-size floor | 7e-6 |
+
+- Frequency response confirms it: the phase at fc is −45.0° for the interval mean at every cutoff, against −35°/−57° for end/start at 20 Hz.
+- Decision (mine, within D012's "no unintended additional delay"): the primary model applies the interval mean, while the state update stays exact. The end-value variant equals native `filterexact` with `actearly` on (Euler) to 1.1e-13, which validates the state update itself.
+
+**Results.** All of V1–V7 pass. Details are in `results/phase2/verification/verification_cpu.json`.
+- V1 step error: 2.8e-16.
+- V2 measured vs theory: 2.6e-7.
+- V3: nominal Humanoid-v5 reproduced bit for bit.
+- V4 reward error: 0.
+- V5 native match: 1e-13 (Euler).
+- V6: the first substep after a command step already applies the continuous mean.
+- V7: torque = gear × activation exactly.
+- MJX unit check: error ≤ 1.5e-8.
+
+Two items were not clean passes:
+- **The −3 dB point is within 1% of fc only for fc ≤ 12 Hz.** It is −1.3% at 15, −2.3% at 20, −4.9% at 30 and −8.2% at 40 Hz. Averaging over a 3 ms step attenuates near the physics Nyquist frequency of 167 Hz. Reported as a property of the 333 Hz simulation; nothing was changed.
+- **CPU vs MJX** (reference policy, seeds 3000–3049): nominal 100%/100%, 20 Hz 96%/96%, but **10 Hz 40% CPU vs 24% MJX**. That fails the ±5-point criterion. The failure analysis is in the next entry, after the follow-up cells finish.
+
+## 2026-12-22 23:20 — E032: Stage 2B, zero-shot bandwidth sweep (D012)
+
+**Setup.** The protocol was written before running, in `docs/phase2/STAGE2B_PROTOCOL.md`.
+- 6 frozen policies × 13 cutoffs (∞, 40, 30, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2 Hz).
+- 50 dev seeds per cell (3000–3049, new for Phase 2), plus seeds 3050–3099 in the 35 cells picked mechanically by the rule (survival 10–90%, plus neighbouring cutoffs).
+- 5,650 episodes on the CPU.
+
+Commands:
+- `sweep.py --policies all --fcs all --seeds 3000-3049 --out results/phase2/sweep/sweep_50.json` (346 s)
+- `analyze_sweep.py --rule > rule_cells.json`
+- `sweep.py --cells rule_cells.json --seeds 3050-3099` (206 s)
+- `analyze_sweep.py`
+
+**Results** (f_c50 with 95% bootstrap over evaluation seeds):
+
+| Policy | f_c50 (Hz) | 95% interval | Nominal survival |
+|---|---|---|---|
+| ours s0 | 10.4 | [9.8, 11.1] | 100% |
+| ours s1 | 9.1 | [8.7, 9.5] | 100% |
+| ours s2 | 14.9 | [14.0, 16.0] | 94% |
+| SB3 s0 | 9.6 | [9.3, 10.3] | 96% |
+| SB3 s1 | 7.2 | [7.0, 7.5] | 100% |
+| base s0 (no fixes) | 16.8 | [16.3, 17.3] | 55% |
+
+- No policy survives at 4 Hz or below. The best at 6 Hz is SB3 s1, with 16%.
+- Spread across training seeds: ours 9.1–14.9 Hz, SB3 7.2–9.6 Hz. This is far larger than the evaluation-seed intervals. No comparison between recipes is claimed (n = 3 and 2).
+
+**Odd result: non-monotonic curve for base s0.** It survives 55% with ideal actuators but 87% at 40 Hz and 91% at 30 Hz.
+- Hypothesis: it is the most saturated policy (45% of commands at ±95% under nominal actuators). Mild filtering removes some bang-bang switching that destabilizes it.
+- Not tested further, because that would be out of scope. It is reported as found, and monotonicity was not forced, per the protocol.
+
+## 2026-12-22 23:20 — E033: Stage 2C, failure mechanisms (D012)
+
+**Setup.** `experiments/phase2/fall_analysis.py` (376 s) re-ran the 3,300 episodes of the 33 finite transition cells with traces. All outcomes are identical to the sweep. Evidence is correlational.
+
+**Results:**
+- **Startup or mid-walk.** Of 1,434 falls, 9% happen before 2 s, 37% at 2–5 s and 54% after 5 s; the median is 5.4 s. The predeclared rule (warm-start diagnostic if more than 50% of falls happen before 2 s) did not trigger.
+- **Saturation.** In the last 2 s before a fall, command saturation is 49–61% vs 17–39% in survivors' matched windows, in every cell.
+  - Fall-aligned, it rises over about 1.5 s to 86–98%, while realized activation reaches 45–75%.
+  - In our policies, torso height is still above 1.15 m 0.5 s before termination.
+- **Tracking error.** Higher in fallers in every cell, but by a small amount. Our policies: hips and arms rise. SB3: arms rise.
+- **Command frequency content (the jitter hypothesis).**
+  - Power above fc: fallers 0.18–0.38 vs survivors 0.11–0.38, slightly higher.
+  - Power above 5 Hz: lower in fallers.
+  - First 2 s: no difference.
+  - Across policies, nominal power above 5 Hz vs f_c50: Spearman ρ = 0.20.
+  - **The jitter hypothesis is not supported.**
+- **Across policies.** Nominal command saturation vs f_c50: ρ = 0.71. Nominal survival vs f_c50: ρ = −0.83 (n = 6, weak).
+
+**Reading.** The best-supported precursor is a saturation build-up that the lagged actuator delivers only partly. Cause and consequence cannot be separated here. A causal test (for example a saturation-aware objective) belongs in Phase 3.
+
+## 2026-12-22 23:45 — E031 addendum: CPU vs MJX under the filter (failure analysis)
+
+Follow-up cells were run at 12, 8 and 15 Hz (`run_p2a_mjx_followup.sh`). Reference policy, seeds 3000–3049. Survival per simulator:
+
+| Cutoff | CPU | MJX | Same outcome per seed | ±5-point criterion |
+|---|---|---|---|---|
+| ∞ | 100% | 100% | 100% | pass |
+| 20 Hz | 96% | 96% | 92% | pass |
+| 15 Hz | 80% | 94% | 74% | **fail** |
+| 12 Hz | 64% | 68% | 64% | pass |
+| 10 Hz | 40% | 24% | 48% | **fail** |
+| 8 Hz | 2% | 10% | 92% | **fail** |
+| 6 Hz | 0% | 0% | 100% | pass |
+
+- **Speeds:** within 0.05 m/s except at 8 Hz (0.83 vs 0.91, where only 1 vs 5 episodes survive).
+- **f_c50 over these cutoffs:** CPU 10.8 Hz, MJX 11.1 Hz.
+
+**Failure analysis.**
+- **Symptom.** The preset per-cell criterion fails in 3 of 7 cells, all in the transition.
+- **Hypotheses:**
+  1. a filter bug;
+  2. a systematic shift in robustness between the simulators;
+  3. chaotic near-threshold outcomes flipped by solver differences (PGS with 50 iterations vs Newton with 4).
+- **Evidence:**
+  - The MJX unit check passes, and the nominal and 20 Hz cells match, which rules out (1).
+  - The misses go in both directions, and f_c50 differs by 0.35 Hz, inside the CPU interval [9.8, 11.1], which argues against (2).
+  - Per-seed agreement drops to 48–74% only in the transition.
+  - At 10 Hz the discordant seeds split 17:9, sign test p ≈ 0.17.
+- **Cause:** (3).
+- **Action:** none on the model.
+  - The CPU sweep stays primary.
+  - Near-threshold per-cell results in Phase 3 will be evaluated on the CPU.
+  - The criterion is recorded as failed, not relaxed. It was too strict for transition cells at n = 50.

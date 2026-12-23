@@ -1,0 +1,2163 @@
+{
+ "policies": {
+  "ours_s0": {
+   "cells": {
+    "inf": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.1960896850404652,
+     "speed_survivors": 1.1960896850404652,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0,
+     "sat_cmd": 0.1975,
+     "sat_act": 0.1975,
+     "cot_survivors": 2.645569375235652,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.8091163852615398,
+     "cmd_jerk": 0.34497551490360545,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.1537242343981275,
+     "speed_survivors": 1.1537242343981275,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.08306119540834603,
+     "sat_cmd": 0.1927235294117647,
+     "sat_act": 0.14830494117647058,
+     "cot_survivors": 2.7058114697408913,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.7989968580521518,
+     "cmd_jerk": 0.31790235997129357,
+     "track_err_group": {
+      "abdomen": 0.11597655255700995,
+      "hips": 0.08789959634256134,
+      "knees": 0.1215813951454777,
+      "arms": 0.048925049320754886
+     }
+    },
+    "30": {
+     "n": 50,
+     "survival": 0.98,
+     "wilson95": [
+      0.8950431352816304,
+      0.9964608319110235
+     ],
+     "speed": 1.1362001760199887,
+     "speed_survivors": 1.1372389469863935,
+     "n_survivors": 49,
+     "median_fall_time_s": 7.59,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.1061393262375818,
+     "sat_cmd": 0.193222408742153,
+     "sat_act": 0.13620242548244593,
+     "cot_survivors": 2.6957949716753187,
+     "cmd_hf_share_above_fc": 0.02521722031162152,
+     "cmd_hf_share_above_5hz": 0.7945351159493321,
+     "cmd_jerk": 0.3118815352966688,
+     "track_err_group": {
+      "abdomen": 0.14791799285011265,
+      "hips": 0.11191884397907564,
+      "knees": 0.15729304427443633,
+      "arms": 0.06241923584420435
+     }
+    },
+    "20": {
+     "n": 100,
+     "survival": 0.98,
+     "wilson95": [
+      0.9299868370580063,
+      0.9944981477650318
+     ],
+     "speed": 1.1207635191445708,
+     "speed_survivors": 1.1210161582548548,
+     "n_survivors": 98,
+     "median_fall_time_s": 11.579999999999998,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.14311619800272715,
+     "sat_cmd": 0.20276806828931426,
+     "sat_act": 0.12046371388526234,
+     "cot_survivors": 2.6279740279433743,
+     "cmd_hf_share_above_fc": 0.0940888629330349,
+     "cmd_hf_share_above_5hz": 0.7695460104805195,
+     "cmd_jerk": 0.29583028032688624,
+     "track_err_group": {
+      "abdomen": 0.19854899621340263,
+      "hips": 0.15129732963665238,
+      "knees": 0.21148479030463058,
+      "arms": 0.08442913649616297
+     }
+    },
+    "15": {
+     "n": 100,
+     "survival": 0.87,
+     "wilson95": [
+      0.7901947810519012,
+      0.9224290614158575
+     ],
+     "speed": 1.104619732080481,
+     "speed_survivors": 1.1195426446269043,
+     "n_survivors": 87,
+     "median_fall_time_s": 10.32,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.1708876056883879,
+     "sat_cmd": 0.2415263907260491,
+     "sat_act": 0.12902065245072097,
+     "cot_survivors": 2.538657466839052,
+     "cmd_hf_share_above_fc": 0.13895367361883953,
+     "cmd_hf_share_above_5hz": 0.7049517062176653,
+     "cmd_jerk": 0.2790343170245154,
+     "track_err_group": {
+      "abdomen": 0.23399440104288588,
+      "hips": 0.18313352181528597,
+      "knees": 0.23778940935582737,
+      "arms": 0.10478769066176094
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.64,
+     "wilson95": [
+      0.542352199811621,
+      0.7272892540950986
+     ],
+     "speed": 1.0744168463535062,
+     "speed_survivors": 1.1160090868469457,
+     "n_survivors": 64,
+     "median_fall_time_s": 6.637499999999999,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.19408568996308326,
+     "sat_cmd": 0.2988287318563499,
+     "sat_act": 0.15069002448787616,
+     "cot_survivors": 2.4610329875019277,
+     "cmd_hf_share_above_fc": 0.17246183417669403,
+     "cmd_hf_share_above_5hz": 0.6162237680703613,
+     "cmd_jerk": 0.26667058047970876,
+     "track_err_group": {
+      "abdomen": 0.2601695039131365,
+      "hips": 0.20783188320958826,
+      "knees": 0.2536553686283276,
+      "arms": 0.12744103018647032
+     }
+    },
+    "10": {
+     "n": 100,
+     "survival": 0.46,
+     "wilson95": [
+      0.36560643853331865,
+      0.5573531460647615
+     ],
+     "speed": 1.0038328008582964,
+     "speed_survivors": 1.0827089788674136,
+     "n_survivors": 46,
+     "median_fall_time_s": 6.3975,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.21389757440424007,
+     "sat_cmd": 0.3470776994805532,
+     "sat_act": 0.16599234640505156,
+     "cot_survivors": 2.4200489261963942,
+     "cmd_hf_share_above_fc": 0.2031441647061641,
+     "cmd_hf_share_above_5hz": 0.5411698870451136,
+     "cmd_jerk": 0.2586140558727673,
+     "track_err_group": {
+      "abdomen": 0.28030262514508486,
+      "hips": 0.22782581275686417,
+      "knees": 0.2641047779024448,
+      "arms": 0.15003107618179212
+     }
+    },
+    "8": {
+     "n": 100,
+     "survival": 0.03,
+     "wilson95": [
+      0.010254338223414816,
+      0.08452078080402699
+     ],
+     "speed": 0.8485032498206907,
+     "speed_survivors": 1.0130123641931874,
+     "n_survivors": 3,
+     "median_fall_time_s": 4.47,
+     "frac_falls_before_2s": 0.041237113402061855,
+     "track_err": 0.23814001099236484,
+     "sat_cmd": 0.41658263413065055,
+     "sat_act": 0.19170206780504945,
+     "cot_survivors": 2.3955291030539034,
+     "cmd_hf_share_above_fc": 0.250949595764059,
+     "cmd_hf_share_above_5hz": 0.44925088683419134,
+     "cmd_jerk": 0.2515502861853706,
+     "track_err_group": {
+      "abdomen": 0.3035909736096168,
+      "hips": 0.24972758718764315,
+      "knees": 0.27473607437833925,
+      "arms": 0.18162826569313598
+     }
+    },
+    "6": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6982440016774221,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 3.1425,
+     "frac_falls_before_2s": 0.14,
+     "track_err": 0.25850741737931665,
+     "sat_cmd": 0.4322211165183337,
+     "sat_act": 0.18395545539706323,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.31878505636059584,
+     "cmd_hf_share_above_5hz": 0.3892351485419139,
+     "cmd_jerk": 0.22575870590755243,
+     "track_err_group": {
+      "abdomen": 0.3254953393429576,
+      "hips": 0.26736718936214604,
+      "knees": 0.2930823312279732,
+      "arms": 0.20462871313178124
+     }
+    },
+    "5": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6369767266639789,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.5649999999999995,
+     "frac_falls_before_2s": 0.2,
+     "track_err": 0.2801953521826617,
+     "sat_cmd": 0.4506448705208548,
+     "sat_act": 0.17647088393005744,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.37247325151526367,
+     "cmd_hf_share_above_5hz": 0.37247325151526367,
+     "cmd_jerk": 0.2195959180340465,
+     "track_err_group": {
+      "abdomen": 0.3466638358452777,
+      "hips": 0.2919463813928106,
+      "knees": 0.3083156327989821,
+      "arms": 0.22583665426909832
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5657344605584619,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.1975,
+     "frac_falls_before_2s": 0.32,
+     "track_err": 0.3033139380238601,
+     "sat_cmd": 0.45090015702149494,
+     "sat_act": 0.15159266698335253,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.42959763080518476,
+     "cmd_hf_share_above_5hz": 0.33983300613340317,
+     "cmd_jerk": 0.21116295640439314,
+     "track_err_group": {
+      "abdomen": 0.3721900962030563,
+      "hips": 0.3153502038537047,
+      "knees": 0.3330084106349883,
+      "arms": 0.24694143556737458
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5088523108440102,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.785,
+     "frac_falls_before_2s": 0.62,
+     "track_err": 0.3330576745705234,
+     "sat_cmd": 0.4692962879900529,
+     "sat_act": 0.13286769166395626,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.49674455994187916,
+     "cmd_hf_share_above_5hz": 0.30058650681826016,
+     "cmd_jerk": 0.19298481681695512,
+     "track_err_group": {
+      "abdomen": 0.4053286404309653,
+      "hips": 0.3401416787202523,
+      "knees": 0.3746196924758513,
+      "arms": 0.27598418152213094
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.4410873211662154,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.2974999999999999,
+     "frac_falls_before_2s": 0.96,
+     "track_err": 0.40503634532514204,
+     "sat_cmd": 0.49652527439176003,
+     "sat_act": 0.07928808765129203,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.6561683559514132,
+     "cmd_hf_share_above_5hz": 0.2981300785265834,
+     "cmd_jerk": 0.18276175396852254,
+     "track_err_group": {
+      "abdomen": 0.4861280674319983,
+      "hips": 0.4179580182508863,
+      "knees": 0.444573893005707,
+      "arms": 0.3383896287857812
+     }
+    }
+   },
+   "f_c50_crossings": [
+    10.413478685741657
+   ],
+   "f_c50": 10.413478685741657,
+   "f_c50_boot95": [
+    9.750548685702354,
+    11.113489910699052
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    16.224281013888103
+   ],
+   "f_c90": 16.224281013888103,
+   "monotonic": true
+  },
+  "ours_s1": {
+   "cells": {
+    "inf": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 0.8202047720939493,
+     "speed_survivors": 0.8202047720939493,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0,
+     "sat_cmd": 0.23897411764705884,
+     "sat_act": 0.23897411764705884,
+     "cot_survivors": 2.6581460262103236,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.6348508347701856,
+     "cmd_jerk": 0.31393600673410577,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 50,
+     "survival": 0.98,
+     "wilson95": [
+      0.8950431352816304,
+      0.9964608319110235
+     ],
+     "speed": 0.762254645910068,
+     "speed_survivors": 0.7620652433524824,
+     "n_survivors": 49,
+     "median_fall_time_s": 14.774999999999999,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.07527356093351524,
+     "sat_cmd": 0.23559718722006573,
+     "sat_act": 0.19849837682890417,
+     "cot_survivors": 2.7238815746294374,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.6318736838561282,
+     "cmd_jerk": 0.28853407141063014,
+     "track_err_group": {
+      "abdomen": 0.11811852388543534,
+      "hips": 0.059696845227650126,
+      "knees": 0.0956422812207108,
+      "arms": 0.06263822173435511
+     }
+    },
+    "30": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 0.7523387779503087,
+     "speed_survivors": 0.7523387779503087,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0957289438460187,
+     "sat_cmd": 0.23746588235294117,
+     "sat_act": 0.18979600000000005,
+     "cot_survivors": 2.6942464383795404,
+     "cmd_hf_share_above_fc": 0.015180450001261949,
+     "cmd_hf_share_above_5hz": 0.6272982873386063,
+     "cmd_jerk": 0.28227383729248223,
+     "track_err_group": {
+      "abdomen": 0.15005512798793363,
+      "hips": 0.07628186337923876,
+      "knees": 0.11992902653924835,
+      "arms": 0.07994623801076461
+     }
+    },
+    "20": {
+     "n": 50,
+     "survival": 0.98,
+     "wilson95": [
+      0.8950431352816304,
+      0.9964608319110235
+     ],
+     "speed": 0.7354914254273376,
+     "speed_survivors": 0.736243252269811,
+     "n_survivors": 49,
+     "median_fall_time_s": 10.815,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.12918449460563555,
+     "sat_cmd": 0.24597604960430774,
+     "sat_act": 0.17693776421636617,
+     "cot_survivors": 2.6457159728306054,
+     "cmd_hf_share_above_fc": 0.06551112111448726,
+     "cmd_hf_share_above_5hz": 0.6139303918152423,
+     "cmd_jerk": 0.2693179764018429,
+     "track_err_group": {
+      "abdomen": 0.20162411034511332,
+      "hips": 0.1042554058048856,
+      "knees": 0.15745785053269126,
+      "arms": 0.1084693235609614
+     }
+    },
+    "15": {
+     "n": 100,
+     "survival": 0.91,
+     "wilson95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "speed": 0.7174099014464503,
+     "speed_survivors": 0.7204626430878102,
+     "n_survivors": 91,
+     "median_fall_time_s": 9.495,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.15769171230095386,
+     "sat_cmd": 0.2598583733484839,
+     "sat_act": 0.16843876063148555,
+     "cot_survivors": 2.5802815435882565,
+     "cmd_hf_share_above_fc": 0.10804137834066598,
+     "cmd_hf_share_above_5hz": 0.5976118012085097,
+     "cmd_jerk": 0.26106575488198813,
+     "track_err_group": {
+      "abdomen": 0.243534713777522,
+      "hips": 0.12879166546196047,
+      "knees": 0.18654836302788783,
+      "arms": 0.13405137482601848
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.91,
+     "wilson95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "speed": 0.7080465548041838,
+     "speed_survivors": 0.7121928907900228,
+     "n_survivors": 91,
+     "median_fall_time_s": 6.93,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.18208408624186617,
+     "sat_cmd": 0.27075710903169087,
+     "sat_act": 0.15974156957656593,
+     "cot_survivors": 2.554029038678647,
+     "cmd_hf_share_above_fc": 0.14898091790839968,
+     "cmd_hf_share_above_5hz": 0.5778556645280295,
+     "cmd_jerk": 0.25383165277340025,
+     "track_err_group": {
+      "abdomen": 0.2775827947155214,
+      "hips": 0.15004463120847158,
+      "knees": 0.21062125067234777,
+      "arms": 0.15686179889493923
+     }
+    },
+    "10": {
+     "n": 100,
+     "survival": 0.66,
+     "wilson95": [
+      0.5627754565831095,
+      0.74538620502457
+     ],
+     "speed": 0.6790933336196855,
+     "speed_survivors": 0.6986638001427397,
+     "n_survivors": 66,
+     "median_fall_time_s": 8.9775,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.2056573130463667,
+     "sat_cmd": 0.3074367631254973,
+     "sat_act": 0.16664632082971173,
+     "cot_survivors": 2.531347082322945,
+     "cmd_hf_share_above_fc": 0.19531100104538068,
+     "cmd_hf_share_above_5hz": 0.5449508160443173,
+     "cmd_jerk": 0.2516395294175187,
+     "track_err_group": {
+      "abdomen": 0.3044698040427197,
+      "hips": 0.17285578410909452,
+      "knees": 0.22847381553087906,
+      "arms": 0.18144709565729158
+     }
+    },
+    "8": {
+     "n": 100,
+     "survival": 0.3,
+     "wilson95": [
+      0.21894753866228117,
+      0.39585038432811953
+     ],
+     "speed": 0.6305512662082444,
+     "speed_survivors": 0.6812092098593391,
+     "n_survivors": 30,
+     "median_fall_time_s": 9.075,
+     "frac_falls_before_2s": 0.014285714285714285,
+     "track_err": 0.23671807531773914,
+     "sat_cmd": 0.35399080747389783,
+     "sat_act": 0.1710701051753021,
+     "cot_survivors": 2.5798474653707104,
+     "cmd_hf_share_above_fc": 0.2447935246442252,
+     "cmd_hf_share_above_5hz": 0.4845634321742235,
+     "cmd_jerk": 0.2502353432731212,
+     "track_err_group": {
+      "abdomen": 0.33757933412807084,
+      "hips": 0.20159817977148742,
+      "knees": 0.2536366324049007,
+      "arms": 0.2157678224297711
+     }
+    },
+    "6": {
+     "n": 100,
+     "survival": 0.02,
+     "wilson95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "speed": 0.5127736929901041,
+     "speed_survivors": 0.5622390033999357,
+     "n_survivors": 2,
+     "median_fall_time_s": 4.965,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.2741763441322914,
+     "sat_cmd": 0.4042171463889626,
+     "sat_act": 0.16974483672970794,
+     "cot_survivors": 2.764086220515516,
+     "cmd_hf_share_above_fc": 0.33833331768617725,
+     "cmd_hf_share_above_5hz": 0.4285355453980103,
+     "cmd_jerk": 0.24380066463563121,
+     "track_err_group": {
+      "abdomen": 0.37876344020749303,
+      "hips": 0.23673323411929711,
+      "knees": 0.2829702776884882,
+      "arms": 0.25639459492228583
+     }
+    },
+    "5": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.43064604195408657,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 3.705,
+     "frac_falls_before_2s": 0.02,
+     "track_err": 0.2922611725215993,
+     "sat_cmd": 0.42588424113120044,
+     "sat_act": 0.16824528025687735,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.38656603401339285,
+     "cmd_hf_share_above_5hz": 0.38656603401339285,
+     "cmd_jerk": 0.23606760629819398,
+     "track_err_group": {
+      "abdomen": 0.39702627567222776,
+      "hips": 0.25407218490130307,
+      "knees": 0.2994983597456621,
+      "arms": 0.27565521282522704
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.36922930918661306,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 3.0675,
+     "frac_falls_before_2s": 0.06,
+     "track_err": 0.322215990393441,
+     "sat_cmd": 0.4559589295609732,
+     "sat_act": 0.15892330157544737,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.464303466224925,
+     "cmd_hf_share_above_5hz": 0.3656965142372576,
+     "cmd_jerk": 0.23038349760810725,
+     "track_err_group": {
+      "abdomen": 0.4325158818156958,
+      "hips": 0.28310759899620347,
+      "knees": 0.32516633412371654,
+      "arms": 0.3051909881694594
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.3475537979630429,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.655,
+     "frac_falls_before_2s": 0.22,
+     "track_err": 0.35333493076461225,
+     "sat_cmd": 0.4774682556388936,
+     "sat_act": 0.13915151849613325,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.5171577084734408,
+     "cmd_hf_share_above_5hz": 0.31964125747051214,
+     "cmd_jerk": 0.21529432495992432,
+     "track_err_group": {
+      "abdomen": 0.47298938473654945,
+      "hips": 0.30638086104798234,
+      "knees": 0.37772540035601715,
+      "arms": 0.33233161696480523
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.34565141120662335,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.785,
+     "frac_falls_before_2s": 0.66,
+     "track_err": 0.40785864367270064,
+     "sat_cmd": 0.5322990351790594,
+     "sat_act": 0.10661942422593036,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.5993336702758237,
+     "cmd_hf_share_above_5hz": 0.2827908567030526,
+     "cmd_jerk": 0.19189749699551725,
+     "track_err_group": {
+      "abdomen": 0.5355924962815919,
+      "hips": 0.3580975122543198,
+      "knees": 0.476747920949499,
+      "arms": 0.37078975636103656
+     }
+    }
+   },
+   "f_c50_crossings": [
+    9.055842968854536
+   ],
+   "f_c50": 9.055842968854536,
+   "f_c50_boot95": [
+    8.66353481443603,
+    9.498087165248208
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    11.912803993437885
+   ],
+   "f_c90": 11.912803993437885,
+   "monotonic": false
+  },
+  "ours_s2": {
+   "cells": {
+    "inf": {
+     "n": 100,
+     "survival": 0.94,
+     "wilson95": [
+      0.8752303146877748,
+      0.9722142547333433
+     ],
+     "speed": 1.1870178228501438,
+     "speed_survivors": 1.1945283636611532,
+     "n_survivors": 94,
+     "median_fall_time_s": 7.890000000000001,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.0,
+     "sat_cmd": 0.2947284284755899,
+     "sat_act": 0.2947284284755899,
+     "cot_survivors": 2.4782341919591566,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.6869762675687564,
+     "cmd_jerk": 0.32928373380436887,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 100,
+     "survival": 0.88,
+     "wilson95": [
+      0.8018773199709163,
+      0.9300066263473222
+     ],
+     "speed": 1.1677808591497383,
+     "speed_survivors": 1.185486195039295,
+     "n_survivors": 88,
+     "median_fall_time_s": 7.574999999999999,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.07776074411098909,
+     "sat_cmd": 0.3196111917849778,
+     "sat_act": 0.265851027403311,
+     "cot_survivors": 2.4659833152920974,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.625025519943312,
+     "cmd_jerk": 0.29874619094941257,
+     "track_err_group": {
+      "abdomen": 0.09165118823737606,
+      "hips": 0.06386826711586412,
+      "knees": 0.10045824080901936,
+      "arms": 0.07714216681024386
+     }
+    },
+    "30": {
+     "n": 100,
+     "survival": 0.79,
+     "wilson95": [
+      0.7001985069803768,
+      0.8583445046835422
+     ],
+     "speed": 1.14410460265787,
+     "speed_survivors": 1.1797345093316536,
+     "n_survivors": 79,
+     "median_fall_time_s": 6.029999999999999,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.09916987957383971,
+     "sat_cmd": 0.32951794258972106,
+     "sat_act": 0.25887027378418087,
+     "cot_survivors": 2.4379851377369723,
+     "cmd_hf_share_above_fc": 0.024853730336520864,
+     "cmd_hf_share_above_5hz": 0.6114160596355993,
+     "cmd_jerk": 0.29406861065428935,
+     "track_err_group": {
+      "abdomen": 0.11558802650145347,
+      "hips": 0.08259659827495415,
+      "knees": 0.12602965723903092,
+      "arms": 0.09858082818718807
+     }
+    },
+    "20": {
+     "n": 100,
+     "survival": 0.78,
+     "wilson95": [
+      0.6892946528499969,
+      0.849988254963442
+     ],
+     "speed": 1.1207925462809465,
+     "speed_survivors": 1.1505698650056355,
+     "n_survivors": 78,
+     "median_fall_time_s": 8.017499999999998,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.1314181209613167,
+     "sat_cmd": 0.33359908584865344,
+     "sat_act": 0.2371323905691224,
+     "cot_survivors": 2.398879653704108,
+     "cmd_hf_share_above_fc": 0.09653449681602862,
+     "cmd_hf_share_above_5hz": 0.5838795017933434,
+     "cmd_jerk": 0.2777261060534284,
+     "track_err_group": {
+      "abdomen": 0.15287121276077992,
+      "hips": 0.11167758219537303,
+      "knees": 0.16536933162003323,
+      "arms": 0.12911504360795656
+     }
+    },
+    "15": {
+     "n": 100,
+     "survival": 0.51,
+     "wilson95": [
+      0.4134784047743415,
+      0.6057816990761385
+     ],
+     "speed": 1.031854899214337,
+     "speed_survivors": 1.1153854517315123,
+     "n_survivors": 51,
+     "median_fall_time_s": 6.3,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.16345803053362284,
+     "sat_cmd": 0.3672794212470277,
+     "sat_act": 0.2359443992162252,
+     "cot_survivors": 2.3632056648266135,
+     "cmd_hf_share_above_fc": 0.14786732868725705,
+     "cmd_hf_share_above_5hz": 0.5448238037493085,
+     "cmd_jerk": 0.27787789677788416,
+     "track_err_group": {
+      "abdomen": 0.1875405450311174,
+      "hips": 0.14391495592800296,
+      "knees": 0.19657179956559903,
+      "arms": 0.15992192487983678
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.23,
+     "wilson95": [
+      0.15843154746876406,
+      0.32154564856827694
+     ],
+     "speed": 0.9530744450216575,
+     "speed_survivors": 1.0888780195201448,
+     "n_survivors": 23,
+     "median_fall_time_s": 5.9399999999999995,
+     "frac_falls_before_2s": 0.012987012987012988,
+     "track_err": 0.18966227389441642,
+     "sat_cmd": 0.4016042051120221,
+     "sat_act": 0.2359277856866357,
+     "cot_survivors": 2.4052863362882717,
+     "cmd_hf_share_above_fc": 0.1909912987508554,
+     "cmd_hf_share_above_5hz": 0.506892128502224,
+     "cmd_jerk": 0.27483717943993213,
+     "track_err_group": {
+      "abdomen": 0.21344101553518086,
+      "hips": 0.17064100587352207,
+      "knees": 0.22295722095732162,
+      "arms": 0.18569585540729364
+     }
+    },
+    "10": {
+     "n": 100,
+     "survival": 0.07,
+     "wilson95": [
+      0.034318824364064096,
+      0.13749671006529757
+     ],
+     "speed": 0.8864877062896983,
+     "speed_survivors": 1.0176026514101582,
+     "n_survivors": 7,
+     "median_fall_time_s": 5.67,
+     "frac_falls_before_2s": 0.043010752688172046,
+     "track_err": 0.21155515938235422,
+     "sat_cmd": 0.42614725396908326,
+     "sat_act": 0.23145141462014454,
+     "cot_survivors": 2.649912864529998,
+     "cmd_hf_share_above_fc": 0.22652308501598,
+     "cmd_hf_share_above_5hz": 0.47733664530582515,
+     "cmd_jerk": 0.2713741682914263,
+     "track_err_group": {
+      "abdomen": 0.2376173831793693,
+      "hips": 0.19394878410995,
+      "knees": 0.2371975237960855,
+      "arms": 0.20758296795167375
+     }
+    },
+    "8": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.8155345260618644,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 4.7325,
+     "frac_falls_before_2s": 0.02,
+     "track_err": 0.23697663610772296,
+     "sat_cmd": 0.45180954238300375,
+     "sat_act": 0.22478666161232064,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.269530837471424,
+     "cmd_hf_share_above_5hz": 0.4382474756868222,
+     "cmd_jerk": 0.26195835282787944,
+     "track_err_group": {
+      "abdomen": 0.2644044815830403,
+      "hips": 0.22331450688507382,
+      "knees": 0.2574377313924152,
+      "arms": 0.230104477497816
+     }
+    },
+    "6": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.7188163204818271,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 3.585,
+     "frac_falls_before_2s": 0.06,
+     "track_err": 0.26288567113772693,
+     "sat_cmd": 0.4435465682263138,
+     "sat_act": 0.19526816658036567,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.33477598882242016,
+     "cmd_hf_share_above_5hz": 0.39352071032882635,
+     "cmd_jerk": 0.24388977135368456,
+     "track_err_group": {
+      "abdomen": 0.29757350215569844,
+      "hips": 0.24980022328329946,
+      "knees": 0.2898870044406344,
+      "arms": 0.24962675904886616
+     }
+    },
+    "5": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.646293807220544,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.8425000000000002,
+     "frac_falls_before_2s": 0.1,
+     "track_err": 0.28464538551116175,
+     "sat_cmd": 0.45988158565196363,
+     "sat_act": 0.18455667084965272,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.3849378527521594,
+     "cmd_hf_share_above_5hz": 0.3849378527521594,
+     "cmd_jerk": 0.23644392520651816,
+     "track_err_group": {
+      "abdomen": 0.32545896965463755,
+      "hips": 0.27373473258684317,
+      "knees": 0.2972491334187098,
+      "arms": 0.27094799706122635
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5760558699150186,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.295,
+     "frac_falls_before_2s": 0.26,
+     "track_err": 0.31176075620591875,
+     "sat_cmd": 0.4877707523686772,
+     "sat_act": 0.17187317274021244,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.43006460981608263,
+     "cmd_hf_share_above_5hz": 0.3581240776411073,
+     "cmd_jerk": 0.2297216729652866,
+     "track_err_group": {
+      "abdomen": 0.3615150913830078,
+      "hips": 0.2979112334208827,
+      "knees": 0.32901916445231827,
+      "arms": 0.2949803086536104
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5621755643727758,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.2350000000000003,
+     "frac_falls_before_2s": 0.36,
+     "track_err": 0.34096219282770224,
+     "sat_cmd": 0.49130920156022045,
+     "sat_act": 0.14635774952524744,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.485115683637307,
+     "cmd_hf_share_above_5hz": 0.3165859574965385,
+     "cmd_jerk": 0.21006556491370404,
+     "track_err_group": {
+      "abdomen": 0.38461055138187156,
+      "hips": 0.32726765656054285,
+      "knees": 0.34216385072059546,
+      "arms": 0.3324319971868126
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.46214084840460556,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.875,
+     "frac_falls_before_2s": 0.76,
+     "track_err": 0.37915206050641787,
+     "sat_cmd": 0.5293674617703311,
+     "sat_act": 0.13686506060837172,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.5938146827521539,
+     "cmd_hf_share_above_5hz": 0.2936977431420913,
+     "cmd_jerk": 0.18626097129793248,
+     "track_err_group": {
+      "abdomen": 0.41096897336045585,
+      "hips": 0.38187571707202217,
+      "knees": 0.38695655703372467,
+      "arms": 0.3579184486713589
+     }
+    }
+   },
+   "f_c50_crossings": [
+    14.880933885461502
+   ],
+   "f_c50": 14.880933885461502,
+   "f_c50_boot95": [
+    14.015122796291198,
+    16.02991749120664
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    40
+   ],
+   "f_c90": 40,
+   "monotonic": true
+  },
+  "sb3_s0": {
+   "cells": {
+    "inf": {
+     "n": 50,
+     "survival": 0.96,
+     "wilson95": [
+      0.8653966212204534,
+      0.9889613473391734
+     ],
+     "speed": 1.0805603545470495,
+     "speed_survivors": 1.1063683024422597,
+     "n_survivors": 48,
+     "median_fall_time_s": 1.7174999999999998,
+     "frac_falls_before_2s": 1.0,
+     "track_err": 0.0,
+     "sat_cmd": 0.14538841566832683,
+     "sat_act": 0.14538841566832683,
+     "cot_survivors": 2.673872321839376,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.8193971978083094,
+     "cmd_jerk": 0.3761534219874747,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 50,
+     "survival": 0.96,
+     "wilson95": [
+      0.8653966212204534,
+      0.9889613473391734
+     ],
+     "speed": 1.0155565966693114,
+     "speed_survivors": 1.0504216369964683,
+     "n_survivors": 48,
+     "median_fall_time_s": 3.3449999999999998,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.08952715966611262,
+     "sat_cmd": 0.15635302338824006,
+     "sat_act": 0.11109528182740273,
+     "cot_survivors": 2.780422051467785,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.7841172645081689,
+     "cmd_jerk": 0.3427007993085187,
+     "track_err_group": {
+      "abdomen": 0.11146617079156741,
+      "hips": 0.1142955520895615,
+      "knees": 0.1032544689193143,
+      "arms": 0.049213491928869105
+     }
+    },
+    "30": {
+     "n": 100,
+     "survival": 0.93,
+     "wilson95": [
+      0.8625032899347025,
+      0.965681175635936
+     ],
+     "speed": 0.9829595864447728,
+     "speed_survivors": 1.0214569972831062,
+     "n_survivors": 93,
+     "median_fall_time_s": 2.655,
+     "frac_falls_before_2s": 0.2857142857142857,
+     "track_err": 0.11289747481868176,
+     "sat_cmd": 0.17236396813245045,
+     "sat_act": 0.11106992634023191,
+     "cot_survivors": 2.772230978756922,
+     "cmd_hf_share_above_fc": 0.022442476765880338,
+     "cmd_hf_share_above_5hz": 0.7645436164570464,
+     "cmd_jerk": 0.3320237922860243,
+     "track_err_group": {
+      "abdomen": 0.13849291675074793,
+      "hips": 0.14330086424385954,
+      "knees": 0.12814008182081613,
+      "arms": 0.06461549542675947
+     }
+    },
+    "20": {
+     "n": 100,
+     "survival": 0.83,
+     "wilson95": [
+      0.7445181876635703,
+      0.8910652394022684
+     ],
+     "speed": 0.902278478483817,
+     "speed_survivors": 0.9790677299551731,
+     "n_survivors": 83,
+     "median_fall_time_s": 2.475,
+     "frac_falls_before_2s": 0.35294117647058826,
+     "track_err": 0.15039181198259716,
+     "sat_cmd": 0.21780623337479646,
+     "sat_act": 0.12494699408007712,
+     "cot_survivors": 2.785414544397461,
+     "cmd_hf_share_above_fc": 0.08877476001628473,
+     "cmd_hf_share_above_5hz": 0.7157879432780251,
+     "cmd_jerk": 0.31250761754905204,
+     "track_err_group": {
+      "abdomen": 0.18167803104211294,
+      "hips": 0.1900591185634766,
+      "knees": 0.1637718624651847,
+      "arms": 0.0906213790444307
+     }
+    },
+    "15": {
+     "n": 100,
+     "survival": 0.81,
+     "wilson95": [
+      0.7222097592919214,
+      0.8748534600729574
+     ],
+     "speed": 0.8898207522039724,
+     "speed_survivors": 0.9553709600239635,
+     "n_survivors": 81,
+     "median_fall_time_s": 2.355,
+     "frac_falls_before_2s": 0.2631578947368421,
+     "track_err": 0.17985457371742408,
+     "sat_cmd": 0.2365747773739772,
+     "sat_act": 0.11781058657962816,
+     "cot_survivors": 2.7441836571425062,
+     "cmd_hf_share_above_fc": 0.12938669784144058,
+     "cmd_hf_share_above_5hz": 0.6875338540884717,
+     "cmd_jerk": 0.2961349862608335,
+     "track_err_group": {
+      "abdomen": 0.21444158921071302,
+      "hips": 0.22792677357524557,
+      "knees": 0.19110629464331527,
+      "arms": 0.11073829247099443
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.66,
+     "wilson95": [
+      0.5627754565831095,
+      0.74538620502457
+     ],
+     "speed": 0.8594797020946872,
+     "speed_survivors": 0.9419158944874554,
+     "n_survivors": 66,
+     "median_fall_time_s": 3.8324999999999996,
+     "frac_falls_before_2s": 0.14705882352941177,
+     "track_err": 0.20613950674724218,
+     "sat_cmd": 0.2864214549179874,
+     "sat_act": 0.13205380520859655,
+     "cot_survivors": 2.7372588166533025,
+     "cmd_hf_share_above_fc": 0.1685823876155422,
+     "cmd_hf_share_above_5hz": 0.6319373910530879,
+     "cmd_jerk": 0.28607930414140104,
+     "track_err_group": {
+      "abdomen": 0.2406153467183452,
+      "hips": 0.25809857031421674,
+      "knees": 0.21760830238895582,
+      "arms": 0.13311959131414494
+     }
+    },
+    "10": {
+     "n": 100,
+     "survival": 0.57,
+     "wilson95": [
+      0.4721521169586435,
+      0.6626686099947162
+     ],
+     "speed": 0.8005705677024026,
+     "speed_survivors": 0.9201066694451165,
+     "n_survivors": 57,
+     "median_fall_time_s": 4.05,
+     "frac_falls_before_2s": 0.11627906976744186,
+     "track_err": 0.23131483938723746,
+     "sat_cmd": 0.32739454722431627,
+     "sat_act": 0.13942674975530356,
+     "cot_survivors": 2.8038928395970433,
+     "cmd_hf_share_above_fc": 0.19610097160438966,
+     "cmd_hf_share_above_5hz": 0.5867251604293918,
+     "cmd_jerk": 0.2820735834878009,
+     "track_err_group": {
+      "abdomen": 0.26719229000298844,
+      "hips": 0.289036518929956,
+      "knees": 0.2337297862440112,
+      "arms": 0.15484945225105226
+     }
+    },
+    "8": {
+     "n": 100,
+     "survival": 0.17,
+     "wilson95": [
+      0.10893476059773155,
+      0.25548181233642975
+     ],
+     "speed": 0.7288414463718047,
+     "speed_survivors": 0.874514361079707,
+     "n_survivors": 17,
+     "median_fall_time_s": 2.58,
+     "frac_falls_before_2s": 0.27710843373493976,
+     "track_err": 0.2580187022063723,
+     "sat_cmd": 0.4550742841505853,
+     "sat_act": 0.20032883607025156,
+     "cot_survivors": 2.842460946442232,
+     "cmd_hf_share_above_fc": 0.22788344750777165,
+     "cmd_hf_share_above_5hz": 0.4551379307178644,
+     "cmd_jerk": 0.27105759781107713,
+     "track_err_group": {
+      "abdomen": 0.2883678413469998,
+      "hips": 0.3062160527830523,
+      "knees": 0.25358780286236376,
+      "arms": 0.19612374850738143
+     }
+    },
+    "6": {
+     "n": 100,
+     "survival": 0.02,
+     "wilson95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "speed": 0.7119031817279781,
+     "speed_survivors": 0.7830673068787251,
+     "n_survivors": 2,
+     "median_fall_time_s": 2.0774999999999997,
+     "frac_falls_before_2s": 0.47959183673469385,
+     "track_err": 0.2923681891893829,
+     "sat_cmd": 0.5396853752812556,
+     "sat_act": 0.21211342960598664,
+     "cot_survivors": 3.1055542896989183,
+     "cmd_hf_share_above_fc": 0.2833606509905757,
+     "cmd_hf_share_above_5hz": 0.35692136299407956,
+     "cmd_jerk": 0.24941420577806564,
+     "track_err_group": {
+      "abdomen": 0.32322139703893654,
+      "hips": 0.33555682563306566,
+      "knees": 0.2845338108192811,
+      "arms": 0.236364408277624
+     }
+    },
+    "5": {
+     "n": 50,
+     "survival": 0.02,
+     "wilson95": [
+      0.0035391680889764604,
+      0.10495686471836953
+     ],
+     "speed": 0.6640522316110445,
+     "speed_survivors": 0.8437331789017919,
+     "n_survivors": 1,
+     "median_fall_time_s": 1.7249999999999999,
+     "frac_falls_before_2s": 0.5510204081632653,
+     "track_err": 0.3131799787473628,
+     "sat_cmd": 0.5497651730599555,
+     "sat_act": 0.19573101104641322,
+     "cot_survivors": 2.871931208288759,
+     "cmd_hf_share_above_fc": 0.3245789346075153,
+     "cmd_hf_share_above_5hz": 0.3245789346075153,
+     "cmd_jerk": 0.23807793147797818,
+     "track_err_group": {
+      "abdomen": 0.345719943160128,
+      "hips": 0.35930710128601023,
+      "knees": 0.30302205558503315,
+      "arms": 0.25416884838977605
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6438194582006668,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.5899999999999999,
+     "frac_falls_before_2s": 0.64,
+     "track_err": 0.3452199414785331,
+     "sat_cmd": 0.5632724388178908,
+     "sat_act": 0.17016621318683525,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.38850429770842815,
+     "cmd_hf_share_above_5hz": 0.3098647838846542,
+     "cmd_jerk": 0.2314429078767338,
+     "track_err_group": {
+      "abdomen": 0.3801675585678369,
+      "hips": 0.38644929634516195,
+      "knees": 0.3408208433373618,
+      "arms": 0.28798314411430925
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5288328568102783,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.3875,
+     "frac_falls_before_2s": 0.88,
+     "track_err": 0.3712482380054326,
+     "sat_cmd": 0.5987888778365299,
+     "sat_act": 0.15853242175986185,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.4600841037089727,
+     "cmd_hf_share_above_5hz": 0.25733572371638935,
+     "cmd_jerk": 0.1997606629485208,
+     "track_err_group": {
+      "abdomen": 0.3952008170945487,
+      "hips": 0.42046302959317505,
+      "knees": 0.3490349923415297,
+      "arms": 0.3174615720944331
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5110521654814708,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.08,
+     "frac_falls_before_2s": 0.98,
+     "track_err": 0.44595933936892584,
+     "sat_cmd": 0.576151569679465,
+     "sat_act": 0.07279378476019221,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.6096888865388714,
+     "cmd_hf_share_above_5hz": 0.24984466753934298,
+     "cmd_jerk": 0.18820023042834325,
+     "track_err_group": {
+      "abdomen": 0.4828086715367687,
+      "hips": 0.49635744972725276,
+      "knees": 0.418570620700837,
+      "arms": 0.38626613581604047
+     }
+    }
+   },
+   "f_c50_crossings": [
+    9.617025059854633
+   ],
+   "f_c50": 9.617025059854633,
+   "f_c50_boot95": [
+    9.269356055970027,
+    10.263880962570397
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    26.564024798866686
+   ],
+   "f_c90": 26.564024798866686,
+   "monotonic": true
+  },
+  "sb3_s1": {
+   "cells": {
+    "inf": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.4699464283189843,
+     "speed_survivors": 1.4699464283189843,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0,
+     "sat_cmd": 0.15951058823529413,
+     "sat_act": 0.15951058823529413,
+     "cot_survivors": 2.215529900271089,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.7082488677131055,
+     "cmd_jerk": 0.26631108561046085,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.4458211743147786,
+     "speed_survivors": 1.4458211743147786,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0644932526123797,
+     "sat_cmd": 0.1722,
+     "sat_act": 0.14422023529411765,
+     "cot_survivors": 2.244980406466948,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.6163779082567958,
+     "cmd_jerk": 0.24748015769650736,
+     "track_err_group": {
+      "abdomen": 0.08304696280219848,
+      "hips": 0.07517838595364133,
+      "knees": 0.11275109518367499,
+      "arms": 0.028445316652443573
+     }
+    },
+    "30": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.4539912549357163,
+     "speed_survivors": 1.4539912549357163,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.0818701796164654,
+     "sat_cmd": 0.17972823529411766,
+     "sat_act": 0.14253082352941177,
+     "cot_survivors": 2.266375027489779,
+     "cmd_hf_share_above_fc": 0.021423234629219565,
+     "cmd_hf_share_above_5hz": 0.595231022733782,
+     "cmd_jerk": 0.24183829146840133,
+     "track_err_group": {
+      "abdomen": 0.10453944214719374,
+      "hips": 0.0951757731154302,
+      "knees": 0.1429280342716226,
+      "arms": 0.036877336633750646
+     }
+    },
+    "20": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.4665324688678953,
+     "speed_survivors": 1.4665324688678953,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.11018660296657697,
+     "sat_cmd": 0.19581647058823531,
+     "sat_act": 0.14019505882352942,
+     "cot_survivors": 2.278088661604495,
+     "cmd_hf_share_above_fc": 0.08690256929634393,
+     "cmd_hf_share_above_5hz": 0.5571381095999021,
+     "cmd_jerk": 0.22987757506478346,
+     "track_err_group": {
+      "abdomen": 0.13842592999938283,
+      "hips": 0.12853945380682613,
+      "knees": 0.19042703233794955,
+      "arms": 0.05096727881946736
+     }
+    },
+    "15": {
+     "n": 50,
+     "survival": 1.0,
+     "wilson95": [
+      0.9286499658256813,
+      1.0
+     ],
+     "speed": 1.4576539429808832,
+     "speed_survivors": 1.4576539429808832,
+     "n_survivors": 50,
+     "median_fall_time_s": null,
+     "frac_falls_before_2s": null,
+     "track_err": 0.1332733237514566,
+     "sat_cmd": 0.21216823529411766,
+     "sat_act": 0.1386964705882353,
+     "cot_survivors": 2.276699042595692,
+     "cmd_hf_share_above_fc": 0.13148030087003382,
+     "cmd_hf_share_above_5hz": 0.5298330876487768,
+     "cmd_jerk": 0.2200058896227245,
+     "track_err_group": {
+      "abdomen": 0.1658633579270255,
+      "hips": 0.15564904233423119,
+      "knees": 0.2281317732079211,
+      "arms": 0.0629831049287427
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.93,
+     "wilson95": [
+      0.8625032899347025,
+      0.965681175635936
+     ],
+     "speed": 1.4275197817401928,
+     "speed_survivors": 1.4336190902470356,
+     "n_survivors": 93,
+     "median_fall_time_s": 8.82,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.15302332216145656,
+     "sat_cmd": 0.23351455704139376,
+     "sat_act": 0.14066488055575538,
+     "cot_survivors": 2.2645344373276095,
+     "cmd_hf_share_above_fc": 0.17613194366734983,
+     "cmd_hf_share_above_5hz": 0.4999892864756656,
+     "cmd_jerk": 0.211953918319493,
+     "track_err_group": {
+      "abdomen": 0.1898083677927855,
+      "hips": 0.17862072162604858,
+      "knees": 0.25614337995073755,
+      "arms": 0.07466004728477312
+     }
+    },
+    "10": {
+     "n": 100,
+     "survival": 0.88,
+     "wilson95": [
+      0.8018773199709163,
+      0.9300066263473222
+     ],
+     "speed": 1.3877578691605708,
+     "speed_survivors": 1.401023745828236,
+     "n_survivors": 88,
+     "median_fall_time_s": 9.532499999999999,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.16996868350010885,
+     "sat_cmd": 0.25914628298827397,
+     "sat_act": 0.1458516161847405,
+     "cot_survivors": 2.2751354233029457,
+     "cmd_hf_share_above_fc": 0.21514488307373358,
+     "cmd_hf_share_above_5hz": 0.46906030420388456,
+     "cmd_jerk": 0.2052552853039216,
+     "track_err_group": {
+      "abdomen": 0.20877062313611516,
+      "hips": 0.19832669076728618,
+      "knees": 0.27880334520083583,
+      "arms": 0.08593148584801939
+     }
+    },
+    "8": {
+     "n": 100,
+     "survival": 0.69,
+     "wilson95": [
+      0.5937376052204429,
+      0.7722043679386762
+     ],
+     "speed": 1.2759400500319942,
+     "speed_survivors": 1.3030699992922616,
+     "n_survivors": 69,
+     "median_fall_time_s": 8.685,
+     "frac_falls_before_2s": 0.03225806451612903,
+     "track_err": 0.18978431385445257,
+     "sat_cmd": 0.2824240643254617,
+     "sat_act": 0.14684020738005546,
+     "cot_survivors": 2.2404579060643064,
+     "cmd_hf_share_above_fc": 0.2503660293824907,
+     "cmd_hf_share_above_5hz": 0.42288826419097314,
+     "cmd_jerk": 0.19593995033698952,
+     "track_err_group": {
+      "abdomen": 0.2315472094955355,
+      "hips": 0.22143687990615502,
+      "knees": 0.30102747690878984,
+      "arms": 0.10016924563076307
+     }
+    },
+    "6": {
+     "n": 100,
+     "survival": 0.16,
+     "wilson95": [
+      0.10095202349473717,
+      0.24420444558894414
+     ],
+     "speed": 1.0802424364697663,
+     "speed_survivors": 1.160886130299376,
+     "n_survivors": 16,
+     "median_fall_time_s": 7.26,
+     "frac_falls_before_2s": 0.08333333333333333,
+     "track_err": 0.223008124760571,
+     "sat_cmd": 0.34625904788754086,
+     "sat_act": 0.15789791853145144,
+     "cot_survivors": 2.333003439563183,
+     "cmd_hf_share_above_fc": 0.31039612229592395,
+     "cmd_hf_share_above_5hz": 0.37320840511610703,
+     "cmd_jerk": 0.19202702973070418,
+     "track_err_group": {
+      "abdomen": 0.26701899619104147,
+      "hips": 0.2555426711618798,
+      "knees": 0.33629534641805475,
+      "arms": 0.13070573542486566
+     }
+    },
+    "5": {
+     "n": 100,
+     "survival": 0.05,
+     "wilson95": [
+      0.02154336145631356,
+      0.11175196527208817
+     ],
+     "speed": 0.9422670450265249,
+     "speed_survivors": 1.0825962623856462,
+     "n_survivors": 5,
+     "median_fall_time_s": 5.295,
+     "frac_falls_before_2s": 0.07368421052631578,
+     "track_err": 0.25004433527755715,
+     "sat_cmd": 0.39996501334143014,
+     "sat_act": 0.1699278350058716,
+     "cot_survivors": 2.569096292540644,
+     "cmd_hf_share_above_fc": 0.3478099999481905,
+     "cmd_hf_share_above_5hz": 0.3478099999481905,
+     "cmd_jerk": 0.19405722218578025,
+     "track_err_group": {
+      "abdomen": 0.29484635880677534,
+      "hips": 0.27787105340414514,
+      "knees": 0.359134091686289,
+      "arms": 0.16345335325011606
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.784713759966105,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.955,
+     "frac_falls_before_2s": 0.2,
+     "track_err": 0.2819628948239662,
+     "sat_cmd": 0.43175610636209355,
+     "sat_act": 0.16158215232361997,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.40219664706226044,
+     "cmd_hf_share_above_5hz": 0.32533342140410104,
+     "cmd_jerk": 0.19404668571190217,
+     "track_err_group": {
+      "abdomen": 0.33422869162935387,
+      "hips": 0.30528280650399614,
+      "knees": 0.39449625149139433,
+      "arms": 0.1949989658520999
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6135963809454344,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.3024999999999998,
+     "frac_falls_before_2s": 0.32,
+     "track_err": 0.31330252913072737,
+     "sat_cmd": 0.4468648867358681,
+     "sat_act": 0.14652722460496787,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.4835802196122056,
+     "cmd_hf_share_above_5hz": 0.3098911000002113,
+     "cmd_jerk": 0.18450462482353314,
+     "track_err_group": {
+      "abdomen": 0.3784631054542438,
+      "hips": 0.337421353425663,
+      "knees": 0.4104150624947277,
+      "arms": 0.2242325722193668
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.4523590775025799,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.5899999999999999,
+     "frac_falls_before_2s": 0.7,
+     "track_err": 0.33695723418433654,
+     "sat_cmd": 0.4819181630767014,
+     "sat_act": 0.13881429770323586,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.5635376005783139,
+     "cmd_hf_share_above_5hz": 0.26585252810739135,
+     "cmd_jerk": 0.15504416135140564,
+     "track_err_group": {
+      "abdomen": 0.41026063468309426,
+      "hips": 0.3693149853450213,
+      "knees": 0.4041030697757649,
+      "arms": 0.24556583757713024
+     }
+    }
+   },
+   "f_c50_crossings": [
+    7.216068190998069
+   ],
+   "f_c50": 7.216068190998069,
+   "f_c50_boot95": [
+    6.997273526151011,
+    7.515007045369305
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    10.756537569325701
+   ],
+   "f_c90": 10.756537569325701,
+   "monotonic": true
+  },
+  "base_s0": {
+   "cells": {
+    "inf": {
+     "n": 100,
+     "survival": 0.55,
+     "wilson95": [
+      0.45244427031643447,
+      0.6438562489359654
+     ],
+     "speed": 0.9620819901124298,
+     "speed_survivors": 1.095743377508269,
+     "n_survivors": 55,
+     "median_fall_time_s": 5.3999999999999995,
+     "frac_falls_before_2s": 0.26666666666666666,
+     "track_err": 0.0,
+     "sat_cmd": 0.4537005519881391,
+     "sat_act": 0.4537005519881391,
+     "cot_survivors": 2.421641228801825,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.7633362559971079,
+     "cmd_jerk": 0.32476183241612877,
+     "track_err_group": {
+      "abdomen": 0.0,
+      "hips": 0.0,
+      "knees": 0.0,
+      "arms": 0.0
+     }
+    },
+    "40": {
+     "n": 100,
+     "survival": 0.87,
+     "wilson95": [
+      0.7901947810519012,
+      0.9224290614158575
+     ],
+     "speed": 1.0827613564452292,
+     "speed_survivors": 1.102842522342866,
+     "n_survivors": 87,
+     "median_fall_time_s": 7.005,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.07150491279279476,
+     "sat_cmd": 0.38827609966477894,
+     "sat_act": 0.3420844921165842,
+     "cot_survivors": 2.2201848441750562,
+     "cmd_hf_share_above_fc": null,
+     "cmd_hf_share_above_5hz": 0.7919057501593221,
+     "cmd_jerk": 0.2744119424378775,
+     "track_err_group": {
+      "abdomen": 0.10430488573248117,
+      "hips": 0.08317107149660007,
+      "knees": 0.1001084289402,
+      "arms": 0.03390426223667788
+     }
+    },
+    "30": {
+     "n": 100,
+     "survival": 0.91,
+     "wilson95": [
+      0.8377362530335634,
+      0.9519280048361151
+     ],
+     "speed": 1.0930502524135879,
+     "speed_survivors": 1.1111861369948783,
+     "n_survivors": 91,
+     "median_fall_time_s": 4.53,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.08723528140329143,
+     "sat_cmd": 0.37052726033910455,
+     "sat_act": 0.3157077558974966,
+     "cot_survivors": 2.149669569450901,
+     "cmd_hf_share_above_fc": 0.02874719564499255,
+     "cmd_hf_share_above_5hz": 0.7847173473353231,
+     "cmd_jerk": 0.25779969202449055,
+     "track_err_group": {
+      "abdomen": 0.12691059757018,
+      "hips": 0.10279411675112474,
+      "knees": 0.12329410087418119,
+      "arms": 0.039819181481717245
+     }
+    },
+    "20": {
+     "n": 100,
+     "survival": 0.85,
+     "wilson95": [
+      0.7671626666784216,
+      0.906940968088377
+     ],
+     "speed": 1.1030792112738785,
+     "speed_survivors": 1.1067728736153668,
+     "n_survivors": 85,
+     "median_fall_time_s": 11.25,
+     "frac_falls_before_2s": 0.0,
+     "track_err": 0.11510978018762665,
+     "sat_cmd": 0.348314465849367,
+     "sat_act": 0.27032157915612315,
+     "cot_survivors": 2.0307591287956015,
+     "cmd_hf_share_above_fc": 0.10456545817176083,
+     "cmd_hf_share_above_5hz": 0.7653257859624631,
+     "cmd_jerk": 0.23948173700487807,
+     "track_err_group": {
+      "abdomen": 0.16430563916087018,
+      "hips": 0.13724361508418612,
+      "knees": 0.16907506361960695,
+      "arms": 0.05038958799378532
+     }
+    },
+    "15": {
+     "n": 100,
+     "survival": 0.27,
+     "wilson95": [
+      0.1926946091766482,
+      0.3643230022623127
+     ],
+     "speed": 0.9782658142396359,
+     "speed_survivors": 1.0987578862181737,
+     "n_survivors": 27,
+     "median_fall_time_s": 5.04,
+     "frac_falls_before_2s": 0.0273972602739726,
+     "track_err": 0.14758232400852303,
+     "sat_cmd": 0.44660061560702485,
+     "sat_act": 0.3178341010505122,
+     "cot_survivors": 2.0782108759630598,
+     "cmd_hf_share_above_fc": 0.163893145114468,
+     "cmd_hf_share_above_5hz": 0.6375185080499887,
+     "cmd_jerk": 0.245154131881762,
+     "track_err_group": {
+      "abdomen": 0.19845739857724837,
+      "hips": 0.17186606759384124,
+      "knees": 0.20284829962671683,
+      "arms": 0.07943905126611078
+     }
+    },
+    "12": {
+     "n": 100,
+     "survival": 0.02,
+     "wilson95": [
+      0.005501852234968185,
+      0.07001316294199365
+     ],
+     "speed": 0.8811716809991268,
+     "speed_survivors": 1.0742521846877273,
+     "n_survivors": 2,
+     "median_fall_time_s": 4.005,
+     "frac_falls_before_2s": 0.08163265306122448,
+     "track_err": 0.17494341666045352,
+     "sat_cmd": 0.5033369372082876,
+     "sat_act": 0.3317331442203799,
+     "cot_survivors": 2.1505553537370927,
+     "cmd_hf_share_above_fc": 0.20733287931085603,
+     "cmd_hf_share_above_5hz": 0.5593623926771003,
+     "cmd_jerk": 0.2474814029670634,
+     "track_err_group": {
+      "abdomen": 0.22376230881555845,
+      "hips": 0.19945018148338456,
+      "knees": 0.22919379194092496,
+      "arms": 0.10794374733314614
+     }
+    },
+    "10": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.8185851893530479,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.9924999999999997,
+     "frac_falls_before_2s": 0.1,
+     "track_err": 0.19296412095043375,
+     "sat_cmd": 0.501824684935437,
+     "sat_act": 0.3079188453014896,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.24250560549105393,
+     "cmd_hf_share_above_5hz": 0.5145833591838666,
+     "cmd_jerk": 0.2386497507176788,
+     "track_err_group": {
+      "abdomen": 0.24789095478725348,
+      "hips": 0.21524278221348467,
+      "knees": 0.2586221903136076,
+      "arms": 0.12133601964791507
+     }
+    },
+    "8": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.7525315037641543,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.8125,
+     "frac_falls_before_2s": 0.12,
+     "track_err": 0.21471570287200695,
+     "sat_cmd": 0.5184664730685551,
+     "sat_act": 0.29628615962318994,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.2821882949388287,
+     "cmd_hf_share_above_5hz": 0.4463443003133116,
+     "cmd_jerk": 0.22913576002522518,
+     "track_err_group": {
+      "abdomen": 0.2727690010299755,
+      "hips": 0.23795213231228451,
+      "knees": 0.28087760987695526,
+      "arms": 0.14039865535109577
+     }
+    },
+    "6": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6900181417284058,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.2199999999999998,
+     "frac_falls_before_2s": 0.32,
+     "track_err": 0.2435261296354298,
+     "sat_cmd": 0.521193558247715,
+     "sat_act": 0.25895866296127074,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.3324546881688431,
+     "cmd_hf_share_above_5hz": 0.39272625544764933,
+     "cmd_jerk": 0.2119368774700163,
+     "track_err_group": {
+      "abdomen": 0.3001244003047615,
+      "hips": 0.2668542181796927,
+      "knees": 0.3217705477461198,
+      "arms": 0.1658174330529379
+     }
+    },
+    "5": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.6613482841658939,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 2.01,
+     "frac_falls_before_2s": 0.5,
+     "track_err": 0.26094943706522367,
+     "sat_cmd": 0.5458337350817842,
+     "sat_act": 0.2537926877572847,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.35708692147267257,
+     "cmd_hf_share_above_5hz": 0.35708692147267257,
+     "cmd_jerk": 0.19999896372704964,
+     "track_err_group": {
+      "abdomen": 0.30836541594760314,
+      "hips": 0.28230076519839437,
+      "knees": 0.3468185726704314,
+      "arms": 0.1872670742891274
+     }
+    },
+    "4": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.5805733168260879,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.845,
+     "frac_falls_before_2s": 0.68,
+     "track_err": 0.28210645684845975,
+     "sat_cmd": 0.5383346679816373,
+     "sat_act": 0.22661111007467608,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.44016362399015124,
+     "cmd_hf_share_above_5hz": 0.33914866704532826,
+     "cmd_jerk": 0.19033051735171724,
+     "track_err_group": {
+      "abdomen": 0.33085311481391727,
+      "hips": 0.304729124938089,
+      "knees": 0.37908712673127704,
+      "arms": 0.20278356981516268
+     }
+    },
+    "3": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.507139833833367,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.56,
+     "frac_falls_before_2s": 0.86,
+     "track_err": 0.3084203910094799,
+     "sat_cmd": 0.5308571017066152,
+     "sat_act": 0.19483844544179454,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.5142231019730926,
+     "cmd_hf_share_above_5hz": 0.31715578037150416,
+     "cmd_jerk": 0.1741345642469031,
+     "track_err_group": {
+      "abdomen": 0.34440185386262206,
+      "hips": 0.33334399253317043,
+      "knees": 0.4106123905967241,
+      "arms": 0.23144205819680355
+     }
+    },
+    "2": {
+     "n": 50,
+     "survival": 0.0,
+     "wilson95": [
+      0.0,
+      0.07135003417431873
+     ],
+     "speed": 0.44589171380096265,
+     "speed_survivors": null,
+     "n_survivors": 0,
+     "median_fall_time_s": 1.26,
+     "frac_falls_before_2s": 1.0,
+     "track_err": 0.35325406144613003,
+     "sat_cmd": 0.5130328004075181,
+     "sat_act": 0.13397650809895187,
+     "cot_survivors": null,
+     "cmd_hf_share_above_fc": 0.6030496034861407,
+     "cmd_hf_share_above_5hz": 0.3107612174431046,
+     "cmd_jerk": 0.16043772247041804,
+     "track_err_group": {
+      "abdomen": 0.37763861098366613,
+      "hips": 0.3689373861817982,
+      "knees": 0.44262201005128426,
+      "arms": 0.29558914573997536
+     }
+    }
+   },
+   "f_c50_crossings": [
+    16.81264064680922
+   ],
+   "f_c50": 16.81264064680922,
+   "f_c50_boot95": [
+    16.309365792061527,
+    17.279713572169662
+   ],
+   "f_c50_boot_nonmonotonic_frac": null,
+   "f_c90_crossings": [
+    28.03965795552201
+   ],
+   "f_c90": 28.03965795552201,
+   "monotonic": false
+  }
+ },
+ "training_seed_variability": {
+  "ours": {
+   "f_c50_per_seed": [
+    10.413478685741657,
+    9.055842968854536,
+    14.880933885461502
+   ],
+   "mean": 11.450085180019231,
+   "min": 9.055842968854536,
+   "max": 14.880933885461502,
+   "n_training_seeds": 3
+  },
+  "sb3": {
+   "f_c50_per_seed": [
+    9.617025059854633,
+    7.216068190998069
+   ],
+   "mean": 8.416546625426351,
+   "min": 7.216068190998069,
+   "max": 9.617025059854633,
+   "n_training_seeds": 2
+  }
+ }
+}

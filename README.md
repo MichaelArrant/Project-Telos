@@ -22,7 +22,7 @@ How do non-ideal actuator dynamics affect the stability of reinforcement-learnin
 |---|---|---|---|
 | **Phase 0** | Mathematics study: SAC theory, control theory, actuator dynamics | In progress (separate study) | [docs/phase0](docs/phase0/) |
 | **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
-| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | Next | [docs/phase2](docs/phase2/) |
+| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Stages 2A–2C complete**, in review | [docs/phase2](docs/phase2/) |
 | **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | Planned | [docs/phase3](docs/phase3/) |
 | **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Planned | [docs/phase4](docs/phase4/) |
 
@@ -55,12 +55,27 @@ The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown versi
 
 ![Reference policy walking, 8 frames 0.15 s apart](docs/phase1/figures/gait_filmstrip_seed0.png)
 
+## Phase 2: Actuator bandwidth (Stages 2A–2C, frozen policies)
+
+- **The model:** an exact first-order lag on every motor, inserted at the 3 ms physics step. It passes 7 verification tests (step, magnitude and phase response, bit-for-bit nominal identity, match with MuJoCo's own `filterexact`, no added delay).
+- **The test:** the six frozen policies were evaluated zero-shot at 13 bandwidths, from ideal down to 2 Hz, in 5,650 episodes.
+
+![Survival and speed vs actuator bandwidth for the six frozen policies](docs/phase2/figures/p2_degradation_curves.png)
+
+**Findings:**
+- **Every policy fails between about 20 and 6 Hz.** The 50%-survival bandwidth is 7–17 Hz depending on the policy, and varies more between training seeds than between evaluation seeds.
+- **Falls are mostly mid-walk.**
+- **The best-supported precursor is saturation.** Commands pin at their limits over the ~1.5 s before a fall, faster than the lagged motors can follow. Command "jitter" did not predict who falls.
+
+[Phase 2 report (PDF)](docs/phase2/report/Phase2_Report.pdf) · [Phase 2 folder](docs/phase2/)
+
 ## Documentation
 
 | Material | Where to find it |
 |---|---|
 | Phase 0 mathematics | [SAC study guide (PDF)](docs/phase0/Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) · [Study progress](docs/phase0/STUDY_PROGRESS.md) |
 | Phase 1 technical report | [PDF](docs/phase1/report/Phase1_Report.pdf) · [Markdown](docs/phase1/report/Phase1_Report.md) |
+| Phase 2 report (Stages 2A–2C) | [PDF](docs/phase2/report/Phase2_Report.pdf) · [Markdown](docs/phase2/report/Phase2_Report.md) · [Raw data index](docs/phase2/raw_data/README.md) |
 | Visuals and videos | [Phase 1 gallery](docs/phase1/Visuals.md) · [Videos](docs/phase1/videos/) · [All figures](docs/phase1/figures/) |
 | Raw data (every run's settings, training logs, evaluations; Excel-ready summaries) | [Raw data index](docs/phase1/raw_data/README.md) · [Results](results/) · [Runs](runs/) |
 | Experiment log (every experiment, command and failure analysis, dated, append-only) | [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) |

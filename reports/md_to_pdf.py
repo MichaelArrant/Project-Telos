@@ -113,14 +113,17 @@ def build(md_path, pdf_path):
         para.append(ln.strip()); i += 1
     flush()
 
+    m = re.search(r"Phase (\d+)", lines[0]) if lines else None
+    doc_title = f"Project Telos: Phase {m.group(1)} report" if m else "Project Telos report"
+
     def footer(c, d):
         c.saveState(); c.setFont("Helvetica", 7.5); c.setFillColor(colors.HexColor(TXT2))
-        c.drawString(0.65 * inch, 0.45 * inch, "Project Telos: Phase 1 report")
+        c.drawString(0.65 * inch, 0.45 * inch, doc_title)
         c.drawRightString(letter[0] - 0.65 * inch, 0.45 * inch, f"{d.page}")
         c.restoreState()
 
     SimpleDocTemplate(str(pdf_path), pagesize=letter, leftMargin=0.65 * inch, rightMargin=0.65 * inch,
-                      topMargin=0.6 * inch, bottomMargin=0.7 * inch, title="Project Telos: Phase 1 report").build(
+                      topMargin=0.6 * inch, bottomMargin=0.7 * inch, title=doc_title).build(
         story, onFirstPage=footer, onLaterPages=footer)
     print("wrote", pdf_path)
 

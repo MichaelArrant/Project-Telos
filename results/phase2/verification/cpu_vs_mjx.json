@@ -1,0 +1,70 @@
+{
+ "rows": {
+  "nominal": {
+   "cpu_survival": 1.0,
+   "mjx_survival": 1.0,
+   "cpu_speed": 1.1960896850404652,
+   "mjx_speed": 1.1882963790893555,
+   "same_outcome_per_seed": 1.0,
+   "pass": true
+  },
+  "20": {
+   "cpu_survival": 0.96,
+   "mjx_survival": 0.96,
+   "cpu_speed": 1.1207730670621803,
+   "mjx_speed": 1.1125795209279823,
+   "same_outcome_per_seed": 0.92,
+   "pass": true
+  },
+  "15": {
+   "cpu_survival": 0.8,
+   "mjx_survival": 0.94,
+   "cpu_speed": 1.0960596694571663,
+   "mjx_speed": 1.1112131558166638,
+   "same_outcome_per_seed": 0.74,
+   "pass": false
+  },
+  "12": {
+   "cpu_survival": 0.64,
+   "mjx_survival": 0.68,
+   "cpu_speed": 1.0707430805364533,
+   "mjx_speed": 1.0955129693996597,
+   "same_outcome_per_seed": 0.64,
+   "pass": true
+  },
+  "10": {
+   "cpu_survival": 0.4,
+   "mjx_survival": 0.24,
+   "cpu_speed": 0.9969801402782251,
+   "mjx_speed": 1.0077016877527947,
+   "same_outcome_per_seed": 0.48,
+   "pass": false
+  },
+  "8": {
+   "cpu_survival": 0.02,
+   "mjx_survival": 0.1,
+   "cpu_speed": 0.8330973331672387,
+   "mjx_speed": 0.9087023276067935,
+   "same_outcome_per_seed": 0.92,
+   "pass": false
+  },
+  "6": {
+   "cpu_survival": 0.0,
+   "mjx_survival": 0.0,
+   "cpu_speed": 0.6982440016774221,
+   "mjx_speed": 0.7357909713337477,
+   "same_outcome_per_seed": 1.0,
+   "pass": true
+  }
+ },
+ "pass": false,
+ "f_c50_common_cutoffs": {
+  "cpu": [
+   10.789273091987988
+  ],
+  "mjx": [
+   11.137530801638206
+  ]
+ },
+ "cpu_check_reproduces_sweep": true
+}

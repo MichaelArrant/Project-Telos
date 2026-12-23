@@ -1,0 +1,7 @@
+=== fc 12 Tue Dec 22 23:22:04 CST 2026
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8, 'fc': 12.0}]: survival 68%  return 5219.0 +/- 1416.6  length 870  x_dist 14.44 m  speed 1.10 m/s  (369s)
+=== fc 8 Tue Dec 22 23:28:17 CST 2026
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8, 'fc': 8.0}]: survival 10%  return 2615.2 +/- 1658.3  length 452  x_dist 6.45 m  speed 0.91 m/s  (371s)
+=== fc 15 Tue Dec 22 23:34:34 CST 2026
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8, 'fc': 15.0}]: survival 94%  return 5842.6 +/- 801.3  length 970  x_dist 16.21 m  speed 1.11 m/s  (370s)
+DONE wall 1125 s

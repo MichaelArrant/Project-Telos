@@ -1,0 +1,37 @@
+1750 episodes on 4 workers
+ours_s0  fc    20 surv 100% speed  1.12
+ours_s0  fc    15 surv  94% speed  1.11
+ours_s0  fc    12 surv  64% speed  1.08
+ours_s0  fc    10 surv  52% speed  1.01
+ours_s0  fc     8 surv   4% speed  0.86
+ours_s1  fc    15 surv  86% speed  0.71
+ours_s1  fc    12 surv  94% speed  0.71
+ours_s1  fc    10 surv  70% speed  0.67
+ours_s1  fc     8 surv  22% speed  0.61
+ours_s1  fc     6 surv   2% speed  0.52
+ours_s2  fc   inf surv  96% speed  1.19
+ours_s2  fc    40 surv  86% speed  1.17
+ours_s2  fc    30 surv  80% speed  1.15
+ours_s2  fc    20 surv  74% speed  1.12
+ours_s2  fc    15 surv  36% speed  1.01
+ours_s2  fc    12 surv  24% speed  0.96
+ours_s2  fc    10 surv   6% speed  0.90
+sb3_s0   fc    30 surv  92% speed  0.99
+sb3_s0   fc    20 surv  84% speed  0.90
+sb3_s0   fc    15 surv  82% speed  0.88
+sb3_s0   fc    12 surv  72% speed  0.88
+sb3_s0   fc    10 surv  54% speed  0.79
+sb3_s0   fc     8 surv  14% speed  0.74
+sb3_s0   fc     6 surv   4% speed  0.74
+sb3_s1   fc    12 surv  94% speed  1.41
+sb3_s1   fc    10 surv  90% speed  1.39
+sb3_s1   fc     8 surv  70% speed  1.28
+sb3_s1   fc     6 surv  18% speed  1.10
+sb3_s1   fc     5 surv   4% speed  0.98
+base_s0  fc   inf surv  46% speed  0.93
+base_s0  fc    40 surv  90% speed  1.07
+base_s0  fc    30 surv  88% speed  1.09
+base_s0  fc    20 surv  80% speed  1.10
+base_s0  fc    15 surv  26% speed  0.98
+base_s0  fc    12 surv   2% speed  0.87
+wrote results\phase2\sweep\sweep_extra.json  wall 206 s

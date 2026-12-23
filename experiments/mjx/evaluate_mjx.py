@@ -137,10 +137,11 @@ def main():
                    help="Gymnasium reset seeds for start states (held-out validation: 5000-5049, see D003)")
     p.add_argument("--integrator", default="rk4", choices=["rk4", "euler"])
     p.add_argument("--iterations", type=int, default=4)
+    p.add_argument("--fc", type=float, default=None, help="Phase 2 actuator bandwidth (Hz); omit for nominal")
     p.add_argument("--out")
     a = p.parse_args()
 
-    env = TelosHumanoidV5(integrator=a.integrator, iterations=a.iterations, ls_iterations=2 * a.iterations)
+    env = TelosHumanoidV5(integrator=a.integrator, iterations=a.iterations, ls_iterations=2 * a.iterations, fc=a.fc)
     if a.jax_actor:
         act_fn, policy = jax_actor_policy(a.jax_actor), {"type": "telos_jax_sac", "file": a.jax_actor}
     elif a.sb3_npz:
