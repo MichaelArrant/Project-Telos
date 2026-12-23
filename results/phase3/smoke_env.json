@@ -1,0 +1,11 @@
+{
+ "fc_min": 3.0280508995056152,
+ "fc_max": 29.663177490234375,
+ "fc_median": 8.629404067993164,
+ "distinct": 64,
+ "episodes_reset": 64,
+ "redrawn_on_reset": true,
+ "kept_without_reset": true,
+ "finite": true,
+ "wall_s": 327.6
+}

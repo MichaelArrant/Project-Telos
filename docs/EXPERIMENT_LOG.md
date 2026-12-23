@@ -1430,3 +1430,29 @@ Follow-up cells were run at 12, 8 and 15 Hz (`run_p2a_mjx_followup.sh`). Referen
   - The CPU sweep stays primary.
   - Near-threshold per-cell results in Phase 3 will be evaluated on the CPU.
   - The criterion is recorded as failed, not relaxed. It was too strict for transition cells at n = 50.
+
+## 2026-12-23 00:50 — E034: D013, continuous work; CPU/MJX mismatch and noise floor
+
+**D013** (Michael, via the project chat, 2026-12-23): do not idle waiting for review. Finish Phase 2 thoroughly, run the experiments deferred by D012 condition 10, and continue into Phase 3. Ask only before a 24–48 h run or a change to the core question.
+
+**Mismatch follow-up.**
+- MJX on seeds 3050–3099 at 15, 10 and 8 Hz (`run_p2a_mjx_extra.sh`). 100-seed survival, CPU vs MJX: 87/94, 46/31, 3/8.
+- Noise floor (`noise_floor.py`): a 1e-8 nudge of the initial qpos/qvel flips 15%, 52% and 4% of outcomes at 15, 10 and 8 Hz.
+- **Odd result:** the first nudged run at 10 Hz gave 28% survival against 46% unperturbed, a larger net change than expected.
+  - Hypothesis: either chance, or an artifact of the unperturbed path.
+  - Test (`noise_floor_replicas.py`): five independent nudges gave 33, 30, 31, 36 and 29%. So the unperturbed 46% is the high draw, and MJX's 31% is inside the CPU's own spread.
+- **Consequence:** near the threshold, a single deterministic run carries about ±10 points of numerical luck. Phase 3 comparisons must be large relative to this. The ±5-point criterion stays recorded as failed.
+
+## 2026-12-23 00:50 — E035: deferred delay and joint-group sweeps
+
+`experiments/phase2/extensions.py`: 4,800 episodes, 6 frozen policies, seeds 3000–3049, CPU, 485 s. With no delay and no filter it reproduces the nominal rollout exactly (checked).
+- **Pure delay:** the five fixed-setup policies hold 66–100% at 9 ms and 8–84% at 15 ms, and all fail at 30 ms or more.
+- **One group slowed to 6 Hz:** hips 0–6% survival, abdomen 4–94%, knees 2–96%, arms 70–100%. The hips are the critical group.
+
+## 2026-12-23 00:50 — E036: Phase 2 due-diligence checks
+
+`experiments/phase2/edge_cases.py`, results in `results/phase2/edge_cases/edge_cases.json`.
+- **E1 reset:** a reused environment equals a fresh one, and the first substep starts from a = 0.
+- **E2 warm start:** survival changes by −6 to +4 points across 8 cells.
+- **E3 seed halves** (35 cells): mean absolute difference 6 points, largest 30 points (ours s2, 15 Hz).
+- **E4 saturation threshold** (90, 95, 99%): the levels change, the ordering of policies does not.

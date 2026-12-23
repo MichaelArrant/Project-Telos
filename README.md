@@ -22,8 +22,8 @@ How do non-ideal actuator dynamics affect the stability of reinforcement-learnin
 |---|---|---|---|
 | **Phase 0** | Mathematics study: SAC theory, control theory, actuator dynamics | In progress (separate study) | [docs/phase0](docs/phase0/) |
 | **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
-| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Stages 2A–2C complete**, in review | [docs/phase2](docs/phase2/) |
-| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | Planned | [docs/phase3](docs/phase3/) |
+| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Complete** | [docs/phase2](docs/phase2/) |
+| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **In progress** | [docs/phase3](docs/phase3/) |
 | **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Planned | [docs/phase4](docs/phase4/) |
 
 ## Phase 1: SAC walking baseline
@@ -65,6 +65,8 @@ The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown versi
 **Findings:**
 - **Every policy fails between about 20 and 6 Hz.** The 50%-survival bandwidth is 7–17 Hz depending on the policy, and varies more between training seeds than between evaluation seeds.
 - **Falls are mostly mid-walk.**
+- **The hips matter most.** Slowing only the hip motors reproduces most of the failure; the arms hardly matter.
+- **Pure delay** breaks walking at about 9–15 ms.
 - **The best-supported precursor is saturation.** Commands pin at their limits over the ~1.5 s before a fall, faster than the lagged motors can follow. Command "jitter" did not predict who falls.
 
 [Phase 2 report (PDF)](docs/phase2/report/Phase2_Report.pdf) · [Phase 2 folder](docs/phase2/)

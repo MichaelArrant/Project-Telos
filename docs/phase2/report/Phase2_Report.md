@@ -22,9 +22,9 @@ Michael Arrant · Project Telos · December 22, 2026 · Scope: D012 (frozen poli
   - High-frequency "jitter" in the commands did **not** separate fallers from survivors, and did not predict f_c50 (ρ = 0.20).
   - All of this is correlational evidence for possible mechanisms, not proof.
 
-**One check failed:** CPU and GPU (MJX) agree on the threshold (10.8 vs 11.1 Hz for the reference policy), but not cell by cell near it. 3 of 7 cells missed the preset ±5-point criterion, in both directions. The CPU sweep is the primary result (section 3).
+**One check failed:** CPU and GPU (MJX) agree on the threshold (10.8 vs 11.1 Hz for the reference policy), but 3 of 7 cells near it missed the preset ±5-point criterion, in both directions. A follow-up shows that outcomes there change just as much on the CPU alone from a 1e-8 nudge of the start state (section 3).
 
-**Status:** Stages 2A–2C are complete under D012's conditions. No policy was trained. Stage 2D (training under the filter) is Phase 3.
+**Status:** Stages 2A–2C are complete under D012's conditions, and the deferred delay and joint-group sweeps were run afterwards (sections 6–7). No policy was trained in Phase 2. Stage 2D (training under the filter) is Phase 3.
 
 ## 2. Setup
 
@@ -73,20 +73,22 @@ Humanoid-v5 has no ankle actuators. The joint groups used here are abdomen (3), 
 | CPU vs MJX, reference policy, 50 seeds, 7 cutoffs (criterion: survival ±5 points, speed ±0.05 m/s per cell) | **Fails in 3 of 7 cells.** Matches at ∞, 20, 12 and 6 Hz. Misses at 15 Hz (80% CPU vs 94% MJX), 10 Hz (40% vs 24%) and 8 Hz (2% vs 10%), with no consistent direction. f_c50 agrees: 10.8 Hz CPU vs 11.1 Hz MJX. See below |
 
 **CPU vs MJX failure analysis.**
-- **Symptom.** In the steep part of the curve, survival on the same 50 start states differs by up to 16 points. Per-seed outcomes agree in only 48–74% of episodes there, against 92–100% elsewhere.
-- **Hypotheses:**
-  1. a filter bug in one simulator;
-  2. a systematic shift in robustness between the simulators;
-  3. near-threshold episodes are chaotic, and small solver differences (MuJoCo PGS with 50 iterations vs MJX Newton with 4) flip individual outcomes.
-- **Evidence:**
-  - The MJX filter state matches the closed form to 1.5e-8, and the nominal cells match. That rules out (1).
-  - The misses go both ways (MJX higher at 15 and 8 Hz, lower at 10 Hz), and f_c50 differs by only 0.35 Hz, inside the CPU's own interval [9.8, 11.1]. That argues against (2).
-  - At 10 Hz the 26 discordant seeds split 17 to 9, which a sign test cannot distinguish from chance (p ≈ 0.17).
-- **Conclusion:** (3). The two simulators agree on the threshold but not cell by cell inside the transition.
-- **Consequence:**
-  - The CPU sweep stays the primary result.
-  - MJX is fit for threshold-level work, which matters for training in Phase 3, but per-cell survival near the threshold should be evaluated on the CPU.
-  - The preset criterion was too strict for transition cells at n = 50. It is recorded as failed, not relaxed.
+- **Symptom.** In the steep part of the curve, 3 of 7 cells differ by more than 5 points on 50 seeds, and per-seed outcomes agree in only 48–74% of episodes there.
+- **Hypotheses:** (1) a filter bug; (2) a systematic robustness difference between the simulators; (3) near-threshold outcomes are chaotic, so any tiny numerical difference flips them.
+- **Follow-up.** The three failing cells were extended to 100 seeds in MJX, and compared with 100 CPU seeds:
+
+| Cutoff | CPU, 100 seeds | MJX, 100 seeds |
+|---|---|---|
+| 15 Hz | 87% | 94% |
+| 10 Hz | 46% | 31% |
+| 8 Hz | 3% | 8% |
+
+- **Noise-floor test.** On the CPU alone, at 10 Hz and the same 100 start states, adding a 1e-8 nudge to the initial state gave 29%, 30%, 31%, 33% and 36% survival in five repeats, against 46% without the nudge. The MJX value of 31% sits inside that spread. The unperturbed CPU run was a high draw.
+- **Conclusion:** mostly (3). The MJX unit check and the matching nominal cells rule out (1). No consistent direction is seen (MJX higher at 15 and 8 Hz, lower at 10 Hz), so there is no evidence for (2), though small differences of a few points cannot be excluded.
+- **Consequences:**
+  - The CPU sweep stays the primary result, but its single-run values near the threshold carry about ±10 points of numerical luck on top of seed sampling. The reported f_c50 intervals cover seed sampling only. For ours s0 the 10 Hz cell was on the high side, so its f_c50 of 10.4 Hz may be slightly optimistic.
+  - Phase 3 comparisons must be large compared with this noise, or use repeated runs.
+  - The preset ±5-point criterion was tighter than the noise floor allows. It is recorded as failed, not relaxed.
 
 **Sampling rates.** Physics runs at 333 Hz (Nyquist 167 Hz). The policy updates at 66.7 Hz (Nyquist 33.3 Hz).
 - Every cutoff above 33 Hz (40 Hz) lies beyond what the policy can command anyway. There, the filter mostly smooths the 15 ms command steps.
@@ -141,7 +143,50 @@ The 33 finite-cutoff transition cells were re-run with full traces: 3,300 episod
 
 ![Fall times and the frequency-content comparison](../figures/p2_falls_times_hf.png)
 
-## 6. Limitations
+## 6. Deferred experiments: pure delay and joint groups
+
+Run after the core results were reviewed (D012 condition 10): 4,800 more episodes, dev seeds 3000–3049, CPU, same policies, no training.
+
+![Survival under pure command delay, and with one joint group slowed to 6 Hz](../figures/p2_delay_and_groups.png)
+
+**Pure delay** (the command reaches the motors late, with no filtering; steps of 3 ms):
+
+| Delay | 0–3 ms | 6 ms | 9 ms | 15 ms | 30 ms and more |
+|---|---|---|---|---|---|
+| Survival across the 5 fixed-setup policies | 92–100% | 84–100% | 66–100% | 8–84% | 0% |
+
+- The break point is about 9–15 ms of delay for most policies; SB3 s1 holds 84% at 15 ms.
+- A 10 Hz motor lags a slow input by about τ = 16 ms. So the two failure points are of the same order. That is a comparison of timescales, not a test that delay is the mechanism.
+- The Phase 1 policy without fixes again does better with a little delay (64% at 0 ms, 84% at 6 ms), as it did with mild filtering.
+
+**One joint group slowed, the others ideal** (survival at 6 Hz; policies ours s0, s1, s2, SB3 s0, s1, base s0):
+
+| Group | Motors | Survival at 6 Hz | Survival at 10 Hz |
+|---|---|---|---|
+| hips | 6 | 0, 6, 0, 0, 0, 0% | 8, 62, 0, 14, 0, 0% |
+| abdomen | 3 | 16, 32, 62, 94, 92, 4% | 78, 66, 84, 86, 96, 30% |
+| knees | 2 | 74, 96, 88, 34, 94, 2% | 94, 98, 96, 58, 96, 22% |
+| arms | 6 | 98, 100, 100, 100, 100, 70% | 100, 100, 96, 98, 100, 74% |
+
+- **The hips are the critical group.** Slowing only the hips reproduces almost the whole failure.
+- Arms hardly matter, except for the policy without fixes.
+- The groups differ in size, so this is not a per-motor ranking. It does not say how the joints interact when slowed together.
+- This changes the reading of Section 5: its "hips and arms rise before falls" pattern is about tracking error. The arm part does not translate into importance.
+
+## 7. Due-diligence checks
+
+| Check | Result |
+|---|---|
+| Reset: filter state must not carry over between episodes | A reused environment and a fresh one give identical episodes (same survival, length and speed). The first substep starts from a = 0. MJX auto-reset replaces the whole carried state, including the filter state |
+| Warm start (activation = first command) vs a = 0, ours s0 and SB3 s0 at 15, 10, 8, 6 Hz, 50 seeds | Survival changes by −6 to +4 points. Individual outcomes change in up to 56% of seeds (the near-threshold noise). Startup choice does not drive the results |
+| Seed sensitivity: first 50 vs second 50 seeds in the 35 transition cells | Mean difference 6 points, 3 cells above 14 points, largest 30 points (ours s2 at 15 Hz). Single 50-seed cells near the drop should not be read to better than about ±15 points; thresholds with 100 seeds and bootstrap intervals are the reliable quantity |
+| Saturation threshold 90%, 95%, 99% of full scale | The level changes a lot (ours s0 nominal: 48%, 20%, 0%), the ordering does not: the policy without fixes is the most saturated at every threshold, and realized activation saturates less than the command under filtering |
+| Trace artifacts | Each command is held 15 ms and the filter runs at 3 ms. Cost of transport and tracking measures are sampled at the policy rate or substep rate as listed in the raw-data index; frequency-content figures of short (fallen) episodes have coarser resolution than of full ones, so the fall comparison uses matched 2 s windows |
+| CPU vs MJX | See section 3 and the noise-floor test below |
+
+**Noise floor near the threshold.** Running the CPU twice on the same 100 start states, once with a 1e-8 nudge, flipped 15% of outcomes at 15 Hz, 52% at 10 Hz and 4% at 8 Hz. So an individual episode near the threshold is close to a coin toss, and only rates over many episodes are meaningful (section 3).
+
+## 8. Limitations
 
 - **Zero-shot only.** These are policies trained with ideal actuators. Whether slow actuators can be learned is a Phase 3 question. Failure here says nothing about physical feasibility.
 - **Activation starts at 0.** Every episode begins with the actuators at rest. Startup falls are rare (9%), so this choice does not drive the results.
@@ -150,7 +195,7 @@ The 33 finite-cutoff transition cells were re-run with full traces: 3,300 episod
 - **Correlation, not causation.** The mechanism findings show association. A causal test would need interventions, for example retraining with saturation penalties, which is Phase 3 material.
 - **The 30–40 Hz cells sit at or beyond the policy Nyquist frequency (33.3 Hz).** There the filter mainly smooths command steps. The −3 dB point at 40 Hz is 8% below fc, because the force is averaged over each 3 ms step.
 
-## 7. Compute
+## 9. Compute
 
 | Job | Device | Wall time |
 |---|---|---|
@@ -164,7 +209,7 @@ The 33 finite-cutoff transition cells were re-run with full traces: 3,300 episod
 
 No training was run. GPU use was limited to the MJX cross-check.
 
-## 8. Where everything is
+## 10. Where everything is
 
 - **Plan:** `docs/phase2/PLAN_v1_draft.md` (draft) and `PLAN_v2_approved.md` (D012 conditions); `STAGE2B_PROTOCOL.md` (fixed before the sweep).
 - **Code:** `experiments/phase2/actuator.py`, `verify_actuator.py`, `timing_vs_fine_reference.py`, `mjx_filter_unit.py`, `compare_cpu_mjx.py`, `sweep.py`, `analyze_sweep.py`, `fall_analysis.py`, `phase2_media.py`; MJX filter in `experiments/mjx/telos_humanoid_mjx.py` (`fc=`) and `evaluate_mjx.py --fc`.
@@ -172,10 +217,10 @@ No training was run. GPU use was limited to the MJX cross-check.
 - **Figures and videos:** `docs/phase2/figures/`, `docs/phase2/videos/` (`ladder_ref_policy_seed3000.mp4`, `same_10hz_success_vs_failure.mp4`), `docs/phase2/media_manifest.json`.
 - **Log:** EXPERIMENT_LOG entries E031 (2A), E032 (2B) and E033 (2C); COMPUTE_LOG rows.
 
-## 9. What this means for Phase 3
+## 11. What this means for Phase 3
 
 1. **A clear target band.** The frozen policies lose walking between about 20 and 6 Hz, so the bandwidth distribution for training should cover roughly 4–30 Hz. Held-out conditions can come from inside and outside that band (for example 5 and 25 Hz) with untouched seeds.
 2. **Saturation is the best-supported warning sign.** Phase 3 should log saturation and tracking error during training. A robust policy would be expected to keep both near survivor levels at low bandwidth.
 3. **Training-seed spread is large.** Phase 3 comparisons need at least 3 training seeds per condition, with evaluation-seed and training-seed uncertainty reported separately, as done here.
 4. **Stage 2D moves to Phase 3:** training with a fixed filter in the loop, as a reference for what can be learned at a given bandwidth.
-5. **Deferred, pending review:** the pure-delay and joint-group sweeps (D012 condition 10). The tracking-error pattern (hips and arms) suggests that the joint-group study would be informative.
+5. **Hips first.** The joint-group sweep shows the hips dominate. A Phase 3 study could ask whether training needs slow hips only.

@@ -15,6 +15,9 @@ Everything below is in git. Phase 2 produced no checkpoints, because no training
 | `results/phase2/falls/fall_analysis.json` | 2C: fall times, fallers vs survivors per cell, fall-aligned curves, across-policy correlations | `fall_analysis.py` |
 | `docs/phase2/media_manifest.json` | Seeds and outcomes of every video and still | `phase2_media.py` |
 | `docs/phase2/raw_data/*.csv` | Excel-ready tables (below) | `export_csv.py` |
+| `results/phase2/verification/mjx/*_extra.json`, `noise_floor.json`, `noise_floor_replicas_10hz.json` | E034: 100-seed MJX cells and the CPU noise floor | `run_p2a_mjx_extra.sh`, `noise_floor.py`, `noise_floor_replicas.py` |
+| `results/phase2/extensions/extensions.json` | E035: delay and joint-group sweeps, per episode | `extensions.py`, `plot_extensions.py` |
+| `results/phase2/edge_cases/edge_cases.json` | E036: due-diligence checks | `edge_cases.py` |
 
 **CSV tables:**
 - `degradation_by_cell.csv`: one row per policy × cutoff.

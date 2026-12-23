@@ -77,3 +77,7 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-22 | E031 | Phase 2A MJX filter unit check + CPU vs MJX (7 cells × 50 seeds, reference policy) | RTX 2080 SUPER (WSL, MJX), one job at a time | 0.35M | 1662 s + 1125 s = 0.78 h | n/a | `runs/logs/p2a_mjx_*.log` |
 | 2026-12-22 | E032 | Phase 2B sweep: 6 policies × 13 cutoffs × 50 seeds, then 35 cells × 50 seeds | CPU, 4 workers | ~4.4M | 346 s + 206 s | n/a | `results/phase2/sweep/*.json` wall_s |
 | 2026-12-22 | E033 | Phase 2C traced re-runs of 3,300 episodes + analysis; media | CPU, 4 workers | ~2.6M | 376 s + ~1 min | n/a | `results/phase2/falls/fall_analysis.json` wall_s |
+| 2026-12-23 | E034 | CPU vs MJX 100-seed follow-up (3 cells × 50 seeds) | RTX 2080 SUPER (WSL, MJX) | ~0.1M | ~16 min | n/a | `runs/logs/p2a_mjx_extra.log` |
+| 2026-12-23 | E034 | Noise floor (600 episodes) + 10 Hz replicas (600 episodes) | CPU, 4 workers | ~0.8M | ~4 min | n/a | `results/phase2/verification/noise_floor*.json` |
+| 2026-12-23 | E035 | Delay + joint-group sweeps (4,800 episodes) | CPU, 4 workers | ~3M | 485 s | n/a | `results/phase2/extensions/extensions.json` |
+| 2026-12-23 | E036 | Due-diligence checks (warm start, saturation thresholds, seed halves, reset) | CPU, 3 workers | ~0.6M | ~4 min | n/a | `results/phase2/edge_cases/edge_cases.json` |

@@ -1,6 +1,6 @@
 # Phase 3: Robust learning
 
-**Status:** planned.
+**Status:** in progress. Plan and acceptance criteria: [PLAN.md](PLAN.md).
 
 **Goal (outline objective O3):** use evidence from Phases 1–2 to select a robust training strategy, initially dynamics randomization over actuator bandwidth, and train SAC under the modeled constraints.
 

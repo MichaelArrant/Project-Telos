@@ -1,0 +1,12 @@
+E1 {'reused_env_equals_fresh': True, 'reused': (True, 1000, 1.0376004824819287), 'fresh': (True, 1000, 1.0376004824819287), 'first_substep_from_zero': True}
+E2 ours_s0 15.0 {'cold': 0.8, 'warm': 0.84, 'seeds_changed': 14}
+E2 ours_s0 10.0 {'cold': 0.4, 'warm': 0.4, 'seeds_changed': 28}
+E2 ours_s0 8.0 {'cold': 0.02, 'warm': 0.04, 'seeds_changed': 3}
+E2 ours_s0 6.0 {'cold': 0.0, 'warm': 0.0, 'seeds_changed': 0}
+E2 sb3_s0 15.0 {'cold': 0.8, 'warm': 0.74, 'seeds_changed': 21}
+E2 sb3_s0 10.0 {'cold': 0.6, 'warm': 0.54, 'seeds_changed': 23}
+E2 sb3_s0 8.0 {'cold': 0.2, 'warm': 0.16, 'seeds_changed': 18}
+E2 sb3_s0 6.0 {'cold': 0.0, 'warm': 0.04, 'seeds_changed': 2}
+E4 done
+E3 {'n_cells': 35, 'max_abs_diff': 0.30000000000000004, 'mean_abs_diff': 0.06114285714285713, 'n_over_14pts': 3}
+wrote C:\Users\Michael\Project-Telos\results\phase2\edge_cases\edge_cases.json

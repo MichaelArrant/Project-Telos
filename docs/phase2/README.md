@@ -1,6 +1,6 @@
 # Phase 2: Actuator dynamics
 
-**Status:** Stages 2A–2C complete (D012: frozen policies, original reward, no training), awaiting Michael's review. Stage 2D (training under the filter) is part of Phase 3.
+**Status:** Complete. Stages 2A–2C (D012: frozen policies, original reward, no training), then the deferred delay and joint-group sweeps and due-diligence checks. Training under the filter (former Stage 2D) is in [Phase 3](../phase3/).
 
 Start with the [report](report/Phase2_Report.pdf) ([Markdown](report/Phase2_Report.md)).
 

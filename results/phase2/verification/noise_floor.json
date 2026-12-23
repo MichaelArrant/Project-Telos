@@ -1,0 +1,29 @@
+{
+ "policy": "ours_s0",
+ "perturbation_std": 1e-08,
+ "per_fc": {
+  "15": {
+   "survival_exact": 0.87,
+   "survival_perturbed": 0.92,
+   "flipped_seeds": 15,
+   "n": 100,
+   "flip_rate": 0.15
+  },
+  "10": {
+   "survival_exact": 0.46,
+   "survival_perturbed": 0.28,
+   "flipped_seeds": 52,
+   "n": 100,
+   "flip_rate": 0.52
+  },
+  "8": {
+   "survival_exact": 0.03,
+   "survival_perturbed": 0.01,
+   "flipped_seeds": 4,
+   "n": 100,
+   "flip_rate": 0.04
+  }
+ },
+ "total_flips": 71,
+ "note": "Compare the flip rate with the CPU-vs-MJX per-seed disagreement (52%, 26%, 8% at 15, 10, 8 Hz on seeds 3000-3049)."
+}

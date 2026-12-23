@@ -46,12 +46,12 @@ class MJXHumanoid:
     obs_dim, act_dim, max_steps = 348, 17, 1000
     action_scale = 0.4
 
-    def __init__(self, **env_kwargs):
+    def __init__(self, fc=None, fc_range=None, **env_kwargs):
         import sys
         from pathlib import Path
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "experiments" / "mjx"))
         from telos_humanoid_mjx import TelosHumanoidV5
-        self.env = TelosHumanoidV5(**env_kwargs)
+        self.env = TelosHumanoidV5(fc=fc, fc_range=fc_range, **env_kwargs)
 
     def reset(self, key):
         st = self.env.reset(key)

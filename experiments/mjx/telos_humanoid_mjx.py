@@ -56,7 +56,7 @@ class TelosHumanoidV5(Env):
     def __init__(self, xml=None, integrator="rk4", iterations=4, ls_iterations=8,
                  forward_reward_weight=1.25, ctrl_cost_weight=0.1, contact_cost_weight=5e-7,
                  contact_cost_max=10.0, healthy_reward=5.0, healthy_z_range=(1.0, 2.0),
-                 reset_noise_scale=1e-2, terminate_when_unhealthy=True, fc=None):
+                 reset_noise_scale=1e-2, terminate_when_unhealthy=True, fc=None, fc_range=None):
         self.mj_model = load_mj_model(xml, integrator, iterations, ls_iterations)
         self.sys = mjx.put_model(self.mj_model)
         self._init_q = jnp.array(self.mj_model.qpos0)
@@ -69,12 +69,14 @@ class TelosHumanoidV5(Env):
         self.noise, self.terminate = reset_noise_scale, terminate_when_unhealthy
         self.config = dict(integrator=integrator, iterations=iterations, ls_iterations=ls_iterations)
         self.fc = None if (fc is None or not math.isfinite(fc)) else float(fc)
+        # Phase 3 (D013): fc_range=(lo, hi) draws a bandwidth log-uniformly per episode at reset (dynamics
+        # randomization). alpha and g are carried per episode in state.info, so both fixed and random use one path.
+        self.fc_range = None if fc_range is None else (float(fc_range[0]), float(fc_range[1]))
+        self._h = float(self.mj_model.opt.timestep)
         if self.fc is not None:
-            h = float(self.mj_model.opt.timestep)
-            tau = 1.0 / (2.0 * math.pi * self.fc)
-            self._alpha = 1.0 - math.exp(-h / tau)
-            self._g = (tau / h) * (1.0 - math.exp(-h / tau))
             self.config["fc"] = self.fc
+        if self.fc_range is not None:
+            self.config["fc_range"] = list(self.fc_range)
 
     # --- helpers -----------------------------------------------------------
     def _mass_center_xy(self, d):
@@ -106,14 +108,25 @@ class TelosHumanoidV5(Env):
         d = mjx.forward(self.sys, d)
         obs = self._obs(d, self._cfrc_ext(d))
         zero = jnp.zeros(())
-        info = {} if self.fc is None else {"act": jnp.zeros(self._nu)}
+        if self.fc is None and self.fc_range is None:
+            info = {}
+        else:
+            if self.fc_range is not None:
+                lo, hi = self.fc_range
+                fc = jnp.exp(jnp.log(lo) + (jnp.log(hi) - jnp.log(lo)) * jax.random.uniform(jax.random.fold_in(rng, 7)))
+            else:
+                fc = jnp.asarray(self.fc)
+            tau = 1.0 / (2.0 * jnp.pi * fc)
+            h = self._h
+            info = {"act": jnp.zeros(self._nu), "alpha": 1.0 - jnp.exp(-h / tau),
+                    "g": (tau / h) * (1.0 - jnp.exp(-h / tau)), "fc": fc}
         return State(d, obs, zero, zero, self._metrics(x_position=qpos[0]), info)
 
     def step(self, state, action):
         d0 = state.pipeline_state
         xy0 = self._mass_center_xy(d0)
         info = state.info
-        if self.fc is None:
+        if self.fc is None and self.fc_range is None:
             d = d0.replace(ctrl=action)
 
             def body(d, _):
@@ -121,7 +134,7 @@ class TelosHumanoidV5(Env):
 
             d, _ = jax.lax.scan(body, d, None, length=FRAME_SKIP)
         else:
-            al, g = self._alpha, self._g
+            al, g = info["alpha"], info["g"]
 
             def body(carry, _):
                 d, a = carry
