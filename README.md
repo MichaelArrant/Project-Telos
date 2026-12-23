@@ -78,6 +78,7 @@ The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown versi
 | Phase 0 mathematics | [SAC study guide (PDF)](docs/phase0/Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) · [Study progress](docs/phase0/STUDY_PROGRESS.md) |
 | Phase 1 technical report | [PDF](docs/phase1/report/Phase1_Report.pdf) · [Markdown](docs/phase1/report/Phase1_Report.md) |
 | Phase 2 report (Stages 2A–2C) | [PDF](docs/phase2/report/Phase2_Report.pdf) · [Markdown](docs/phase2/report/Phase2_Report.md) · [Raw data index](docs/phase2/raw_data/README.md) |
+| Compute time, every job | [Summary](docs/COMPUTE_SUMMARY.md) · [Ledger](docs/COMPUTE_LOG.md) · [Per-job CSV](docs/compute_runs.csv) |
 | Visuals and videos | [Phase 1 gallery](docs/phase1/Visuals.md) · [Videos](docs/phase1/videos/) · [All figures](docs/phase1/figures/) |
 | Raw data (every run's settings, training logs, evaluations; Excel-ready summaries) | [Raw data index](docs/phase1/raw_data/README.md) · [Results](results/) · [Runs](runs/) |
 | Experiment log (every experiment, command and failure analysis, dated, append-only) | [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) |

@@ -83,3 +83,12 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-23 | E036 | Due-diligence checks (warm start, saturation thresholds, seed halves, reset) | CPU, 3 workers | ~0.6M | ~4 min | n/a | `results/phase2/edge_cases/edge_cases.json` |
 | 2026-12-23 | E037 | Phase 3 round 1: 4 training runs × 3.008M steps | RTX 2080 SUPER (WSL, MJX) | 12.0M | 24,460 s = 6.8 h | n/a | `runs/p3*/run_summary.json` |
 | 2026-12-23 | E037 | Phase 3 evaluation sweeps + baseline on seeds 4000–4099 | CPU, 3–4 workers | ~5M | ~12 min | n/a | `results/phase3/` |
+
+**Backfill, 2026-12-23** (jobs that had no row; the per-job table generated from recorded timings is `docs/COMPUTE_SUMMARY.md` and `docs/compute_runs.csv`):
+
+| date | id | job | device | env steps | wall time | eval share | source |
+|---|---|---|---|---|---|---|---|
+| 2026-12-23 | E034 | MJX filter unit check, re-run after the randomization change | cuda (WSL) | small | ~8–10 min (mostly compile) | n/a | file timestamp, `mjx_filter_unit.json` |
+| 2026-12-23 | E037 | Phase 3 randomized-env smoke test | cuda (WSL) | ~4k | 328 s | n/a | `results/phase3/smoke_env.json` |
+| 2026-12-23 | E037 | MJX ideal-motor check of the 6 Hz policy (50 episodes) | cuda (WSL) | ~8k | 407 s | n/a | `runs/logs/p3_round2.log` |
+| 2026-12-23 | E038 | Phase 3 round 2: 6 training runs, launched 11:24 | RTX 2080 SUPER (WSL, MJX) | 18M planned | running (~10 h expected) | | `runs/p3*/run_summary.json` |
