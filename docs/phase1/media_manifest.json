@@ -1,0 +1,37 @@
+{
+  "seed0_closeup": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 1.2258838206621367
+  },
+  "bandwidth_20hz": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 1.1979318283054243
+  },
+  "bandwidth_6hz": {
+    "survived": false,
+    "steps": 184,
+    "speed": 0.72327285380595
+  },
+  "Ours, seed 0 (reference)": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 1.2258838206621367
+  },
+  "Ours, seed 1": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 0.7847236086253074
+  },
+  "Ours, seed 2": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 1.1501965919498625
+  },
+  "SB3 SAC, seed 1": {
+    "survived": true,
+    "steps": 1000,
+    "speed": 1.4437333936765775
+  }
+}
