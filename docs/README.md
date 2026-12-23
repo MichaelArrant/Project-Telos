@@ -2,7 +2,7 @@
 
 | Folder or file | Contents |
 |---|---|
-| [phase0/](phase0/) | Mathematics study (in progress) |
+| [phase0/](phase0/) | Mathematics study (in progress): [SAC study guide (PDF)](phase0/Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf), [study progress](phase0/STUDY_PROGRESS.md) |
 | [phase1/](phase1/) | **SAC walking baseline (complete):** report, visuals, videos, figures, raw-data index |
 | [phase2/](phase2/), [phase3/](phase3/), [phase4/](phase4/) | Actuator dynamics, robust learning, evaluation (planned) |
 | [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) | Every experiment, command, result and failure analysis, dated and append-only |

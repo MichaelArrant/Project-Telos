@@ -59,6 +59,7 @@ The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown versi
 
 | Material | Where to find it |
 |---|---|
+| Phase 0 mathematics | [SAC study guide (PDF)](docs/phase0/Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) · [Study progress](docs/phase0/STUDY_PROGRESS.md) |
 | Phase 1 technical report | [PDF](docs/phase1/report/Phase1_Report.pdf) · [Markdown](docs/phase1/report/Phase1_Report.md) |
 | Visuals and videos | [Phase 1 gallery](docs/phase1/Visuals.md) · [Videos](docs/phase1/videos/) · [All figures](docs/phase1/figures/) |
 | Raw data (every run's settings, training logs, evaluations; Excel-ready summaries) | [Raw data index](docs/phase1/raw_data/README.md) · [Results](results/) · [Runs](runs/) |
