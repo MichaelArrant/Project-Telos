@@ -21,3 +21,6 @@ __pycache__/
 
 # raw per-step trajectories (large; kept on local disk)
 data/
+
+# third-party pretrained expert export (E009), kept local
+runs/reference/

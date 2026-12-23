@@ -1,0 +1,30 @@
+run,experiment,description,seed,num_envs,env_steps,wall_h,log_std_max,mean_reg,n_checkpoints,final_ckpt_in_git,raw_files,folder
+sac_nominal_s0,E003,"SB3 SAC, CPU, seed 0, 1M steps",0,1,1000000,3.53,,,20,local only,config.json;evals.csv;final_model.zip;progress.csv,runs/sac_nominal_s0/
+sac_nominal_s0_3m,E004,"SB3 SAC, CPU, seed 0, 3M steps (reference)",0,1,3000000,13.41,,,60,local only,config.json;evals.csv;final_actor.npz;final_model.zip;progress.csv;run_summary.json,runs/sac_nominal_s0_3m/
+sac_nominal_s1_3m,E005,"SB3 SAC, CPU, seed 1, 3M steps (reference)",1,1,3000000,13.40,,,60,local only,config.json;evals.csv;final_actor.npz;final_model.zip;progress.csv;run_summary.json,runs/sac_nominal_s1_3m/
+mjx_ppo_brax_50m_s0,E008,"Brax PPO on Brax humanoid (MJX), infrastructure test only",0,2048,50000000,0.26,,,0,local only,brax_humanoid.xml;config.json;params.pkl;progress.json;rollout_summary.json;run_summary.json;traj_seed1000.npz;traj_seed1001.npz;traj_seed1002.npz;traj_seed1003.npz;traj_seed1004.npz,runs/mjx_ppo_brax_50m_s0/
+sac_jax_pendulum_s0,E010,"JAX SAC Pendulum sanity, seed 0",0,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s0/
+sac_jax_pendulum_s1,E010,"JAX SAC Pendulum sanity, seed 1",1,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s1/
+sac_jax_pendulum_s2,E010,"JAX SAC Pendulum sanity, seed 2",2,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s2/
+sac_jax_pendulum_s0_repeat,E010,Pendulum same-seed repeat (GPU nondeterminism),0,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s0_repeat/
+sac_jax_pendulum_s0_det_a,E010,"Pendulum with deterministic GPU ops, run A",0,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s0_det_a/
+sac_jax_pendulum_s0_det_b,E010,"Pendulum with deterministic GPU ops, run B",0,1,20000,0.01,,,0,local only,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_pendulum_s0_det_b/
+failed_oom_sac_jax_hum_base_s0,E012,FAILED launch 1: GPU out of memory,0,256,3000000,,,,0,local only,config.json;evals.csv;progress.csv,runs/failed_oom_sac_jax_hum_base_s0/
+failed_donate_sac_jax_hum_base_s0,E012,FAILED launch 2: buffer donated twice,0,256,3000000,,,,0,local only,config.json;evals.csv;progress.csv,runs/failed_donate_sac_jax_hum_base_s0/
+failed_oom2_sac_jax_hum_base_s0,E012,FAILED launch 3: GPU out of memory (lax.cond copy),0,256,3000000,,,,0,local only,config.json;evals.csv;progress.csv,runs/failed_oom2_sac_jax_hum_base_s0/
+sac_jax_hum_base_s0,E013,"JAX SAC, 256 MJX envs, SB3 settings, seed 0",0,256,3008000,1.71,,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_base_s0/
+sac_jax_hum_base_s1,E013,"JAX SAC, 256 MJX envs, SB3 settings, seed 1",1,256,3008000,1.59,,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_base_s1/
+sac_jax_hum_base_s2,E013,"JAX SAC, 256 MJX envs, SB3 settings, seed 2",2,256,3008000,1.59,,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_base_s2/
+sac_jax_hum_env32_s0,E014,"32 MJX envs, seed 0, 1.5M",0,32,1504000,1.38,,,30,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_env32_s0/
+sac_jax_cpu1env_s0,E017,"JAX SAC on 1 CPU env (SB3 data regime), seed 0, 1M",0,1,1000000,1.89,2.0,,20,yes,config.json;evals.csv;progress.csv;run_summary.json,runs/sac_jax_cpu1env_s0/
+sac_jax_hum_lsmax0_s0,E019,"256 envs + std cap, seed 0",0,256,3008000,1.68,0.0,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_s0/
+sac_jax_hum_lsmax0_s1,E019,"256 envs + std cap, seed 1",1,256,3008000,1.59,0.0,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_s1/
+sac_jax_hum_lsmax0_s2,E022,"256 envs + std cap, seed 2",2,256,3008000,1.58,0.0,,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_s2/
+sac_jax_hum_env32_lsmax0_s0,E023,"32 envs + std cap, seed 0",0,32,3000000,2.70,0.0,0.0,60,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_env32_lsmax0_s0/
+sac_jax_hum_lsmax0_mreg_s0,E025,"FROZEN BASELINE: 256 envs + std cap + pre-tanh penalty, seed 0 (reference)",0,256,3008000,1.67,0.0,0.001,60,yes,config.json;evals.csv;evals_cpu.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_mreg_s0/
+failed_oom_sac_jax_hum_env32_burst256_s0,E027,FAILED first launch: GPU out of memory,0,32,1500000,,2.0,0.0,0,local only,config.json;eval_sac_jax_hum_env32_burst256_s0.txt;evals.csv;progress.csv;sac_jax_hum_env32_burst256_s0.err.txt,runs/failed_oom_sac_jax_hum_env32_burst256_s0/
+sac_jax_hum_env32_burst256_s0,E027,"32 envs, updates in bursts of 256, seed 0, 1.5M",0,32,1507840,1.24,2.0,0.0,30,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_env32_burst256_s0/
+sac_jax_hum_pilot_p2_explore_s0,P2,"Pilot: E025 + target entropy 0 + initial alpha 1e-3, 1M",0,256,1011200,0.66,0.0,0.001,20,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_pilot_p2_explore_s0/
+sac_jax_hum_pilot_p1_obsnorm_s0,P1,"Pilot: E025 + observation normalization, 1M",0,256,1011200,0.68,0.0,0.001,20,yes,config.json;evals.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_pilot_p1_obsnorm_s0/
+sac_jax_hum_lsmax0_mreg_s1,E029,"FROZEN BASELINE, seed 1",1,256,3008000,0.97,0.0,0.001,60,yes,config.json;evals.csv;evals_cpu.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_mreg_s1/
+sac_jax_hum_lsmax0_mreg_s2,E029,"FROZEN BASELINE, seed 2",2,256,3008000,0.95,0.0,0.001,60,yes,config.json;evals.csv;evals_cpu.csv;final_state.pkl;progress.csv;run_summary.json,runs/sac_jax_hum_lsmax0_mreg_s2/

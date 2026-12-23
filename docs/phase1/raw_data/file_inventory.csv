@@ -1,0 +1,1548 @@
+path,bytes,where
+runs/failed_donate_sac_jax_hum_base_s0/config.json,886,git
+runs/failed_donate_sac_jax_hum_base_s0/evals.csv,0,git
+runs/failed_donate_sac_jax_hum_base_s0/progress.csv,0,git
+runs/failed_oom2_sac_jax_hum_base_s0/config.json,886,git
+runs/failed_oom2_sac_jax_hum_base_s0/evals.csv,0,git
+runs/failed_oom2_sac_jax_hum_base_s0/progress.csv,0,git
+runs/failed_oom_sac_jax_hum_base_s0/config.json,886,git
+runs/failed_oom_sac_jax_hum_base_s0/evals.csv,0,git
+runs/failed_oom_sac_jax_hum_base_s0/progress.csv,0,git
+runs/failed_oom_sac_jax_hum_env32_burst256_s0/config.json,970,git
+runs/failed_oom_sac_jax_hum_env32_burst256_s0/eval_sac_jax_hum_env32_burst256_s0.txt,80,git
+runs/failed_oom_sac_jax_hum_env32_burst256_s0/evals.csv,0,git
+runs/failed_oom_sac_jax_hum_env32_burst256_s0/progress.csv,0,git
+runs/failed_oom_sac_jax_hum_env32_burst256_s0/sac_jax_hum_env32_burst256_s0.err.txt,2010,git
+runs/logs/e014_gpu_monitor.csv,31822,git
+runs/logs/e020_eval50.err.txt,0,git
+runs/logs/e020_eval50.out.txt,2367,git
+runs/logs/e021_mjx_heldout.txt,1346,git
+runs/logs/e025.out.txt,0,git
+runs/logs/e027.out.txt,0,git
+runs/logs/e027_relaunch.nohup.txt,0,git
+runs/logs/e028_bandwidth.txt,3495,git
+runs/logs/e028_cpu_mem.csv,8182,git
+runs/logs/e028_gpu.csv,6479,git
+runs/logs/e029.nohup.txt,0,git
+runs/logs/e030.nohup.txt,0,git
+runs/logs/e030.txt,2084,git
+runs/logs/eval_env32_s0.txt,862,git
+runs/logs/eval_sac_jax_cpu1env_s0.txt,840,git
+runs/logs/eval_sac_jax_hum_env32_burst256_s0.txt,961,git
+runs/logs/eval_sac_jax_hum_env32_lsmax0_s0.txt,957,git
+runs/logs/eval_sac_jax_hum_lsmax0_mreg_s0.txt,946,git
+runs/logs/eval_sac_jax_hum_lsmax0_mreg_s1.txt,934,git
+runs/logs/eval_sac_jax_hum_lsmax0_mreg_s2.txt,937,git
+runs/logs/eval_sac_jax_hum_lsmax0_s0.txt,882,git
+runs/logs/eval_sac_jax_hum_lsmax0_s1.txt,891,git
+runs/logs/eval_sac_jax_hum_lsmax0_s2.txt,882,git
+runs/logs/eval_sac_jax_hum_pilot_p1_obsnorm_s0.txt,532,git
+runs/logs/eval_sac_jax_hum_pilot_p2_explore_s0.txt,532,git
+runs/logs/failed_donate_sac_jax_hum_base_s0.err.txt,1605,git
+runs/logs/failed_donate_sac_jax_hum_base_s0.out.txt,99,git
+runs/logs/failed_oom2_sac_jax_hum_base_s0.err.txt,1734,git
+runs/logs/failed_oom2_sac_jax_hum_base_s0.out.txt,99,git
+runs/logs/failed_oom_sac_jax_hum_base_s0.err.txt,1995,git
+runs/logs/failed_oom_sac_jax_hum_base_s0.out.txt,99,git
+runs/logs/followup.out.txt,0,git
+runs/logs/followup_current.txt,13,git
+runs/logs/followup_gpu_monitor.csv,83432,git
+runs/logs/followup_heartbeat.log,7971,git
+runs/logs/overnight_current.txt,13,git
+runs/logs/overnight_gpu_monitor.csv,118856,git
+runs/logs/overnight_heartbeat.log,6637,git
+runs/logs/overnight_queue.out.txt,0,git
+runs/logs/pilot_p1.nohup.txt,0,git
+runs/logs/pilot_p2.nohup.txt,0,git
+runs/logs/sac_jax_cpu1env_s0.err.txt,0,git
+runs/logs/sac_jax_cpu1env_s0.out.txt,1654,git
+runs/logs/sac_jax_hum_base_s0.err.txt,0,git
+runs/logs/sac_jax_hum_base_s0.out.txt,6558,git
+runs/logs/sac_jax_hum_base_s1.err.txt,0,git
+runs/logs/sac_jax_hum_base_s1.out.txt,6570,git
+runs/logs/sac_jax_hum_base_s2.err.txt,0,git
+runs/logs/sac_jax_hum_base_s2.out.txt,6556,git
+runs/logs/sac_jax_hum_env32_burst256_s0.err.txt,0,git
+runs/logs/sac_jax_hum_env32_burst256_s0.out.txt,3718,git
+runs/logs/sac_jax_hum_env32_lsmax0_s0.err.txt,0,git
+runs/logs/sac_jax_hum_env32_lsmax0_s0.out.txt,7019,git
+runs/logs/sac_jax_hum_env32_s0.err.txt,0,git
+runs/logs/sac_jax_hum_env32_s0.out.txt,3449,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s0.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s0.out.txt,6985,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s1.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s1.out.txt,966,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s2.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_mreg_s2.out.txt,963,git
+runs/logs/sac_jax_hum_lsmax0_s0.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_s0.out.txt,6686,git
+runs/logs/sac_jax_hum_lsmax0_s1.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_s1.out.txt,6680,git
+runs/logs/sac_jax_hum_lsmax0_s2.err.txt,0,git
+runs/logs/sac_jax_hum_lsmax0_s2.out.txt,6702,git
+runs/logs/sac_jax_hum_pilot_p1_obsnorm_s0.err.txt,0,git
+runs/logs/sac_jax_hum_pilot_p1_obsnorm_s0.out.txt,2625,git
+runs/logs/sac_jax_hum_pilot_p2_explore_s0.err.txt,0,git
+runs/logs/sac_jax_hum_pilot_p2_explore_s0.out.txt,2626,git
+runs/logs/sac_nominal_s0.err.txt,0,git
+runs/logs/sac_nominal_s0.out.txt,155868,git
+runs/logs/sac_nominal_s0_3m.err.txt,0,git
+runs/logs/sac_nominal_s0_3m.out.txt,288155,git
+runs/logs/sac_nominal_s1_3m.err.txt,0,git
+runs/logs/sac_nominal_s1_3m.out.txt,319323,git
+runs/logs/stage2_chain.log,4471,git
+runs/logs/stage2_gpu_monitor.csv,111690,git
+runs/logs/watch_sac_jax_hum_lsmax0_mreg_s0.txt,4855,git
+runs/logs/watch_sac_jax_hum_lsmax0_mreg_s1.txt,4854,git
+runs/logs/watch_sac_jax_hum_lsmax0_mreg_s2.txt,4856,git
+runs/mjx_ppo_brax_50m_s0/brax_humanoid.xml,9065,git
+runs/mjx_ppo_brax_50m_s0/config.json,766,git
+runs/mjx_ppo_brax_50m_s0/params.pkl,1357950,git
+runs/mjx_ppo_brax_50m_s0/progress.json,3694,git
+runs/mjx_ppo_brax_50m_s0/rollout_summary.json,1160,git
+runs/mjx_ppo_brax_50m_s0/run_summary.json,120,git
+runs/mjx_ppo_brax_50m_s0/traj_seed1000.npz,96602,git
+runs/mjx_ppo_brax_50m_s0/traj_seed1001.npz,96602,git
+runs/mjx_ppo_brax_50m_s0/traj_seed1002.npz,96602,git
+runs/mjx_ppo_brax_50m_s0/traj_seed1003.npz,96602,git
+runs/mjx_ppo_brax_50m_s0/traj_seed1004.npz,96602,git
+runs/reference/sac_expert_actor.npz,657594,local only
+runs/reference/sac_expert_testcase.npz,1958,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_100000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_1000000.pkl,655973,git
+runs/sac_jax_cpu1env_s0/checkpoints/actor_150000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_200000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_250000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_300000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_350000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_400000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_450000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_50000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_500000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_550000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_600000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_650000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_700000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_750000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_800000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_850000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_900000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/checkpoints/actor_950000.pkl,655973,local only
+runs/sac_jax_cpu1env_s0/config.json,648,git
+runs/sac_jax_cpu1env_s0/evals.csv,2127,git
+runs/sac_jax_cpu1env_s0/progress.csv,59501,git
+runs/sac_jax_cpu1env_s0/run_summary.json,147,git
+runs/sac_jax_hum_base_s0/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_base_s0/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_base_s0/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_base_s0/config.json,886,git
+runs/sac_jax_hum_base_s0/evals.csv,16726,git
+runs/sac_jax_hum_base_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_base_s0/progress.csv,80950,git
+runs/sac_jax_hum_base_s0/run_summary.json,215,git
+runs/sac_jax_hum_base_s1/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_base_s1/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_base_s1/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_base_s1/config.json,886,git
+runs/sac_jax_hum_base_s1/evals.csv,16561,git
+runs/sac_jax_hum_base_s1/final_state.pkl,1934509,local only
+runs/sac_jax_hum_base_s1/progress.csv,80436,git
+runs/sac_jax_hum_base_s1/run_summary.json,214,git
+runs/sac_jax_hum_base_s2/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_base_s2/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_base_s2/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_base_s2/config.json,886,git
+runs/sac_jax_hum_base_s2/evals.csv,16647,git
+runs/sac_jax_hum_base_s2/final_state.pkl,1934509,local only
+runs/sac_jax_hum_base_s2/progress.csv,80845,git
+runs/sac_jax_hum_base_s2/run_summary.json,214,git
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1007872.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_103168.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1055488.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1103104.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1150720.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1206272.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1253888.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1301504.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1357056.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1404672.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1452288.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_150784.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_1507840.pkl,655973,git
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_206336.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_253952.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_301568.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_357120.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_404736.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_452352.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_507904.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_55552.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_555520.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_603136.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_650752.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_706304.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_753920.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_801536.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_857088.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_904704.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/checkpoints/actor_952320.pkl,655973,local only
+runs/sac_jax_hum_env32_burst256_s0/config.json,970,git
+runs/sac_jax_hum_env32_burst256_s0/evals.csv,8539,git
+runs/sac_jax_hum_env32_burst256_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_env32_burst256_s0/progress.csv,65655,git
+runs/sac_jax_hum_env32_burst256_s0/run_summary.json,214,git
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1000000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_104000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1056000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1104000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1200000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1256000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1304000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1352000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1400000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1456000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1504000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_152000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1552000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1656000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1704000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1752000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1800000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1904000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_1952000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_200000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2000000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2056000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2104000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2152000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2200000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2256000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2352000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2400000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2456000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2504000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2552000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2600000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2656000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2704000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2800000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2856000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2904000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_2952000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_3000000.pkl,655973,git
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_304000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_352000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_400000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_456000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_504000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_552000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_56000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_600000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_656000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_752000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_800000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_856000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_904000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/checkpoints/actor_952000.pkl,655973,local only
+runs/sac_jax_hum_env32_lsmax0_s0/config.json,967,git
+runs/sac_jax_hum_env32_lsmax0_s0/evals.csv,16488,git
+runs/sac_jax_hum_env32_lsmax0_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_env32_lsmax0_s0/progress.csv,127193,git
+runs/sac_jax_hum_env32_lsmax0_s0/run_summary.json,215,git
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1000000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_104000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1056000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1104000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1200000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1256000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1304000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1352000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1400000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1456000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_1504000.pkl,655973,git
+runs/sac_jax_hum_env32_s0/checkpoints/actor_152000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_200000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_304000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_352000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_400000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_456000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_504000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_552000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_56000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_600000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_656000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_752000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_800000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_856000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_904000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/checkpoints/actor_952000.pkl,655973,local only
+runs/sac_jax_hum_env32_s0/config.json,886,git
+runs/sac_jax_hum_env32_s0/evals.csv,8397,git
+runs/sac_jax_hum_env32_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_env32_s0/progress.csv,64237,git
+runs/sac_jax_hum_env32_s0/run_summary.json,215,git
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/config.json,969,git
+runs/sac_jax_hum_lsmax0_mreg_s0/evals.csv,16587,git
+runs/sac_jax_hum_lsmax0_mreg_s0/evals_cpu.csv,6579,git
+runs/sac_jax_hum_lsmax0_mreg_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_mreg_s0/progress.csv,80885,git
+runs/sac_jax_hum_lsmax0_mreg_s0/run_summary.json,215,git
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/config.json,1018,git
+runs/sac_jax_hum_lsmax0_mreg_s1/evals.csv,1829,git
+runs/sac_jax_hum_lsmax0_mreg_s1/evals_cpu.csv,6597,git
+runs/sac_jax_hum_lsmax0_mreg_s1/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_mreg_s1/progress.csv,80401,git
+runs/sac_jax_hum_lsmax0_mreg_s1/run_summary.json,213,git
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/config.json,1018,git
+runs/sac_jax_hum_lsmax0_mreg_s2/evals.csv,1780,git
+runs/sac_jax_hum_lsmax0_mreg_s2/evals_cpu.csv,6581,git
+runs/sac_jax_hum_lsmax0_mreg_s2/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_mreg_s2/progress.csv,80499,git
+runs/sac_jax_hum_lsmax0_mreg_s2/run_summary.json,213,git
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s0/config.json,912,git
+runs/sac_jax_hum_lsmax0_s0/evals.csv,16534,git
+runs/sac_jax_hum_lsmax0_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_s0/progress.csv,80656,git
+runs/sac_jax_hum_lsmax0_s0/run_summary.json,215,git
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s1/config.json,912,git
+runs/sac_jax_hum_lsmax0_s1/evals.csv,16617,git
+runs/sac_jax_hum_lsmax0_s1/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_s1/progress.csv,80406,git
+runs/sac_jax_hum_lsmax0_s1/run_summary.json,214,git
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1011200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1062400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1100800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1152000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1203200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1254400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1305600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1356800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1408000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1459200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1510400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1561600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1600000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1651200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1702400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1753600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1804800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1856000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1907200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_1958400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2009600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2060800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2112000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2150400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2201600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2252800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2304000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2355200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2406400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2457600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2508800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2560000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2611200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2662400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2700800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2752000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2803200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2854400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2905600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_2956800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_3008000.pkl,655973,git
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_lsmax0_s2/config.json,912,git
+runs/sac_jax_hum_lsmax0_s2/evals.csv,16534,git
+runs/sac_jax_hum_lsmax0_s2/final_state.pkl,1934509,local only
+runs/sac_jax_hum_lsmax0_s2/progress.csv,80429,git
+runs/sac_jax_hum_lsmax0_s2/run_summary.json,214,git
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_1011200.pkl,658886,git
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_102400.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_153600.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_204800.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_256000.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_307200.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_358400.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_409600.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_460800.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_51200.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_512000.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_550400.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_601600.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_652800.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_704000.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_755200.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_806400.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_857600.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_908800.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/checkpoints/actor_960000.pkl,658886,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/config.json,1017,git
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/evals.csv,5674,git
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/final_state.pkl,1937405,local only
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/progress.csv,27627,git
+runs/sac_jax_hum_pilot_p1_obsnorm_s0/run_summary.json,214,git
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_1011200.pkl,655973,git
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_102400.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_153600.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_204800.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_256000.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_307200.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_358400.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_409600.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_460800.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_51200.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_512000.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_550400.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_601600.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_652800.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_704000.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_755200.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_806400.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_857600.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_908800.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/checkpoints/actor_960000.pkl,655973,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/config.json,973,git
+runs/sac_jax_hum_pilot_p2_explore_s0/evals.csv,5692,git
+runs/sac_jax_hum_pilot_p2_explore_s0/final_state.pkl,1934509,local only
+runs/sac_jax_hum_pilot_p2_explore_s0/progress.csv,27392,git
+runs/sac_jax_hum_pilot_p2_explore_s0/run_summary.json,214,git
+runs/sac_jax_pendulum_s0/config.json,855,git
+runs/sac_jax_pendulum_s0/evals.csv,1285,git
+runs/sac_jax_pendulum_s0/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s0/progress.csv,25137,git
+runs/sac_jax_pendulum_s0/run_summary.json,204,git
+runs/sac_jax_pendulum_s0_det_a/config.json,861,git
+runs/sac_jax_pendulum_s0_det_a/evals.csv,1275,git
+runs/sac_jax_pendulum_s0_det_a/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s0_det_a/progress.csv,25115,git
+runs/sac_jax_pendulum_s0_det_a/run_summary.json,204,git
+runs/sac_jax_pendulum_s0_det_b/config.json,861,git
+runs/sac_jax_pendulum_s0_det_b/evals.csv,1275,git
+runs/sac_jax_pendulum_s0_det_b/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s0_det_b/progress.csv,25112,git
+runs/sac_jax_pendulum_s0_det_b/run_summary.json,204,git
+runs/sac_jax_pendulum_s0_repeat/config.json,862,git
+runs/sac_jax_pendulum_s0_repeat/evals.csv,1286,git
+runs/sac_jax_pendulum_s0_repeat/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s0_repeat/progress.csv,25168,git
+runs/sac_jax_pendulum_s0_repeat/run_summary.json,204,git
+runs/sac_jax_pendulum_s1/config.json,855,git
+runs/sac_jax_pendulum_s1/evals.csv,1281,git
+runs/sac_jax_pendulum_s1/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s1/progress.csv,25078,git
+runs/sac_jax_pendulum_s1/run_summary.json,204,git
+runs/sac_jax_pendulum_s2/config.json,855,git
+runs/sac_jax_pendulum_s2/evals.csv,1284,git
+runs/sac_jax_pendulum_s2/final_state.pkl,808975,local only
+runs/sac_jax_pendulum_s2/progress.csv,25173,git
+runs/sac_jax_pendulum_s2/run_summary.json,204,git
+runs/sac_nominal_s0/checkpoints/step_100000.zip,7150883,local only
+runs/sac_nominal_s0/checkpoints/step_1000000.zip,7151027,local only
+runs/sac_nominal_s0/checkpoints/step_150000.zip,7150904,local only
+runs/sac_nominal_s0/checkpoints/step_200000.zip,7150960,local only
+runs/sac_nominal_s0/checkpoints/step_250000.zip,7150976,local only
+runs/sac_nominal_s0/checkpoints/step_300000.zip,7150992,local only
+runs/sac_nominal_s0/checkpoints/step_350000.zip,7151000,local only
+runs/sac_nominal_s0/checkpoints/step_400000.zip,7151004,local only
+runs/sac_nominal_s0/checkpoints/step_450000.zip,7151012,local only
+runs/sac_nominal_s0/checkpoints/step_50000.zip,7150877,local only
+runs/sac_nominal_s0/checkpoints/step_500000.zip,7151022,local only
+runs/sac_nominal_s0/checkpoints/step_550000.zip,7151008,local only
+runs/sac_nominal_s0/checkpoints/step_600000.zip,7151019,local only
+runs/sac_nominal_s0/checkpoints/step_650000.zip,7151012,local only
+runs/sac_nominal_s0/checkpoints/step_700000.zip,7151027,local only
+runs/sac_nominal_s0/checkpoints/step_750000.zip,7151027,local only
+runs/sac_nominal_s0/checkpoints/step_800000.zip,7151027,local only
+runs/sac_nominal_s0/checkpoints/step_850000.zip,7151023,local only
+runs/sac_nominal_s0/checkpoints/step_900000.zip,7151008,local only
+runs/sac_nominal_s0/checkpoints/step_950000.zip,7151023,local only
+runs/sac_nominal_s0/config.json,1123,git
+runs/sac_nominal_s0/evals/step_100000.json,5683,git
+runs/sac_nominal_s0/evals/step_1000000.json,5623,git
+runs/sac_nominal_s0/evals/step_150000.json,5654,git
+runs/sac_nominal_s0/evals/step_200000.json,5682,git
+runs/sac_nominal_s0/evals/step_250000.json,5681,git
+runs/sac_nominal_s0/evals/step_300000.json,5674,git
+runs/sac_nominal_s0/evals/step_350000.json,5650,git
+runs/sac_nominal_s0/evals/step_400000.json,5713,git
+runs/sac_nominal_s0/evals/step_450000.json,5691,git
+runs/sac_nominal_s0/evals/step_50000.json,5678,git
+runs/sac_nominal_s0/evals/step_500000.json,5658,git
+runs/sac_nominal_s0/evals/step_550000.json,5654,git
+runs/sac_nominal_s0/evals/step_600000.json,5632,git
+runs/sac_nominal_s0/evals/step_650000.json,5618,git
+runs/sac_nominal_s0/evals/step_700000.json,5667,git
+runs/sac_nominal_s0/evals/step_750000.json,5619,git
+runs/sac_nominal_s0/evals/step_800000.json,5664,git
+runs/sac_nominal_s0/evals/step_850000.json,5606,git
+runs/sac_nominal_s0/evals/step_900000.json,5616,git
+runs/sac_nominal_s0/evals/step_950000.json,5611,git
+runs/sac_nominal_s0/evals.csv,1137,git
+runs/sac_nominal_s0/final_model.zip,7151008,git
+runs/sac_nominal_s0/progress.csv,33255,git
+runs/sac_nominal_s0_3m/checkpoints/step_100000.zip,7150893,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1000000.zip,7151013,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1050000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1100000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1150000.zip,7151020,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1200000.zip,7151000,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1250000.zip,7151004,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1300000.zip,7151010,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1350000.zip,7151020,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1400000.zip,7151020,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1450000.zip,7151006,local only
+runs/sac_nominal_s0_3m/checkpoints/step_150000.zip,7150914,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1500000.zip,7151016,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1550000.zip,7151021,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1600000.zip,7151017,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1650000.zip,7151017,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1700000.zip,7151020,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1750000.zip,7151010,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1800000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1850000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1900000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_1950000.zip,7151029,local only
+runs/sac_nominal_s0_3m/checkpoints/step_200000.zip,7150970,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2000000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2050000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2100000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2150000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2200000.zip,7151014,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2250000.zip,7151024,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2300000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2350000.zip,7151029,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2400000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2450000.zip,7151021,local only
+runs/sac_nominal_s0_3m/checkpoints/step_250000.zip,7150976,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2500000.zip,7151010,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2550000.zip,7151016,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2600000.zip,7151021,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2650000.zip,7151021,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2700000.zip,7151017,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2750000.zip,7151013,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2800000.zip,7151021,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2850000.zip,7151025,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2900000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_2950000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_300000.zip,7151002,local only
+runs/sac_nominal_s0_3m/checkpoints/step_3000000.zip,7151018,local only
+runs/sac_nominal_s0_3m/checkpoints/step_350000.zip,7151010,local only
+runs/sac_nominal_s0_3m/checkpoints/step_400000.zip,7151004,local only
+runs/sac_nominal_s0_3m/checkpoints/step_450000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_50000.zip,7150887,local only
+runs/sac_nominal_s0_3m/checkpoints/step_500000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_550000.zip,7151008,local only
+runs/sac_nominal_s0_3m/checkpoints/step_600000.zip,7151018,local only
+runs/sac_nominal_s0_3m/checkpoints/step_650000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_700000.zip,7151016,local only
+runs/sac_nominal_s0_3m/checkpoints/step_750000.zip,7151026,local only
+runs/sac_nominal_s0_3m/checkpoints/step_800000.zip,7151026,local only
+runs/sac_nominal_s0_3m/checkpoints/step_850000.zip,7151022,local only
+runs/sac_nominal_s0_3m/checkpoints/step_900000.zip,7151018,local only
+runs/sac_nominal_s0_3m/checkpoints/step_950000.zip,7151022,local only
+runs/sac_nominal_s0_3m/config.json,1126,git
+runs/sac_nominal_s0_3m/evals/step_100000.json,5683,git
+runs/sac_nominal_s0_3m/evals/step_1000000.json,5623,git
+runs/sac_nominal_s0_3m/evals/step_1050000.json,5616,git
+runs/sac_nominal_s0_3m/evals/step_1100000.json,5643,git
+runs/sac_nominal_s0_3m/evals/step_1150000.json,5635,git
+runs/sac_nominal_s0_3m/evals/step_1200000.json,5682,git
+runs/sac_nominal_s0_3m/evals/step_1250000.json,5638,git
+runs/sac_nominal_s0_3m/evals/step_1300000.json,5692,git
+runs/sac_nominal_s0_3m/evals/step_1350000.json,5609,git
+runs/sac_nominal_s0_3m/evals/step_1400000.json,5661,git
+runs/sac_nominal_s0_3m/evals/step_1450000.json,5625,git
+runs/sac_nominal_s0_3m/evals/step_150000.json,5654,git
+runs/sac_nominal_s0_3m/evals/step_1500000.json,5650,git
+runs/sac_nominal_s0_3m/evals/step_1550000.json,5618,git
+runs/sac_nominal_s0_3m/evals/step_1600000.json,5632,git
+runs/sac_nominal_s0_3m/evals/step_1650000.json,5642,git
+runs/sac_nominal_s0_3m/evals/step_1700000.json,5629,git
+runs/sac_nominal_s0_3m/evals/step_1750000.json,5634,git
+runs/sac_nominal_s0_3m/evals/step_1800000.json,5640,git
+runs/sac_nominal_s0_3m/evals/step_1850000.json,5630,git
+runs/sac_nominal_s0_3m/evals/step_1900000.json,5636,git
+runs/sac_nominal_s0_3m/evals/step_1950000.json,5621,git
+runs/sac_nominal_s0_3m/evals/step_200000.json,5682,git
+runs/sac_nominal_s0_3m/evals/step_2000000.json,5623,git
+runs/sac_nominal_s0_3m/evals/step_2050000.json,5640,git
+runs/sac_nominal_s0_3m/evals/step_2100000.json,5641,git
+runs/sac_nominal_s0_3m/evals/step_2150000.json,5625,git
+runs/sac_nominal_s0_3m/evals/step_2200000.json,5633,git
+runs/sac_nominal_s0_3m/evals/step_2250000.json,5637,git
+runs/sac_nominal_s0_3m/evals/step_2300000.json,5645,git
+runs/sac_nominal_s0_3m/evals/step_2350000.json,5640,git
+runs/sac_nominal_s0_3m/evals/step_2400000.json,5628,git
+runs/sac_nominal_s0_3m/evals/step_2450000.json,5637,git
+runs/sac_nominal_s0_3m/evals/step_250000.json,5681,git
+runs/sac_nominal_s0_3m/evals/step_2500000.json,5627,git
+runs/sac_nominal_s0_3m/evals/step_2550000.json,5627,git
+runs/sac_nominal_s0_3m/evals/step_2600000.json,5634,git
+runs/sac_nominal_s0_3m/evals/step_2650000.json,5638,git
+runs/sac_nominal_s0_3m/evals/step_2700000.json,5674,git
+runs/sac_nominal_s0_3m/evals/step_2750000.json,5631,git
+runs/sac_nominal_s0_3m/evals/step_2800000.json,5618,git
+runs/sac_nominal_s0_3m/evals/step_2850000.json,5632,git
+runs/sac_nominal_s0_3m/evals/step_2900000.json,5632,git
+runs/sac_nominal_s0_3m/evals/step_2950000.json,5616,git
+runs/sac_nominal_s0_3m/evals/step_300000.json,5674,git
+runs/sac_nominal_s0_3m/evals/step_3000000.json,5638,git
+runs/sac_nominal_s0_3m/evals/step_350000.json,5650,git
+runs/sac_nominal_s0_3m/evals/step_400000.json,5713,git
+runs/sac_nominal_s0_3m/evals/step_450000.json,5691,git
+runs/sac_nominal_s0_3m/evals/step_50000.json,5678,git
+runs/sac_nominal_s0_3m/evals/step_500000.json,5658,git
+runs/sac_nominal_s0_3m/evals/step_550000.json,5654,git
+runs/sac_nominal_s0_3m/evals/step_600000.json,5632,git
+runs/sac_nominal_s0_3m/evals/step_650000.json,5618,git
+runs/sac_nominal_s0_3m/evals/step_700000.json,5667,git
+runs/sac_nominal_s0_3m/evals/step_750000.json,5619,git
+runs/sac_nominal_s0_3m/evals/step_800000.json,5664,git
+runs/sac_nominal_s0_3m/evals/step_850000.json,5606,git
+runs/sac_nominal_s0_3m/evals/step_900000.json,5616,git
+runs/sac_nominal_s0_3m/evals/step_950000.json,5611,git
+runs/sac_nominal_s0_3m/evals.csv,3321,git
+runs/sac_nominal_s0_3m/final_actor.npz,639602,git
+runs/sac_nominal_s0_3m/final_model.zip,7151001,git
+runs/sac_nominal_s0_3m/progress.csv,62994,git
+runs/sac_nominal_s0_3m/run_summary.json,303,git
+runs/sac_nominal_s1_3m/checkpoints/step_100000.zip,7150897,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1000000.zip,7151013,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1050000.zip,7151020,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1100000.zip,7151020,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1150000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1200000.zip,7151020,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1250000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1300000.zip,7151010,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1350000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1400000.zip,7151020,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1450000.zip,7151010,local only
+runs/sac_nominal_s1_3m/checkpoints/step_150000.zip,7150894,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1500000.zip,7151012,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1550000.zip,7151017,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1600000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1650000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1700000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1750000.zip,7151014,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1800000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1850000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1900000.zip,7151025,local only
+runs/sac_nominal_s1_3m/checkpoints/step_1950000.zip,7151025,local only
+runs/sac_nominal_s1_3m/checkpoints/step_200000.zip,7150910,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2000000.zip,7151001,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2050000.zip,7150997,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2100000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2150000.zip,7151028,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2200000.zip,7151018,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2250000.zip,7151024,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2300000.zip,7151025,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2350000.zip,7151029,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2400000.zip,7151029,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2450000.zip,7151025,local only
+runs/sac_nominal_s1_3m/checkpoints/step_250000.zip,7150932,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2500000.zip,7151014,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2550000.zip,7151020,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2600000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2650000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2700000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2750000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2800000.zip,7151025,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2850000.zip,7151021,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2900000.zip,7151018,local only
+runs/sac_nominal_s1_3m/checkpoints/step_2950000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_300000.zip,7150962,local only
+runs/sac_nominal_s1_3m/checkpoints/step_3000000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_350000.zip,7150990,local only
+runs/sac_nominal_s1_3m/checkpoints/step_400000.zip,7151004,local only
+runs/sac_nominal_s1_3m/checkpoints/step_450000.zip,7151006,local only
+runs/sac_nominal_s1_3m/checkpoints/step_50000.zip,7150887,local only
+runs/sac_nominal_s1_3m/checkpoints/step_500000.zip,7151014,local only
+runs/sac_nominal_s1_3m/checkpoints/step_550000.zip,7151008,local only
+runs/sac_nominal_s1_3m/checkpoints/step_600000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_650000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_700000.zip,7151012,local only
+runs/sac_nominal_s1_3m/checkpoints/step_750000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_800000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_850000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_900000.zip,7151022,local only
+runs/sac_nominal_s1_3m/checkpoints/step_950000.zip,7151022,local only
+runs/sac_nominal_s1_3m/config.json,1126,git
+runs/sac_nominal_s1_3m/evals/step_100000.json,5678,git
+runs/sac_nominal_s1_3m/evals/step_1000000.json,5644,git
+runs/sac_nominal_s1_3m/evals/step_1050000.json,5622,git
+runs/sac_nominal_s1_3m/evals/step_1100000.json,5617,git
+runs/sac_nominal_s1_3m/evals/step_1150000.json,5653,git
+runs/sac_nominal_s1_3m/evals/step_1200000.json,5618,git
+runs/sac_nominal_s1_3m/evals/step_1250000.json,5608,git
+runs/sac_nominal_s1_3m/evals/step_1300000.json,5653,git
+runs/sac_nominal_s1_3m/evals/step_1350000.json,5656,git
+runs/sac_nominal_s1_3m/evals/step_1400000.json,5665,git
+runs/sac_nominal_s1_3m/evals/step_1450000.json,5646,git
+runs/sac_nominal_s1_3m/evals/step_150000.json,5736,git
+runs/sac_nominal_s1_3m/evals/step_1500000.json,5642,git
+runs/sac_nominal_s1_3m/evals/step_1550000.json,5657,git
+runs/sac_nominal_s1_3m/evals/step_1600000.json,5636,git
+runs/sac_nominal_s1_3m/evals/step_1650000.json,5627,git
+runs/sac_nominal_s1_3m/evals/step_1700000.json,5634,git
+runs/sac_nominal_s1_3m/evals/step_1750000.json,5628,git
+runs/sac_nominal_s1_3m/evals/step_1800000.json,5665,git
+runs/sac_nominal_s1_3m/evals/step_1850000.json,5635,git
+runs/sac_nominal_s1_3m/evals/step_1900000.json,5631,git
+runs/sac_nominal_s1_3m/evals/step_1950000.json,5634,git
+runs/sac_nominal_s1_3m/evals/step_200000.json,5684,git
+runs/sac_nominal_s1_3m/evals/step_2000000.json,5634,git
+runs/sac_nominal_s1_3m/evals/step_2050000.json,5623,git
+runs/sac_nominal_s1_3m/evals/step_2100000.json,5624,git
+runs/sac_nominal_s1_3m/evals/step_2150000.json,5627,git
+runs/sac_nominal_s1_3m/evals/step_2200000.json,5629,git
+runs/sac_nominal_s1_3m/evals/step_2250000.json,5634,git
+runs/sac_nominal_s1_3m/evals/step_2300000.json,5629,git
+runs/sac_nominal_s1_3m/evals/step_2350000.json,5642,git
+runs/sac_nominal_s1_3m/evals/step_2400000.json,5638,git
+runs/sac_nominal_s1_3m/evals/step_2450000.json,5634,git
+runs/sac_nominal_s1_3m/evals/step_250000.json,5688,git
+runs/sac_nominal_s1_3m/evals/step_2500000.json,5678,git
+runs/sac_nominal_s1_3m/evals/step_2550000.json,5632,git
+runs/sac_nominal_s1_3m/evals/step_2600000.json,5617,git
+runs/sac_nominal_s1_3m/evals/step_2650000.json,5625,git
+runs/sac_nominal_s1_3m/evals/step_2700000.json,5633,git
+runs/sac_nominal_s1_3m/evals/step_2750000.json,5648,git
+runs/sac_nominal_s1_3m/evals/step_2800000.json,5626,git
+runs/sac_nominal_s1_3m/evals/step_2850000.json,5619,git
+runs/sac_nominal_s1_3m/evals/step_2900000.json,5631,git
+runs/sac_nominal_s1_3m/evals/step_2950000.json,5632,git
+runs/sac_nominal_s1_3m/evals/step_300000.json,5674,git
+runs/sac_nominal_s1_3m/evals/step_3000000.json,5628,git
+runs/sac_nominal_s1_3m/evals/step_350000.json,5657,git
+runs/sac_nominal_s1_3m/evals/step_400000.json,5661,git
+runs/sac_nominal_s1_3m/evals/step_450000.json,5657,git
+runs/sac_nominal_s1_3m/evals/step_50000.json,5667,git
+runs/sac_nominal_s1_3m/evals/step_500000.json,5659,git
+runs/sac_nominal_s1_3m/evals/step_550000.json,5688,git
+runs/sac_nominal_s1_3m/evals/step_600000.json,5630,git
+runs/sac_nominal_s1_3m/evals/step_650000.json,5631,git
+runs/sac_nominal_s1_3m/evals/step_700000.json,5615,git
+runs/sac_nominal_s1_3m/evals/step_750000.json,5644,git
+runs/sac_nominal_s1_3m/evals/step_800000.json,5624,git
+runs/sac_nominal_s1_3m/evals/step_850000.json,5621,git
+runs/sac_nominal_s1_3m/evals/step_900000.json,5651,git
+runs/sac_nominal_s1_3m/evals/step_950000.json,5659,git
+runs/sac_nominal_s1_3m/evals.csv,3321,git
+runs/sac_nominal_s1_3m/final_actor.npz,639602,git
+runs/sac_nominal_s1_3m/final_model.zip,7151005,git
+runs/sac_nominal_s1_3m/progress.csv,70008,git
+runs/sac_nominal_s1_3m/run_summary.json,303,git
+runs/smoke_hum/config.json,903,local only
+runs/smoke_hum/evals.csv,264,local only
+runs/smoke_hum/final_state.pkl,1934509,local only
+runs/smoke_hum/progress.csv,687,local only
+runs/smoke_hum/run_summary.json,209,local only
+runs/smoke_mjx_ppo_5m/config.json,759,local only
+runs/smoke_mjx_ppo_5m/params.pkl,1357950,local only
+runs/smoke_mjx_ppo_5m/progress.json,2029,local only
+runs/smoke_mjx_ppo_5m/run_summary.json,119,local only
+runs/smoke_mjx_ppo_tiny/config.json,761,local only
+runs/smoke_mjx_ppo_tiny/progress.json,338,local only
+runs/smoke_pend_check/config.json,901,local only
+runs/smoke_pend_check/evals.csv,199,local only
+runs/smoke_pend_check/final_state.pkl,808975,local only
+runs/smoke_pend_check/progress.csv,2714,local only
+runs/smoke_pend_check/run_summary.json,202,local only
+runs/smoke_pend_check2/config.json,902,local only
+runs/smoke_pend_check2/evals.csv,299,local only
+runs/smoke_pend_check2/final_state.pkl,808975,local only
+runs/smoke_pend_check2/progress.csv,5544,local only
+runs/smoke_pend_check2/run_summary.json,202,local only
+runs/smoke_pend_donate/config.json,870,local only
+runs/smoke_pend_donate/evals.csv,299,local only
+runs/smoke_pend_donate/final_state.pkl,808975,local only
+runs/smoke_pend_donate/progress.csv,5553,local only
+runs/smoke_pend_donate/run_summary.json,202,local only
+runs/smoke_test/checkpoints/step_1500.zip,7149399,local only
+runs/smoke_test/checkpoints/step_3000.zip,7150884,local only
+runs/smoke_test/config.json,1113,local only
+runs/smoke_test/evals/step_1500.json,5630,local only
+runs/smoke_test/evals/step_3000.json,5692,local only
+runs/smoke_test/evals.csv,185,local only
+runs/smoke_test/final_model.zip,7150866,local only
+runs/smoke_test/progress.csv,1566,local only
+runs/smoke_test2/checkpoints/step_1000.zip,7148546,local only
+runs/smoke_test2/checkpoints/step_2000.zip,7150883,local only
+runs/smoke_test2/config.json,1112,local only
+runs/smoke_test2/evals/step_1000.json,5703,local only
+runs/smoke_test2/evals/step_2000.json,5664,local only
+runs/smoke_test2/evals.csv,184,local only
+runs/smoke_test2/final_model.zip,7150865,local only
+runs/smoke_test2/progress.csv,1332,local only
+runs/smoke_test2/run_summary.json,297,local only
+results/mjx/bench_physics_iter4.json,1350,git
+results/mjx/bench_physics_v1.json,1320,git
+results/mjx/eval_mjx_pretrained_ref.json,5903,git
+results/mjx/eval_mjx_zero.json,5661,git
+results/mjx/validate_env_rk4.json,13430,git
+results/README.md,835,git
+results/sac_validation/bench_sac_env_contended.txt,886,git
+results/sac_validation/diag_det_flag_nan.txt,794,git
+results/sac_validation/pendulum_sanity.json,766,git
+results/sac_validation/sb3_reference_comparison.json,2231,git
+results/sanity/eval_pretrained_ref.json,6187,git
+results/sanity/eval_pretrained_ref_repeat.json,6187,git
+results/sanity/eval_random.json,6185,git
+results/sanity/eval_zero.json,5904,git
+results/stage2/bandwidth/e028_bandwidth.json,176855,git
+results/stage2/cpu_eval_s0_1152000.json,6268,git
+results/stage2/cpu_eval_s0_1254400.json,6276,git
+results/stage2/cpu_eval_s0_652800.json,6241,git
+results/stage2/cpu_eval_s0_960000.json,6254,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_1000000.json,6271,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_550000.json,6301,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_600000.json,6299,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_650000.json,6280,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_700000.json,6288,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_750000.json,6278,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_800000.json,6293,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_850000.json,6229,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_900000.json,6272,git
+results/stage2/cpu_eval_sac_jax_cpu1env_s0_actor_950000.json,6238,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2560000.json,6269,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2611200.json,6292,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2662400.json,6280,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2700800.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2752000.json,6284,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2803200.json,6255,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2854400.json,6280,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2905600.json,6318,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_2956800.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_base_s0_actor_3008000.json,6297,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2560000.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2611200.json,6246,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2662400.json,6243,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2700800.json,6242,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2752000.json,6237,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2803200.json,6284,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2854400.json,6282,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2905600.json,6274,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_2956800.json,6244,git
+results/stage2/cpu_eval_sac_jax_hum_base_s1_actor_3008000.json,6257,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2560000.json,6273,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2611200.json,6245,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2662400.json,6274,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2700800.json,6235,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2752000.json,6250,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2803200.json,6246,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2854400.json,6241,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2905600.json,6247,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_2956800.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_base_s2_actor_3008000.json,6238,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1055488.json,6247,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1103104.json,6239,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1150720.json,6303,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1206272.json,6289,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1253888.json,6294,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1301504.json,6277,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1357056.json,6288,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1404672.json,6279,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1452288.json,6250,git
+results/stage2/cpu_eval_sac_jax_hum_env32_burst256_s0_actor_1507840.json,6243,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2552000.json,6257,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2600000.json,6271,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2656000.json,6258,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2704000.json,6252,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2752000.json,6260,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2800000.json,6247,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2856000.json,6259,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2904000.json,6264,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_2952000.json,6257,git
+results/stage2/cpu_eval_sac_jax_hum_env32_lsmax0_s0_actor_3000000.json,6257,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1056000.json,6280,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1104000.json,6221,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1152000.json,6290,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1200000.json,6262,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1256000.json,6243,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1304000.json,6311,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1352000.json,6268,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1400000.json,6289,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1456000.json,6256,git
+results/stage2/cpu_eval_sac_jax_hum_env32_s0_actor_1504000.json,6220,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2560000.json,6268,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2611200.json,6244,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2662400.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2700800.json,6296,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2752000.json,6258,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2803200.json,6282,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2854400.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2905600.json,6259,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_2956800.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s0_actor_3008000.json,6250,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2560000.json,6291,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2611200.json,6260,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2662400.json,6262,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2700800.json,6258,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2752000.json,6253,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2803200.json,6254,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2854400.json,6281,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2905600.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_2956800.json,6252,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s1_actor_3008000.json,6244,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2560000.json,6251,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2611200.json,6261,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2662400.json,6258,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2700800.json,6265,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2752000.json,6256,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2803200.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2854400.json,6291,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2905600.json,6255,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_2956800.json,6253,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_mreg_s2_actor_3008000.json,6299,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2560000.json,6242,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2611200.json,6247,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2662400.json,6242,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2700800.json,6251,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2752000.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2803200.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2854400.json,6277,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2905600.json,6248,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_2956800.json,6295,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s0_actor_3008000.json,6270,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2560000.json,6286,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2611200.json,6257,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2662400.json,6294,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2700800.json,6230,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2752000.json,6239,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2803200.json,6252,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2854400.json,6239,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2905600.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_2956800.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s1_actor_3008000.json,6230,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2560000.json,6247,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2611200.json,6241,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2662400.json,6243,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2700800.json,6305,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2752000.json,6277,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2803200.json,6273,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2854400.json,6253,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2905600.json,6299,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_2956800.json,6244,git
+results/stage2/cpu_eval_sac_jax_hum_lsmax0_s2_actor_3008000.json,6283,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p1_obsnorm_s0_actor_1011200.json,6293,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p1_obsnorm_s0_actor_806400.json,6309,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p1_obsnorm_s0_actor_857600.json,6284,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p1_obsnorm_s0_actor_908800.json,6235,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p1_obsnorm_s0_actor_960000.json,6270,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p2_explore_s0_actor_1011200.json,6256,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p2_explore_s0_actor_806400.json,6289,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p2_explore_s0_actor_857600.json,6246,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p2_explore_s0_actor_908800.json,6249,git
+results/stage2/cpu_eval_sac_jax_hum_pilot_p2_explore_s0_actor_960000.json,6271,git
+results/stage2/d007_summary.json,2362,git
+results/stage2/diag_stoch_vs_det.json,16790,git
+results/stage2/e014_summary.json,994,git
+results/stage2/eval50/e020_result.json,1039,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2560000.json,23901,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2611200.json,24041,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2662400.json,24006,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2700800.json,23928,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2752000.json,23964,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2803200.json,23920,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2854400.json,23956,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2905600.json,23956,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_2956800.json,23898,git
+results/stage2/eval50/sac_jax_hum_base_s0_actor_3008000.json,23995,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2560000.json,23908,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2611200.json,23920,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2662400.json,23899,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2700800.json,23933,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2752000.json,23922,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2803200.json,23950,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2854400.json,24028,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2905600.json,23950,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_2956800.json,23915,git
+results/stage2/eval50/sac_jax_hum_base_s1_actor_3008000.json,23928,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2560000.json,23960,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2611200.json,23927,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2662400.json,23946,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2700800.json,23968,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2752000.json,23941,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2803200.json,23908,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2854400.json,23893,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2905600.json,23891,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_2956800.json,23927,git
+results/stage2/eval50/sac_jax_hum_base_s2_actor_3008000.json,23943,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2550000.json,23906,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2600000.json,23933,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2650000.json,23867,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2700000.json,24026,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2750000.json,23885,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2800000.json,23907,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2850000.json,23907,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2900000.json,23894,git
+results/stage2/eval50/sac_nominal_s0_3m_step_2950000.json,23879,git
+results/stage2/eval50/sac_nominal_s0_3m_step_3000000.json,23930,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2550000.json,23929,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2600000.json,23924,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2650000.json,23886,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2700000.json,23897,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2750000.json,23920,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2800000.json,23894,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2850000.json,23887,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2900000.json,23888,git
+results/stage2/eval50/sac_nominal_s1_3m_step_2950000.json,23895,git
+results/stage2/eval50/sac_nominal_s1_3m_step_3000000.json,23886,git
+results/stage2/eval50/summary_sac_jax_hum_base_s0.json,2019,git
+results/stage2/eval50/summary_sac_jax_hum_base_s1.json,2013,git
+results/stage2/eval50/summary_sac_jax_hum_base_s2.json,2018,git
+results/stage2/eval50/summary_sac_nominal_s0_3m.json,1971,git
+results/stage2/eval50/summary_sac_nominal_s1_3m.json,1969,git
+results/stage2/falls/e026_summary.json,22915,git
+results/stage2/gait/e024_gait.json,126618,git
+results/stage2/gait/e024b_saturation_vs_steps.json,10784,git
+results/stage2/heldout/cpu_sac_jax_hum_base_s0.json,23962,git
+results/stage2/heldout/cpu_sac_jax_hum_base_s1.json,23928,git
+results/stage2/heldout/cpu_sac_jax_hum_base_s2.json,23920,git
+results/stage2/heldout/cpu_sac_nominal_s0_3m.json,23908,git
+results/stage2/heldout/cpu_sac_nominal_s1_3m.json,23890,git
+results/stage2/heldout/mjx_sac_jax_hum_base_s0.json,23040,git
+results/stage2/heldout/mjx_sac_jax_hum_base_s1.json,23025,git
+results/stage2/heldout/mjx_sac_jax_hum_base_s2.json,23013,git
+results/stage2/heldout/mjx_sac_nominal_s0_3m.json,22997,git
+results/stage2/heldout/mjx_sac_nominal_s1_3m.json,22980,git
+results/stage2/jax_vs_sb3_diagnostics.json,5848,git
+results/stage2/overnight_summary.json,2115,git
+results/stage2/summary_cpu_sac_jax_cpu1env_s0.json,2786,git
+results/stage2/summary_cpu_sac_jax_hum_base_s0.json,2787,git
+results/stage2/summary_cpu_sac_jax_hum_base_s1.json,2788,git
+results/stage2/summary_cpu_sac_jax_hum_base_s2.json,2783,git
+results/stage2/summary_cpu_sac_jax_hum_env32_burst256_s0.json,2799,git
+results/stage2/summary_cpu_sac_jax_hum_env32_lsmax0_s0.json,2793,git
+results/stage2/summary_cpu_sac_jax_hum_env32_s0.json,2794,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_mreg_s0.json,2792,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_mreg_s1.json,2799,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_mreg_s2.json,2794,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_s0.json,2787,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_s1.json,2790,git
+results/stage2/summary_cpu_sac_jax_hum_lsmax0_s2.json,2781,git
+results/stage2/summary_cpu_sac_jax_hum_pilot_p1_obsnorm_s0.json,1487,git
+results/stage2/summary_cpu_sac_jax_hum_pilot_p2_explore_s0.json,1490,git
+results/stage2/validation/cpu_jax_capreg_s0.json,46377,git
+results/stage2/validation/cpu_jax_capreg_s1.json,46380,git
+results/stage2/validation/cpu_jax_capreg_s2.json,46426,git
+results/stage2/validation/cpu_sb3_s0.json,46398,git
+results/stage2/validation/cpu_sb3_s1.json,46360,git
+results/stage2/validation/mjx_jax_capreg_s0.json,44748,git
+results/stage2/validation/mjx_jax_capreg_s1.json,44721,git
+results/stage2/validation/mjx_jax_capreg_s2.json,44752,git
+results/stage2/validation/mjx_sb3_s0.json,44753,git
+results/stage2/validation/mjx_sb3_s1.json,44698,git
+results/videos/E004_sb3_sac_s0_3M_seed1000.gif,7586297,git
+results/videos/E008_brax_ppo_50m_seed1000.gif,8098793,git
+results/videos/E013_jax_sac_s0_2.96M_seed1000.gif,7428407,git
+results/videos/phase1_grid_seed1000.mp4,7513128,git
+data/e026/jax_base_s0.npz,8582862,local only
+data/e026/jax_base_s1.npz,12020831,local only
+data/e026/jax_base_s2.npz,12409920,local only
+data/e026/jax_cap32_s0.npz,13074826,local only
+data/e026/jax_cap_s0.npz,11181451,local only
+data/e026/jax_cap_s1.npz,12550571,local only
+data/e026/jax_cap_s2.npz,12506523,local only
+data/e026/jax_capreg_s0.npz,13021137,local only
+data/e026/sb3_s0.npz,12791360,local only
+data/e026/sb3_s1.npz,12767564,local only

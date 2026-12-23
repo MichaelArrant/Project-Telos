@@ -1,0 +1,11 @@
+sac_jax_hum_lsmax0_mreg_s0    actor_2560000  surv   90%  ret    5796  speed 1.17  -
+sac_jax_hum_lsmax0_mreg_s0    actor_2611200  surv  100%  ret    6109  speed 1.19  PASS
+sac_jax_hum_lsmax0_mreg_s0    actor_2662400  surv  100%  ret    6145  speed 1.21  PASS
+sac_jax_hum_lsmax0_mreg_s0    actor_2700800  surv   80%  ret    5185  speed 0.88  -
+sac_jax_hum_lsmax0_mreg_s0    actor_2752000  surv  100%  ret    6125  speed 1.22  PASS
+sac_jax_hum_lsmax0_mreg_s0    actor_2803200  surv   60%  ret    4443  speed 1.18  -
+sac_jax_hum_lsmax0_mreg_s0    actor_2854400  surv  100%  ret    6221  speed 1.31  PASS
+sac_jax_hum_lsmax0_mreg_s0    actor_2905600  surv   90%  ret    5746  speed 1.17  -
+sac_jax_hum_lsmax0_mreg_s0    actor_2956800  surv  100%  ret    6186  speed 1.26  PASS
+sac_jax_hum_lsmax0_mreg_s0    actor_3008000  surv  100%  ret    6118  speed 1.19  PASS
+sac_jax_hum_lsmax0_mreg_s0: 6/10 of the last checkpoints pass Phase 1 on CPU

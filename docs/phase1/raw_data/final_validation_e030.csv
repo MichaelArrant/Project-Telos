@@ -1,0 +1,11 @@
+policy,simulator,episodes,survival,speed_mps,return_mean,raw_file
+ours_s0 (cpu),cpu,100,1.0,1.198,6122.6,results/stage2/validation/cpu_jax_capreg_s0.json
+ours_s0 (mjx),mjx,100,0.99,1.196,6086.8,results/stage2/validation/mjx_jax_capreg_s0.json
+ours_s1 (cpu),cpu,100,1.0,0.823,5701.1,results/stage2/validation/cpu_jax_capreg_s1.json
+ours_s1 (mjx),mjx,100,1.0,0.825,5703.5,results/stage2/validation/mjx_jax_capreg_s1.json
+ours_s2 (cpu),cpu,100,0.96,1.193,5992.5,results/stage2/validation/cpu_jax_capreg_s2.json
+ours_s2 (mjx),mjx,100,0.97,1.187,5961.6,results/stage2/validation/mjx_jax_capreg_s2.json
+sb3_s0 (cpu),cpu,100,0.94,1.071,5700.4,results/stage2/validation/cpu_sb3_s0.json
+sb3_s0 (mjx),mjx,100,0.96,1.095,5818.4,results/stage2/validation/mjx_sb3_s0.json
+sb3_s1 (cpu),cpu,100,1.0,1.462,6446.9,results/stage2/validation/cpu_sb3_s1.json
+sb3_s1 (mjx),mjx,100,1.0,1.461,6445.5,results/stage2/validation/mjx_sb3_s1.json

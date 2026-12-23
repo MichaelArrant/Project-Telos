@@ -1,0 +1,15 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 52%  return 4241.7 +/- 2181.4  length 713  x_dist 11.46 m  speed 0.98 m/s  (388s)
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 92%  return 5581.2 +/- 1496.1  length 928  x_dist 15.85 m  speed 1.11 m/s  (378s)
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 92%  return 5770.6 +/- 1238.8  length 943  x_dist 17.13 m  speed 1.20 m/s  (384s)
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+sb3_sac_npz [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 100%  return 6022.7 +/- 45.3  length 1000  x_dist 16.65 m  speed 1.11 m/s  (382s)
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+sb3_sac_npz [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 100%  return 6449.9 +/- 38.1  length 1000  x_dist 21.98 m  speed 1.47 m/s  (382s)

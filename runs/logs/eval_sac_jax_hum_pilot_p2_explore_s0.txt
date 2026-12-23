@@ -1,0 +1,6 @@
+sac_jax_hum_pilot_p2_explore_s0     actor_806400  surv   20%  ret    2349  speed 0.30  -
+sac_jax_hum_pilot_p2_explore_s0     actor_857600  surv  100%  ret    5134  speed 0.28  -
+sac_jax_hum_pilot_p2_explore_s0     actor_908800  surv   90%  ret    5276  speed 0.39  -
+sac_jax_hum_pilot_p2_explore_s0     actor_960000  surv   80%  ret    5008  speed 0.58  -
+sac_jax_hum_pilot_p2_explore_s0    actor_1011200  surv   40%  ret    2871  speed 0.53  -
+sac_jax_hum_pilot_p2_explore_s0: 0/5 of the last checkpoints pass Phase 1 on CPU

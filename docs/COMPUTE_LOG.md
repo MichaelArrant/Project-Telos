@@ -31,7 +31,7 @@ Process startup (Python, torch and CUDA import and init, env creation) is about 
 
 Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E004 ~19% slower than when it ran alone). Their wall times overlap, so don't add them to get machine time; the cumulative total will count overlapping wall time once.
 
-| 2026-12-20 | E006 | MJX install (WSL, network-bound) | n/a | � | ~30 min | n/a | EXPERIMENT_LOG E006 |
+| 2026-12-20 | E006 | MJX install (WSL, network-bound) | n/a | – | ~30 min | n/a | EXPERIMENT_LOG E006 |
 | 2026-12-20 | E006 | MJX physics benchmarks + NaN diagnostics (5 sweeps) | cuda (WSL) | ~4.5M env steps | ~10 min | n/a | console output, `results/mjx/*.json` |
 | 2026-12-20 | E007a | Brax PPO MJX smoke, attempt 1 (capped, no training eval logged) | cuda (WSL) | <1.3M | ~9.2 min (550 s cap) | n/a | EXPERIMENT_LOG E007 |
 | 2026-12-20 | E007 | Brax PPO MJX smoke, 6.55M steps | cuda (WSL) | 6.55M | 322.5 s (incl. ~3.7 min compile) | n/a | `runs/smoke_mjx_ppo_5m/run_summary.json` (gitignored; numbers copied into EXPERIMENT_LOG) |
@@ -71,3 +71,5 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | E029 frozen config s1 (sac_jax_hum_lsmax0_mreg_s1, 3M, async CPU evals) | RTX 2080 SUPER (WSL, MJX) + CPU watcher | 0.97 h (compile 38 s, GPU evals 281 s) | 860 env steps/s overall |
 | 2026-12-22 | E029 frozen config s2 (sac_jax_hum_lsmax0_mreg_s2, 3M, async CPU evals) | RTX 2080 SUPER (WSL, MJX) + CPU watcher | 0.95 h (compile 36 s, GPU evals 271 s) | 882 env steps/s overall |
 | 2026-12-22 | E030 final validation, 100 reserved seeds (5 policies, CPU + MJX) | CPU + RTX 2080 SUPER (WSL, MJX) | 0.61 h wall (MJX ~410 s per policy) | – |
+
+Note (2026-12-22, documentation check): one row (E006 install) contained a Windows-1252 dash byte that GitHub showed as an invalid character; it was replaced by the same dash in UTF-8. No numbers changed.

@@ -303,7 +303,43 @@ The video `bandwidth_20hz_vs_6hz.mp4` shows the reference policy at 20 Hz (walks
 
 ![Zero-shot survival of nominal policies under limited actuator bandwidth](../figures/phase1_bandwidth.png)
 
-## 14. Debugging lessons
+## 14. CPU vs GPU: what we tried, what worked, what didn't
+
+| Approach | Time for 3M steps | What happened | Verdict |
+|---|---|---|---|
+| SB3 SAC on the CPU, 1 humanoid (E004, E005) | 13.4 h | Walks; steadiest training of everything we ran | Worked. Kept as the reference |
+| Two SB3 runs at once on the CPU (E005) | 13.4 h each | Each run 18% slower, +67% total throughput; at most 5–6 runs fit on this PC | Worked, but does not scale |
+| MJX with 1 contact-solver iteration (E006) | – | 35–39% of humanoids blow up to NaN | Did not work. 4 iterations fixed it |
+| Brax PPO on MJX (E007, E008) | 52M steps in 15 min | Fast skipping run on Brax's own simplified humanoid | Worked as an infrastructure test; not used after D002 (SAC first) |
+| Deterministic GPU mode for MJX (E011) | – | Breaks MJX physics (NaN on the first step) | Did not work. Left off for MJX |
+| Our SAC on MJX, 256 humanoids, SB3 settings (E013) | 1.6–1.7 h | Walks on every seed, but less steady late in training (2–5 of 10 late checkpoints pass vs 8–9) | Partly worked. Became the starting point |
+| Our SAC on 1 CPU humanoid, SB3's data regime (E017) | 1.9 h per 1M | Learns like SB3 | Worked. Proved the code is right |
+| 32 humanoids instead of 256 (E014, E023) | 2.7 h | Steadier (89% late survival with the cap) | Helped, but 1.7x slower |
+| 32 humanoids, updates in bursts of 256 (E027) | – | As steady as plain 32 | Showed env count matters, not burst size |
+| Cap on exploration noise (E019, E022) | same | +9 to +14 points late survival on 3 seeds | Helped. Kept |
+| Pre-tanh penalty (E025) | same | Saturation halved, falls down | Helped. Kept |
+| Entropy target 0 + low starting temperature (P2) | – | Walked worse (36%) | Did not work |
+| Observation normalization (P1) | – | Faster but unstable (35%) | Did not work as tried |
+| Evaluations on the GPU during training | +42% time | Evaluation steps are slow on MJX | Replaced |
+| Evaluations on the CPU, alongside training (E029) | 1.0 h | Identical results, 42% faster | Worked. Kept |
+| Many runs at once on the GPU | – | Not tried: one GPU job at a time by rule, and one run already fills the learner | Idea for later |
+
+## 15. Ideas to come back to
+
+Each idea below was noticed during Phase 1 but deliberately left out to avoid open-ended tuning. None is tested.
+
+1. **The remaining published SAC stability fixes** (FastSAC, ETH 2026): LayerNorm in the critics, the mean instead of the minimum of the two Q targets, a distributional (C51) critic, larger batches with more updates per step, and n-step returns. Goal: close the 85% vs 95% steadiness gap. Each is about 1 GPU-hour to screen.
+2. **Observation normalization with a floor on the standard deviation,** or with the 13 near-constant inputs excluded. This would test P1's failure hypothesis.
+3. **32 humanoids plus the penalty.** The two best partial fixes were never combined, per the rule against untested combinations.
+4. **Learning-rate decay or an averaged policy** at the end of training, to make the last checkpoint less of a lottery.
+5. **A smoothness term or action filter** (CAPS, arXiv:2012.06644) against the jittery gait. This changes the task, so it is Michael's call. It is probably important for Phase 2, because slow actuators cannot follow jitter.
+6. **More seeds:** at least 5 of the frozen setup, and more SB3 seeds. The SB3 runs cost 13 h each, which is why Michael ruled out more of them for now (D009).
+7. **Many independent runs at once on the GPU** (vectorized over seeds or actuator settings). This is useful for Phase 2 sweeps.
+8. **A reduced contact set in MJX** (feet and floor only, as Brax does) for 2–3x speed. It changes the physics, so it would need re-validation.
+9. **The exact tanh log-probability** instead of SB3's ε-version, as an ablation (E010).
+10. **Upgrading the WSL Python** (3.10 caps JAX at 0.6.x). Newer JAX/MJX might also allow deterministic, bit-for-bit runs.
+
+## 16. Debugging lessons
 
 | # | Problem | Lesson |
 |---|---|---|
@@ -319,7 +355,7 @@ The video `bandwidth_20hz_vs_6hz.mp4` shows the reference policy at 20 Hz (walks
 | 10 | Pass counts flip on one episode | 10-seed pass/fail is noisy. Report survival over 50–100 episodes alongside it |
 | 11 | The agent session stalled for 5.5 h (Dec 21) | Long jobs run detached, with a keepalive and heartbeat, never tied to the chat session |
 
-## 15. Limitations and open questions
+## 17. Limitations and open questions
 
 - **Less steady during training than SB3.** The published fixes we did not try are LayerNorm critics, mean-of-Q targets, a distributional critic, large batches and n-step returns. A run stopped at an arbitrary step is less likely to give a good policy. Mitigation for Phase 2: evaluate every 50k steps on the CPU and keep the final checkpoint plus the spread of the last 10.
 - **Seed 1 walks slowly** (0.8 m/s). The forward reward is only a small part of the return, so some seeds settle for a slow gait.
@@ -328,7 +364,7 @@ The video `bandwidth_20hz_vs_6hz.mp4` shows the reference policy at 20 Hz (walks
 - **Reserved seeds are now used.** Phase 2's final validation will need a fresh untouched set (rule 4 in `docs/VALIDATION_SEEDS.md`).
 - **Two MuJoCo versions.** The CPU uses 4.2.0 and WSL uses 3.17.0. The cross-simulator results show no practical effect.
 
-## 16. Compute
+## 18. Compute
 
 | Block | Time |
 |---|---|
@@ -340,7 +376,7 @@ The video `bandwidth_20hz_vs_6hz.mp4` shows the reference policy at 20 Hz (walks
 
 Per-run detail is in `docs/COMPUTE_LOG.md`. No run used more than half of the 8 GB of GPU memory after the E012 fixes. CPU, GPU and memory were monitored during the D010 work, and the jobs never competed for resources.
 
-## 17. Where everything is
+## 19. Where everything is
 
 - **This report:** `docs/phase1/report/` (Markdown and PDF).
 - **Pictures:** `docs/phase1/figures/` (all Phase 1 figures and stills).
@@ -357,11 +393,13 @@ Per-run detail is in `docs/COMPUTE_LOG.md`. No run used more than half of the 8 
   - `src/telos_sac/` (SAC and training);
   - `experiments/` (evaluation, MJX env, analysis, media);
   - `tests/` (21 tests).
+- **Raw data index:** `docs/phase1/raw_data/` (README plus Excel-ready CSV summaries of every run and evaluation, and an inventory of every raw file and whether it is in git).
 - **Results:** `results/stage2/` (all evaluations, including `validation/` for E030).
-- **Checkpoints:** `runs/<run>/checkpoints/`. Configs and evaluation CSVs are in the repo; checkpoint files are on the local disk only.
+- **Run data:** `runs/<run>/`: config, training log, evaluations and run summary for every run, all in git.
+- **Checkpoints:** the final policy of every run is in git. The intermediate 50k-step checkpoints (about 1.6 GB) and full training states are on this PC only, in `runs/<run>/checkpoints/`.
 - **Reference policy:** `runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_3008000.pkl`.
 
-## 18. What Phase 2 starts from
+## 20. What Phase 2 starts from
 
 - A frozen, validated nominal policy (seed 0), plus two more seeds, a verified simulator on both backends, and a 1-hour training loop.
 - A working actuator-model hook (first-order lag) and a first measurement: the nominal baselines tolerate 20 Hz but not 6–10 Hz.

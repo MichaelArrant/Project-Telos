@@ -1,0 +1,23 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+[sac_jax_hum_pilot_p1_obsnorm_s0]     51200 steps  eval     272.4 +-    19.9  len   65.5  alpha 0.2341  892 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    102400 steps  eval     310.1 +-    54.3  len   67.9  alpha 0.1483  893 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    153600 steps  eval     552.3 +-   173.0  len  114.0  alpha 0.0921  900 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    204800 steps  eval     817.8 +-   327.3  len  168.1  alpha 0.0693  894 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    256000 steps  eval    1048.0 +-   607.5  len  216.7  alpha 0.0592  1100 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    307200 steps  eval    1053.1 +-   300.8  len  210.0  alpha 0.0506  1111 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    358400 steps  eval    1559.0 +-  1035.0  len  311.3  alpha 0.0464  1102 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    409600 steps  eval    1091.1 +-  1096.8  len  213.1  alpha 0.0423  879 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    460800 steps  eval    2051.3 +-  1470.7  len  396.7  alpha 0.0389  886 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    512000 steps  eval    1450.7 +-   876.8  len  285.6  alpha 0.0362  884 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    550400 steps  eval    2304.3 +-  1574.5  len  431.8  alpha 0.0351  1108 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    601600 steps  eval    1327.1 +-   622.0  len  238.2  alpha 0.0335  881 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    652800 steps  eval    2294.9 +-  1576.8  len  421.3  alpha 0.0328  888 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    704000 steps  eval    3308.5 +-  1945.7  len  573.6  alpha 0.0320  888 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    755200 steps  eval    3559.4 +-  1533.0  len  625.6  alpha 0.0324  1104 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    806400 steps  eval    5640.5 +-   700.4  len  964.4  alpha 0.0311  1106 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    857600 steps  eval    3864.9 +-  1942.3  len  634.9  alpha 0.0306  1104 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    908800 steps  eval    6129.8 +-    30.5  len 1000.0  alpha 0.0302  887 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]    960000 steps  eval    5582.5 +-  1651.0  len  911.4  alpha 0.0291  884 steps/s
+[sac_jax_hum_pilot_p1_obsnorm_s0]   1011200 steps  eval    1946.8 +-  1544.1  len  343.5  alpha 0.0282  888 steps/s
+{"finished": "2026-12-22 17:18:55", "env_steps": 1011200, "grad_updates": 1001216, "wall_time_s": 2430.8, "first_chunk_incl_compile_s": 189.3, "eval_time_s": 956.9, "env_steps_per_s_overall": 416.0}

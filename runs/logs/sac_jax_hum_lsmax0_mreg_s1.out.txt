@@ -1,0 +1,9 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+[sac_jax_hum_lsmax0_mreg_s1]    512000 steps  eval    4237.1 +-  1169.1  len  853.2  alpha 0.0210  1112 steps/s
+[sac_jax_hum_lsmax0_mreg_s1]   1011200 steps  eval    3482.3 +-  1671.5  len  688.8  alpha 0.0124  1112 steps/s
+[sac_jax_hum_lsmax0_mreg_s1]   1510400 steps  eval    2705.7 +-  1980.9  len  519.5  alpha 0.0069  1117 steps/s
+[sac_jax_hum_lsmax0_mreg_s1]   2009600 steps  eval    5109.5 +-   781.9  len  916.9  alpha 0.0081  887 steps/s
+[sac_jax_hum_lsmax0_mreg_s1]   2508800 steps  eval    5242.9 +-  1190.1  len  926.5  alpha 0.0108  888 steps/s
+[sac_jax_hum_lsmax0_mreg_s1]   3008000 steps  eval    5705.3 +-    28.3  len 1000.0  alpha 0.0105  891 steps/s
+{"finished": "2026-12-22 19:48:42", "env_steps": 3008000, "grad_updates": 2998016, "wall_time_s": 3498.8, "first_chunk_incl_compile_s": 37.7, "eval_time_s": 280.6, "env_steps_per_s_overall": 859.7}

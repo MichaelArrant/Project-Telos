@@ -1269,3 +1269,14 @@ Seed 0's existing 60 checkpoints were re-evaluated with the same CPU watcher (`r
 - Seed 2's dev-seed final checkpoint (70%) vs reserved (96%) shows how noisy 10-seed evals are.
 
 **Recommendation:** accept as the Phase 1 nominal baseline with its documented limitations; reference policy s0. Report: `reports/Telos_Phase1_report.pdf`.
+
+## 2026-12-22 22:30 — Documentation check before Phase 2 (no experiments)
+
+Michael asked for a completeness check of the Phase 1 documentation. Changes:
+
+- **Raw data now in git.** Configs, training logs, evaluation CSVs and run summaries of 16 runs, about 45 CPU evaluation files and about 55 job logs had never been committed. They are now. The final policy of every run is also in git, force-added past the checkpoint ignore rule: 16 JAX actors at ~0.6 MB each, plus SB3 `final_model.zip` and `final_actor.npz`.
+- **Raw-data index:** `docs/phase1/raw_data/`, built by `experiments/build_raw_data_index.py` straight from the raw files. It has a README and CSV summaries (runs index, late-window survival, E030, E015/E021, E028) plus an inventory of all 1,547 raw files. Of those, 72 MB are in git and 1.7 GB are on this PC only: intermediate checkpoints, final training states, `data/e026`, and the third-party expert export in `runs/reference`.
+- **Report:** two sections added. Section 14 covers CPU vs GPU: what we tried, what worked and what didn't. Section 15 lists ideas to come back to.
+- **Link check:** every path the Phase 1 docs and logs reference exists (179 references checked).
+- `results/README.md` was stale and has been rewritten.
+- One invalid byte in COMPUTE_LOG has been fixed.

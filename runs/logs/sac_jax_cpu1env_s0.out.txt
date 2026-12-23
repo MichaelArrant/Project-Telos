@@ -1,0 +1,21 @@
+[sac_jax_cpu1env_s0]    50000 eval     475 surv 0% speed -0.03  182 steps/s
+[sac_jax_cpu1env_s0]   100000 eval     790 surv 0% speed 0.20  172 steps/s
+[sac_jax_cpu1env_s0]   150000 eval     824 surv 0% speed 0.27  167 steps/s
+[sac_jax_cpu1env_s0]   200000 eval    1172 surv 0% speed 0.07  162 steps/s
+[sac_jax_cpu1env_s0]   250000 eval    2321 surv 0% speed 0.21  159 steps/s
+[sac_jax_cpu1env_s0]   300000 eval    3325 surv 50% speed 0.07  154 steps/s
+[sac_jax_cpu1env_s0]   350000 eval    3622 surv 30% speed 0.19  151 steps/s
+[sac_jax_cpu1env_s0]   400000 eval    4110 surv 60% speed 0.28  149 steps/s
+[sac_jax_cpu1env_s0]   450000 eval    3583 surv 40% speed 0.12  148 steps/s
+[sac_jax_cpu1env_s0]   500000 eval    4790 surv 80% speed 0.31  148 steps/s
+[sac_jax_cpu1env_s0]   550000 eval    4119 surv 60% speed 0.17  148 steps/s
+[sac_jax_cpu1env_s0]   600000 eval    4153 surv 60% speed 0.18  148 steps/s
+[sac_jax_cpu1env_s0]   650000 eval    3380 surv 20% speed 0.23  148 steps/s
+[sac_jax_cpu1env_s0]   700000 eval    3516 surv 30% speed 0.29  148 steps/s
+[sac_jax_cpu1env_s0]   750000 eval    4199 surv 70% speed 0.31  148 steps/s
+[sac_jax_cpu1env_s0]   800000 eval    4840 surv 90% speed 0.10  148 steps/s
+[sac_jax_cpu1env_s0]   850000 eval    5363 surv 100% speed 0.51  148 steps/s
+[sac_jax_cpu1env_s0]   900000 eval    5134 surv 100% speed 0.31  148 steps/s
+[sac_jax_cpu1env_s0]   950000 eval    4994 surv 80% speed 0.44  148 steps/s
+[sac_jax_cpu1env_s0]  1000000 eval    4992 surv 90% speed 0.49  149 steps/s
+{"finished": "2026-12-22 02:06:43", "env_steps": 1000000, "wall_time_s": 6803.4, "eval_time_s": 72.4, "env_steps_per_s_overall": 147.0}

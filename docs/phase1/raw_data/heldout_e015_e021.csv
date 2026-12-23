@@ -1,0 +1,11 @@
+policy,simulator,episodes,survival,speed_mps,return_mean,raw_file
+jax_base_s0 (cpu),cpu,50,0.36,0.946,3630.0,results/stage2/heldout/cpu_sac_jax_hum_base_s0.json
+jax_base_s1 (cpu),cpu,50,0.98,1.129,5913.0,results/stage2/heldout/cpu_sac_jax_hum_base_s1.json
+jax_base_s2 (cpu),cpu,50,0.9,1.191,5667.5,results/stage2/heldout/cpu_sac_jax_hum_base_s2.json
+sb3_s0 (cpu),cpu,50,0.96,1.09,5812.7,results/stage2/heldout/cpu_sac_nominal_s0_3m.json
+sb3_s1 (cpu),cpu,50,1.0,1.463,6447.6,results/stage2/heldout/cpu_sac_nominal_s1_3m.json
+jax_base_s0 (mjx),mjx,50,0.52,0.979,4241.7,results/stage2/heldout/mjx_sac_jax_hum_base_s0.json
+jax_base_s1 (mjx),mjx,50,0.92,1.108,5581.2,results/stage2/heldout/mjx_sac_jax_hum_base_s1.json
+jax_base_s2 (mjx),mjx,50,0.92,1.199,5770.6,results/stage2/heldout/mjx_sac_jax_hum_base_s2.json
+sb3_s0 (mjx),mjx,50,1.0,1.11,6022.7,results/stage2/heldout/mjx_sac_nominal_s0_3m.json
+sb3_s1 (mjx),mjx,50,1.0,1.465,6449.9,results/stage2/heldout/mjx_sac_nominal_s1_3m.json

@@ -1,0 +1,11 @@
+sac_jax_hum_env32_s0    actor_1056000  surv   50%  ret    3915  speed 0.61  -
+sac_jax_hum_env32_s0    actor_1104000  surv  100%  ret    5379  speed 0.56  -
+sac_jax_hum_env32_s0    actor_1152000  surv   30%  ret    3154  speed 0.46  -
+sac_jax_hum_env32_s0    actor_1200000  surv   20%  ret    2957  speed 0.59  -
+sac_jax_hum_env32_s0    actor_1256000  surv   90%  ret    5223  speed 0.70  -
+sac_jax_hum_env32_s0    actor_1304000  surv   30%  ret    3172  speed 0.53  -
+sac_jax_hum_env32_s0    actor_1352000  surv   80%  ret    4558  speed 0.47  -
+sac_jax_hum_env32_s0    actor_1400000  surv   80%  ret    4703  speed 0.74  -
+sac_jax_hum_env32_s0    actor_1456000  surv   80%  ret    5079  speed 0.64  -
+sac_jax_hum_env32_s0    actor_1504000  surv  100%  ret    5477  speed 0.64  -
+sac_jax_hum_env32_s0: 0/10 of the last checkpoints pass Phase 1 on CPU

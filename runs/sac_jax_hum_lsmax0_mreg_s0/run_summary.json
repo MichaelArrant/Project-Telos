@@ -1,0 +1,9 @@
+{
+  "finished": "2026-12-22 13:21:25",
+  "env_steps": 3008000,
+  "grad_updates": 2998016,
+  "wall_time_s": 6021.8,
+  "first_chunk_incl_compile_s": 192.5,
+  "eval_time_s": 2510.1,
+  "env_steps_per_s_overall": 499.5
+}

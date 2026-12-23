@@ -1,0 +1,11 @@
+sac_jax_cpu1env_s0     actor_550000  surv   80%  ret    4563  speed 0.16  -
+sac_jax_cpu1env_s0     actor_600000  surv   10%  ret    2403  speed 0.14  -
+sac_jax_cpu1env_s0     actor_650000  surv   10%  ret    3050  speed 0.29  -
+sac_jax_cpu1env_s0     actor_700000  surv   30%  ret    3305  speed 0.25  -
+sac_jax_cpu1env_s0     actor_750000  surv   30%  ret    3242  speed 0.32  -
+sac_jax_cpu1env_s0     actor_800000  surv   80%  ret    4314  speed 0.12  -
+sac_jax_cpu1env_s0     actor_850000  surv  100%  ret    5351  speed 0.50  -
+sac_jax_cpu1env_s0     actor_900000  surv   80%  ret    4978  speed 0.29  -
+sac_jax_cpu1env_s0     actor_950000  surv  100%  ret    5257  speed 0.42  -
+sac_jax_cpu1env_s0    actor_1000000  surv   80%  ret    4912  speed 0.50  -
+sac_jax_cpu1env_s0: 0/10 of the last checkpoints pass Phase 1 on CPU
