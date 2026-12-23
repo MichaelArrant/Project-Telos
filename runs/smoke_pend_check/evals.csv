@@ -1,0 +1,2 @@
+env_steps,wall_s,return_mean,return_std,length_mean,survival_rate,alpha,entropy,q_mean
+2000,14.34,-1054.140625,116.37395477294922,200.0,1.0,0.605553388595581,0.19030337035655975,-51.59028244018555

@@ -1,0 +1,3 @@
+step,wall_time_s,survival_rate,return_mean,return_std,length_mean,x_distance_mean,x_speed_mean
+1000,6.6,0.0,89.63,2.39,18.7,-0.043,-0.152
+2000,19.3,0.0,72.2,0.21,16.0,-0.065,-0.272

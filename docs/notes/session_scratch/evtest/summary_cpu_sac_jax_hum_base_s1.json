@@ -1,0 +1,18 @@
+{
+  "run": "runs/sac_jax_hum_base_s1",
+  "sim": "CPU Gymnasium Humanoid-v5 (mujoco)",
+  "seeds": "1000-1009 (dev)",
+  "checkpoints": [
+    {
+      "checkpoint": "actor_3008000.pkl",
+      "survival": 0.9,
+      "return_mean": 5481.386733770509,
+      "return_std": 1624.6512950556894,
+      "length_mean": 911.5,
+      "speed_mps": 1.1019003076786948,
+      "passes_phase1": false
+    }
+  ],
+  "n_pass": 0,
+  "n": 1
+}

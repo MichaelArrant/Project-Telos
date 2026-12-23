@@ -1,0 +1,2 @@
+env_steps,wall_s,return_mean,return_std,length_mean,survival_rate,q0_mean,mc0_mean,alpha,entropy,q_mean,action_sat_frac,speed_mean,reward_contact,reward_ctrl,reward_forward,reward_survive
+16000,1090.72,nan,nan,1.0,0.0,nan,nan,nan,nan,nan,0.0,nan,nan,nan,nan,0.0

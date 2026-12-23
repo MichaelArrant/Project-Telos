@@ -1,0 +1,5 @@
+env_steps,grad_updates,wall_s,chunk_s,env_steps_per_s,episodes,ep_return,ep_len,frac_terminated,mean_step_reward,action_sat_frac,actor_grad_norm,actor_loss,alpha,alpha_loss,critic_grad_norm,critic_loss,entropy,log_std_mean,q_max,q_mean,q_min,target_mean
+4000,0,417.0,303.127,13.2,4000,nan,1.0,1.0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+8000,4000,671.85,254.642,15.7,4000,nan,1.0,1.0,nan,3.044577397304238e-06,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+12000,8000,707.34,35.474,112.8,4000,nan,1.0,1.0,nan,0.0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+16000,12000,742.9,35.537,112.6,4000,nan,1.0,1.0,nan,0.0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan

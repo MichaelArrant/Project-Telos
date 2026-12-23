@@ -1,0 +1,68 @@
+[
+  {
+    "step": 0,
+    "wall_s": 106.7,
+    "eval_reward": 84.91458892822266,
+    "eval_reward_std": 16.35967445373535,
+    "eval_len": 17.2265625,
+    "episode_forward_reward": 2.054513454437256,
+    "episode_reward_linvel": 2.054513454437256,
+    "episode_reward_alive": 86.1328125,
+    "episode_x_velocity": 1.6436107158660889
+  },
+  {
+    "step": 1310720,
+    "wall_s": 225.8,
+    "eval_reward": 359.1755065917969,
+    "eval_reward_std": 84.0586929321289,
+    "eval_len": 71.328125,
+    "episode_forward_reward": 8.01942253112793,
+    "episode_reward_linvel": 8.01942253112793,
+    "episode_reward_alive": 356.640625,
+    "episode_x_velocity": 6.415538311004639
+  },
+  {
+    "step": 2621440,
+    "wall_s": 249.6,
+    "eval_reward": 484.05535888671875,
+    "eval_reward_std": 78.78577423095703,
+    "eval_len": 92.59375,
+    "episode_forward_reward": 27.97150421142578,
+    "episode_reward_linvel": 27.97150421142578,
+    "episode_reward_alive": 462.96875,
+    "episode_x_velocity": 22.37720489501953
+  },
+  {
+    "step": 3932160,
+    "wall_s": 273.3,
+    "eval_reward": 575.6688842773438,
+    "eval_reward_std": 147.8267059326172,
+    "eval_len": 110.8359375,
+    "episode_forward_reward": 29.587980270385742,
+    "episode_reward_linvel": 29.587980270385742,
+    "episode_reward_alive": 554.1796875,
+    "episode_x_velocity": 23.67038345336914
+  },
+  {
+    "step": 5242880,
+    "wall_s": 297.1,
+    "eval_reward": 691.9239501953125,
+    "eval_reward_std": 147.25613403320312,
+    "eval_len": 128.9296875,
+    "episode_forward_reward": 56.73948669433594,
+    "episode_reward_linvel": 56.73948669433594,
+    "episode_reward_alive": 644.6484375,
+    "episode_x_velocity": 45.3915901184082
+  },
+  {
+    "step": 6553600,
+    "wall_s": 320.8,
+    "eval_reward": 884.4130859375,
+    "eval_reward_std": 254.32205200195312,
+    "eval_len": 161.375,
+    "episode_forward_reward": 89.60914611816406,
+    "episode_reward_linvel": 89.60914611816406,
+    "episode_reward_alive": 806.875,
+    "episode_x_velocity": 71.68731689453125
+  }
+]
