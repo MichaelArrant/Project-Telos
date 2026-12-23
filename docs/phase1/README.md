@@ -1,4 +1,7 @@
-# Phase 1 (nominal baseline): everything in one place
+# Phase 1: SAC walking baseline (complete)
+
+
+Start with the [report](report/Phase1_Report.pdf) or the [visuals gallery](Visuals.md).
 
 - `report/Phase1_Report.md` / `.pdf`: the full Phase 1 report (14 pages). It covers setup, every experiment E001–E030, the debugging history, results, limitations and the Phase 2 starting point. Rebuild the PDF with `.venv-report/Scripts/python.exe reports/md_to_pdf.py docs/phase1/report/Phase1_Report.md docs/phase1/report/Phase1_Report.pdf`.
 - `figures/`: every Phase 1 figure (copied from `docs/figures/phase1/`, exact files) plus new stills:

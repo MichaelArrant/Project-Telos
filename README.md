@@ -4,33 +4,96 @@
 
 **Learning Robust Humanoid Locomotion Under Non-Ideal Actuator Dynamics**
 
-Independent research by Michael Arrant. **Status: research design / preliminary planning.** No Telos training results or measured robustness improvements have been established.
+Independent research by **Michael Arrant**. Telos asks two things about a simulated humanoid whose walking policy is learned with Soft Actor-Critic (SAC):
+- How does it cope when its motors cannot respond instantly?
+- Does training under those limits make it more robust?
+
+Simulation only; **no physical deployment or safety claims**.
+
+[**Phase 1 report (PDF)**](docs/phase1/report/Phase1_Report.pdf) · [**Phase 1 visuals and videos**](docs/phase1/Visuals.md) · [**Project outline (PDF)**](docs/Project_Telos_Outline_Rev_0.3.pdf)
 
 ## Research question
 
-How do finite actuator dynamics affect the stability of reinforcement-learning-based humanoid locomotion, and can training under these constraints improve robustness without materially sacrificing nominal performance?
+How do non-ideal actuator dynamics affect the stability of reinforcement-learning-based humanoid locomotion, and can training under these physical constraints improve robustness without significantly sacrificing nominal performance?
 
-The project combines humanoid robot simulation, Soft Actor-Critic (SAC), control theory, physical dynamics, and quantitative validation. The core experimental variable is actuator bandwidth: how quickly an actuator can respond to a command.
+## Phases
 
-[**Preliminary project outline (PDF)**](docs/Project_Telos_Outline_Rev_0.3.pdf) — the original planning document, not a completed technical report. Its filename is Rev 0.3; the internal document headers say Rev 0.2.
+| Phase | Topic | Status | Folder |
+|---|---|---|---|
+| **Phase 0** | Mathematics study: SAC theory, control theory, actuator dynamics | In progress (separate study) | [docs/phase0](docs/phase0/) |
+| **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
+| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | Next | [docs/phase2](docs/phase2/) |
+| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | Planned | [docs/phase3](docs/phase3/) |
+| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Planned | [docs/phase4](docs/phase4/) |
 
-## Planned research roadmap
+## Phase 1: SAC walking baseline
 
-1. **Establish the baseline:** study SAC mathematics, verify the MuJoCo environment and train a reproducible nominal locomotion policy.
-2. **Model the actuator response:** validate the finite-bandwidth model and characterize locomotion failures as the response slows.
-3. **Investigate robust training:** select a constraint-aware training method based on baseline evidence; initially investigate dynamics randomization.
-4. **Evaluate trade-offs:** compare nominal and held-out actuator conditions using matched budgets and repeated trials. Report both improvements and failures.
+- **Our own SAC,** written in JAX, trains **256 humanoids in parallel on the GPU** (MuJoCo MJX).
+- **Speed:** a 3M-step run takes about **1 hour**, against **13.4 hours** for the standard Stable-Baselines3 (SB3) SAC on the CPU.
+- **Task:** the stock Gymnasium Humanoid-v5, unchanged.
 
-## Scope
+![Our three final policies and SB3 at the same moment of the same episode](docs/phase1/figures/four_policies_snapshot.png)
 
-One simulated humanoid, flat-ground forward locomotion, and model-free SAC. Latency and individual-joint sensitivity are optional extensions only after the core investigation. Learned world models are a possible future research direction, not a capability of the initial study. No physical deployment or safety claims.
+| Result | Value |
+|---|---|
+| Survival on 100 never-used start states (3 seeds, CPU and GPU simulators) | **99%** (SB3 reference: 97–98%) |
+| Walking speed of the final policies | 0.8–1.2 m/s |
+| Training time per 3M-step run | ~1.0 h (SB3: 13.4 h) |
+| GPU and CPU simulators agree | within 1 point of survival and 0.01 m/s |
+| First Phase 2 signal: slower actuators | every policy walks at 20 Hz and falls at 6 Hz or slower |
+
+**Limitations, documented rather than tuned away:**
+- Training is less steady than SB3's: about 85% vs 95% survival late in training.
+- One seed walks slowly (0.8 m/s).
+- Every SAC policy, SB3 included, has a stiff, jittery gait.
+
+The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown version](docs/phase1/report/Phase1_Report.md)) covers:
+- all 30 experiments;
+- every bug and how it was fixed;
+- what worked and what didn't;
+- ideas to come back to.
+
+![Reference policy walking, 8 frames 0.15 s apart](docs/phase1/figures/gait_filmstrip_seed0.png)
+
+## Documentation
+
+| Material | Where to find it |
+|---|---|
+| Phase 1 technical report | [PDF](docs/phase1/report/Phase1_Report.pdf) · [Markdown](docs/phase1/report/Phase1_Report.md) |
+| Visuals and videos | [Phase 1 gallery](docs/phase1/Visuals.md) · [Videos](docs/phase1/videos/) · [All figures](docs/phase1/figures/) |
+| Raw data (every run's settings, training logs, evaluations; Excel-ready summaries) | [Raw data index](docs/phase1/raw_data/README.md) · [Results](results/) · [Runs](runs/) |
+| Experiment log (every experiment, command and failure analysis, dated, append-only) | [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) |
+| Compute log | [COMPUTE_LOG.md](docs/COMPUTE_LOG.md) |
+| Literature and analysis notes | [docs/notes](docs/notes/) |
+| Reserved validation seeds | [VALIDATION_SEEDS.md](docs/VALIDATION_SEEDS.md) |
+| Original project outline | [Outline (PDF)](docs/Project_Telos_Outline_Rev_0.3.pdf) (filename Rev 0.3; the page headers say Rev 0.2) |
+| Interim reports from Phase 1 | [reports/](reports/) |
 
 ## Repository structure
 
-- [Documents](docs/) — research outline and future technical documentation.
-- [Source code](src/) — reserved for simulation, learning, and actuator-model implementation.
-- [Configuration](configs/) — reserved for versioned experiment settings.
-- [Experiments](experiments/) — reserved for training and evaluation workflows.
-- [Results](results/) — reserved for measured evidence, plots, and summaries.
+| Folder | Contents |
+|---|---|
+| [docs/](docs/) | One folder per phase (`phase0/` to `phase4/`), plus the experiment and compute logs, notes and plans |
+| [src/telos_sac/](src/telos_sac/) | Our SAC in JAX: networks, tanh-Gaussian policy, replay buffer, updates, environment adapters, training loop |
+| [experiments/](experiments/) | Evaluation, the MJX Humanoid-v5 environment (`mjx/`), analysis, media and run scripts |
+| [configs/](configs/) | The frozen Phase 1 baseline configuration |
+| [tests/](tests/) | SAC math unit tests and the update-by-update comparison with SB3 |
+| [runs/](runs/) | One folder per training run: settings, training log, evaluations, final policy |
+| [results/](results/) | All evaluation results (JSON, per episode) |
+| [reports/](reports/) | Report-building scripts and interim Phase 1 reports |
 
-No implementation, checkpoints or experimental data are included at this initial repository milestone.
+## Getting started
+
+```bash
+git clone https://github.com/MichaelArrant/Project-Telos.git
+cd Project-Telos
+python -m venv .venv
+.venv/Scripts/activate            # Windows (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements-lock.txt
+# Evaluate the Phase 1 reference policy on the CPU simulator (10 dev seeds):
+python experiments/evaluate.py --jax-actor runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_3008000.pkl
+```
+
+**GPU training** needs Linux (we use WSL2 Ubuntu-22.04) with JAX 0.6.2 (CUDA 12) and MuJoCo MJX 3.17.0. See section 3 of the [Phase 1 report](docs/phase1/report/Phase1_Report.md) and [the training plan](docs/plans/2026-12-21_jax_sac_plan.md).
+
+The final policy of every run is in the repository. The intermediate checkpoints (about 1.6 GB) are not.
