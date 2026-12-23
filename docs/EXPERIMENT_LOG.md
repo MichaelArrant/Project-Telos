@@ -1456,3 +1456,27 @@ Follow-up cells were run at 12, 8 and 15 Hz (`run_p2a_mjx_followup.sh`). Referen
 - **E2 warm start:** survival changes by −6 to +4 points across 8 cells.
 - **E3 seed halves** (35 cells): mean absolute difference 6 points, largest 30 points (ours s2, 15 Hz).
 - **E4 saturation threshold** (90, 95, 99%): the levels change, the ordering of policies does not.
+
+## 2026-12-23 11:40 — E037: Phase 3 round 1 (3A at 10, 6, 3 Hz; 3B randomized 3–30 Hz), training seed 0
+
+**Runs.** `experiments/run_phase3_fixed.sh`, 3M steps each, about 1.7 h each, all finished between 02:40 and 07:45. The thread session was offline from about 02:06, so the GPU sat idle from 07:45 to 11:24.
+
+**Evaluation.** CPU, seeds 4000–4049, plus 4050–4099 in the rule cells; `experiments/analyze_phase3.py`; ours s0–s2 on the same seeds.
+
+| Policy | Slow edge f_c50 (Hz) | Fast edge (Hz) | Survival, ideal motors | At training bandwidth |
+|---|---|---|---|---|
+| ours s0 (ideal) | 10.7 | none | 100% | 100% (ideal) |
+| trained 10 Hz | 8.7 | 36 | 1% | 72% (A1 fail) |
+| trained 6 Hz | 3.7 | 14 | 0% | 100% (A1 pass), 1.61 m/s |
+| trained 3 Hz | below 2 | 18 | 0% | 91% (A1 pass), only 0.28 m/s |
+| random 3–30 Hz | 7.2 | 40 | 49% | – |
+
+- **A3 (nominal cost) fails for all four.** A policy trained under a lag depends on the lag, and falls when motors are faster than in training.
+- **Odd result, checked:** to rule out a CPU-wrapper artifact, the 6 Hz policy was run with ideal motors on MJX. It survived 0%, matching the CPU.
+- **A2:** slow edges improve for the 6 Hz, 3 Hz and randomized policies. This is one training seed each, so a pilot, not a claim.
+- **3 Hz:** it survives by moving slowly (0.28 m/s), so survival alone overstates it.
+- **Errors found in my own plan and tooling:**
+  - A2 was worded with the sign reversed (corrected in PLAN.md Amendment 1).
+  - `analyze_sweep.rule` is tied to the Phase 2 policy names, and returned no cells; Phase 3 uses its own copy of the rule.
+
+**Next (launched 11:24):** `run_phase3_round2.sh`: wide randomization 3–200 Hz (3 seeds), 3–30 Hz (seeds 1 and 2), and 6 Hz (seed 1).

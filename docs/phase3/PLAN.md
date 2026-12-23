@@ -47,3 +47,13 @@ Saturation and tracking error (the Phase 2 precursors) are measured on saved che
 - Code: `src/telos_sac/train.py` (`--fc`), `src/telos_sac/envs.py`, `experiments/mjx/telos_humanoid_mjx.py` (`fc=`), and the randomization option added in 3B.
 - Raw data: `runs/p3_*`, `results/phase3/`, raw-data index in `docs/phase3/raw_data/README.md`.
 - Report: `docs/phase3/report/Phase3_Report.md` and PDF.
+
+## Amendment 1 (2026-12-23, after the first four runs; written before 3C-wide was launched)
+
+**Seen:** all four policies trained under a filter lose most or all survival with ideal motors (A3 fails). They fit the lag they were trained with.
+
+**Added run, 3C-wide:** bandwidth drawn log-uniformly from 3–200 Hz per episode, so near-ideal motors are part of training (at 200 Hz the filter passes 98% of a step within one physics step). Same configuration and acceptance criteria, training seeds 0, 1 and 2. This is a follow-up chosen after seeing results, and is reported as one.
+
+**Seed replicates (A2 needs at least two):** 3B (3–30 Hz) seeds 1 and 2, and 3A at 6 Hz seed 1.
+
+**Correction to A2 (same amendment).** A2 was worded backwards: "f_c50 exceeds ours s0's". A *lower* f_c50 means the policy survives slower motors, so the criterion is that the slow-side f_c50 is *below* ours s0's by more than the two intervals together. Because filter-trained policies also fail with fast motors, both edges of the working band are now reported.

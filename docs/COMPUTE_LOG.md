@@ -81,3 +81,5 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-23 | E034 | Noise floor (600 episodes) + 10 Hz replicas (600 episodes) | CPU, 4 workers | ~0.8M | ~4 min | n/a | `results/phase2/verification/noise_floor*.json` |
 | 2026-12-23 | E035 | Delay + joint-group sweeps (4,800 episodes) | CPU, 4 workers | ~3M | 485 s | n/a | `results/phase2/extensions/extensions.json` |
 | 2026-12-23 | E036 | Due-diligence checks (warm start, saturation thresholds, seed halves, reset) | CPU, 3 workers | ~0.6M | ~4 min | n/a | `results/phase2/edge_cases/edge_cases.json` |
+| 2026-12-23 | E037 | Phase 3 round 1: 4 training runs × 3.008M steps | RTX 2080 SUPER (WSL, MJX) | 12.0M | 24,460 s = 6.8 h | n/a | `runs/p3*/run_summary.json` |
+| 2026-12-23 | E037 | Phase 3 evaluation sweeps + baseline on seeds 4000–4099 | CPU, 3–4 workers | ~5M | ~12 min | n/a | `results/phase3/` |

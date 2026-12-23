@@ -31,6 +31,10 @@ POLICIES = {  # frozen final checkpoints (D012 condition 6)
     "sb3_s1": ("sb3", "runs/sac_nominal_s1_3m/final_actor.npz"),
     "base_s0": ("jax", "runs/sac_jax_hum_base_s0/checkpoints/actor_3008000.pkl"),  # Phase 1 run without the fixes
 }
+# Phase 3 (D013) policies, final checkpoints. Kept out of "all", which stays the six Phase 2 policies.
+P3_POLICIES = {n: ("jax", f"runs/{r}/checkpoints/actor_3008000.pkl") for n, r in (
+    ("p3_fc10_s0", "p3a_fc10_s0"), ("p3_fc6_s0", "p3a_fc6_s0"), ("p3_fc3_s0", "p3a_fc3_s0"), ("p3_rand_s0", "p3b_rand3to30_s0"))}
+
 FCS = [float("inf"), 40, 30, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2]
 MASS_G = None
 _ACT_CACHE = {}
@@ -64,7 +68,7 @@ def episode(job):
     from gait_analysis import load_actor
     name, fc, seed = job
     if name not in _ACT_CACHE:
-        _ACT_CACHE[name] = load_actor(*POLICIES[name])
+        _ACT_CACHE[name] = load_actor(*{**POLICIES, **P3_POLICIES}[name])
     act = _ACT_CACHE[name]
     env = gym.make("Humanoid-v5")
     filt = A.FilteredActuators(env, fc, log=True)
@@ -127,12 +131,14 @@ def main():
     p.add_argument("--out", required=True)
     a = p.parse_args()
     pols = list(POLICIES) if a.policies == "all" else a.policies.split(",")
+    POLICIES.update(P3_POLICIES)
     fcs = FCS if a.fcs == "all" else [float(x) for x in a.fcs.split(",")]
     seeds = parse_seeds(a.seeds)
     if a.cells:
         cells = [(c[0], float(c[1])) for c in json.loads(Path(a.cells).read_text())]
         jobs = [(n, fc, s) for n, fc in cells for s in seeds]
-        pols = sorted({c[0] for c in cells}, key=list(POLICIES).index)
+        pols = sorted({c[0] for c in cells}, key=list({**POLICIES, **P3_POLICIES}).index)
+        POLICIES.update(P3_POLICIES)
         fcs = [f for f in FCS if any(c[1] == f for c in cells)]
     else:
         jobs = [(n, fc, s) for n in pols for fc in fcs for s in seeds]
