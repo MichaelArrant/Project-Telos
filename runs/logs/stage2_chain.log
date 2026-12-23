@@ -60,3 +60,23 @@
 2026-12-22T17:18:59-06:00 end sac_jax_hum_pilot_p1_obsnorm_s0 rc=0
 2026-12-22T17:19:27-06:00 cpu-eval sac_jax_hum_pilot_p1_obsnorm_s0 rc=0
 2026-12-22T18:50:18-06:00 start sac_jax_hum_lsmax0_mreg_s1 (E029)
+2026-12-22T19:48:45-06:00 end sac_jax_hum_lsmax0_mreg_s1 rc=0
+2026-12-22T19:49:21-06:00 cpu-watcher sac_jax_hum_lsmax0_mreg_s1 rc=0
+2026-12-22T19:50:30-06:00 cpu-eval sac_jax_hum_lsmax0_mreg_s1 rc=0
+2026-12-22T19:50:30-06:00 start sac_jax_hum_lsmax0_mreg_s2 (E029)
+2026-12-22T20:47:22-06:00 end sac_jax_hum_lsmax0_mreg_s2 rc=0
+2026-12-22T20:48:21-06:00 cpu-watcher sac_jax_hum_lsmax0_mreg_s2 rc=0
+2026-12-22T20:49:25-06:00 cpu-eval sac_jax_hum_lsmax0_mreg_s2 rc=0
+2026-12-22T20:49:25-06:00 E029 done
+2026-12-22T20:49:30-06:00 start E030 final validation (100 reserved seeds)
+2026-12-22T20:50:18-06:00 E030 cpu jax s0 rc=0
+2026-12-22T20:56:41-06:00 E030 mjx jax s0 rc=0
+2026-12-22T20:57:27-06:00 E030 cpu jax s1 rc=0
+2026-12-22T21:03:45-06:00 E030 mjx jax s1 rc=0
+2026-12-22T21:04:29-06:00 E030 cpu jax s2 rc=0
+2026-12-22T21:10:46-06:00 E030 mjx jax s2 rc=0
+2026-12-22T21:12:06-06:00 E030 cpu sb3 s0 rc=0
+2026-12-22T21:18:29-06:00 E030 mjx sb3 s0 rc=0
+2026-12-22T21:19:50-06:00 E030 cpu sb3 s1 rc=0
+2026-12-22T21:26:11-06:00 E030 mjx sb3 s1 rc=0
+2026-12-22T21:26:11-06:00 end E030

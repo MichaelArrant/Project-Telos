@@ -1235,3 +1235,37 @@ Seed 0's existing 60 checkpoints were re-evaluated with the same CPU watcher (`r
 - **Candidates fixed in advance, final checkpoints only:** frozen JAX config s0/s1/s2 (`actor_3008000.pkl`) and SB3 s0/s1.
 - **Simulators:** CPU and MJX.
 - Michael's approval of this step covers rule 1 of `docs/VALIDATION_SEEDS.md`.
+
+## 2026-12-22 21:30 — E029 + E030 results: Phase 1 baseline frozen and validated once on the 100 reserved seeds
+
+**E029 (frozen config, seeds 1, 2; async CPU evals):**
+- Each run took 0.97 h / 0.95 h, vs 1.67 h for seed 0 with GPU evals. Async evals cut wall time by 42%.
+
+| CPU dev seeds 1000–1009 | survival 1.5–3M | speed 1.5–3M | last-10 passes | final ckpt |
+|---|---|---|---|---|
+| s0 | 91% | 1.07 | 6/10 | 100%, 1.19 m/s |
+| s1 | 81% | 0.71 | 2/10 | 100%, 0.79 m/s |
+| s2 | 83% | 0.89 | 3/10 | 70%, 1.17 m/s |
+| SB3 s0 / s1 | 95% / 94% | 1.19 / 1.27 | 8/10 / 9/10 | 100% |
+
+**E030 (final validation, 100 reserved seeds, final checkpoints fixed in advance, run once):**
+
+| policy | CPU survival | MJX survival | speed CPU / MJX |
+|---|---|---|---|
+| ours s0 | 100% | 99% | 1.20 / 1.20 |
+| ours s1 | 100% | 100% | 0.82 / 0.83 |
+| ours s2 | 96% | 97% | 1.19 / 1.19 |
+| SB3 s0 | 94% | 96% | 1.07 / 1.10 |
+| SB3 s1 | 100% | 100% | 1.46 / 1.46 |
+
+- Mean survival: ours 98.7% on CPU and 98.7% on MJX; SB3 97% / 98%.
+- Wall time: CPU about 45–80 s per policy, MJX about 410 s per policy, 37 min total.
+- The reserved seeds are now used for this candidate set. If Phase 2 needs a fresh untouched set, draw a new one (rule 4).
+
+**Reading:**
+- At the final checkpoints our baseline is level with SB3 on unseen seeds, on both simulators.
+- The remaining gap is in **steadiness during training**: late-window survival is about 85% vs 95%, with 2–6/10 passes vs 8–9/10.
+- Seed 1 is a slow walker (0.8 m/s).
+- Seed 2's dev-seed final checkpoint (70%) vs reserved (96%) shows how noisy 10-seed evals are.
+
+**Recommendation:** accept as the Phase 1 nominal baseline with its documented limitations; reference policy s0. Report: `reports/Telos_Phase1_report.pdf`.

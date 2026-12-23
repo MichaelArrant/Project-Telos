@@ -68,3 +68,6 @@ Note: from 22:25 on, E004 and E005 share the machine (combined ~132 steps/s, E00
 | 2026-12-22 | Pilot P2 exploration config (sac_jax_hum_pilot_p2_explore_s0, 1M) | RTX 2080 SUPER (WSL, MJX) | 0.66 h (compile 215 s, evals 867 s) | 427 env steps/s overall |
 | 2026-12-22 | Pilot P1 obs-norm (sac_jax_hum_pilot_p1_obsnorm_s0, 1M) | RTX 2080 SUPER (WSL, MJX) | 0.68 h (compile 189 s, evals 957 s) | 416 env steps/s overall |
 | 2026-12-22 | E028 actuator-bandwidth sweep (5 policies x 8 cutoffs x 20 seeds) | CPU, 4 workers | 41 s | – |
+| 2026-12-22 | E029 frozen config s1 (sac_jax_hum_lsmax0_mreg_s1, 3M, async CPU evals) | RTX 2080 SUPER (WSL, MJX) + CPU watcher | 0.97 h (compile 38 s, GPU evals 281 s) | 860 env steps/s overall |
+| 2026-12-22 | E029 frozen config s2 (sac_jax_hum_lsmax0_mreg_s2, 3M, async CPU evals) | RTX 2080 SUPER (WSL, MJX) + CPU watcher | 0.95 h (compile 36 s, GPU evals 271 s) | 882 env steps/s overall |
+| 2026-12-22 | E030 final validation, 100 reserved seeds (5 policies, CPU + MJX) | CPU + RTX 2080 SUPER (WSL, MJX) | 0.61 h wall (MJX ~410 s per policy) | – |

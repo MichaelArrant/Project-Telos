@@ -1,0 +1,25 @@
+telos_jax_sac: survival 100%  return 6122.6 +/- 23.8  length 1000  x_dist 17.96 m  speed 1.20 m/s
+wrote results/stage2/validation/cpu_jax_capreg_s0.json
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 99%  return 6086.8 +/- 341.9  length 994  x_dist 17.83 m  speed 1.20 m/s  (414s)
+telos_jax_sac: survival 100%  return 5701.1 +/- 38.7  length 1000  x_dist 12.35 m  speed 0.82 m/s
+wrote results/stage2/validation/cpu_jax_capreg_s1.json
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 100%  return 5703.5 +/- 40.6  length 1000  x_dist 12.38 m  speed 0.83 m/s  (410s)
+telos_jax_sac: survival 96%  return 5992.5 +/- 532.4  length 985  x_dist 17.64 m  speed 1.19 m/s
+wrote results/stage2/validation/cpu_jax_capreg_s2.json
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+telos_jax_sac [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 97%  return 5961.6 +/- 737.8  length 980  x_dist 17.54 m  speed 1.19 m/s  (410s)
+sac: survival 94%  return 5700.4 +/- 1269.4  length 948  x_dist 15.67 m  speed 1.07 m/s
+wrote results/stage2/validation/cpu_sb3_s0.json
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+sb3_sac_npz [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 96%  return 5818.4 +/- 1027.7  length 966  x_dist 16.08 m  speed 1.10 m/s  (414s)
+sac: survival 100%  return 6446.9 +/- 34.6  length 1000  x_dist 21.94 m  speed 1.46 m/s
+wrote results/stage2/validation/cpu_sb3_s1.json
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+sb3_sac_npz [MJX {'integrator': 'rk4', 'iterations': 4, 'ls_iterations': 8}]: survival 100%  return 6445.5 +/- 35.7  length 1000  x_dist 21.91 m  speed 1.46 m/s  (413s)
