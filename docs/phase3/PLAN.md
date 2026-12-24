@@ -57,3 +57,9 @@ Saturation and tracking error (the Phase 2 precursors) are measured on saved che
 **Seed replicates (A2 needs at least two):** 3B (3–30 Hz) seeds 1 and 2, and 3A at 6 Hz seed 1.
 
 **Correction to A2 (same amendment).** A2 was worded backwards: "f_c50 exceeds ours s0's". A *lower* f_c50 means the policy survives slower motors, so the criterion is that the slow-side f_c50 is *below* ours s0's by more than the two intervals together. Because filter-trained policies also fail with fast motors, both edges of the working band are now reported.
+
+## Amendment 2 (2026-12-23 22:15, after round 2; written before 3D was launched)
+
+**Seen:** 3C-wide meets A2 with all three seeds, but ideal-motor survival is 98%, 86% and 93%, so A3 (at least 95%) passes for only one seed.
+
+**Added run, 3D:** the 3C configuration, with 25% of episodes given ideal motors. Seeds 0, 1 and 2; same criteria. It is a follow-up chosen after seeing results.

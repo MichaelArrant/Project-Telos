@@ -1486,3 +1486,19 @@ Follow-up cells were run at 12, 8 and 15 Hz (`run_p2a_mjx_followup.sh`). Referen
 Run on spare CPU cores during round-2 training: `extensions.py --policies ours_s0,ours_s1,ours_s2,p3_* --seeds 4000-4049 --workers 6`, 5,600 episodes, 294 s. Results: `results/phase3/extensions/round1_delay_groups.json`.
 - Pure delay, survival at 15 ms: ideal-motor seeds 12–42%, random 3–30 Hz 16%, trained at 10 Hz 8%, trained at 6 or 3 Hz 0%. Filter training did not buy tolerance to a longer pure delay.
 - **Confound, noted:** the joint-group test keeps the other groups ideal, which is itself a failure condition for filter-trained policies. Those cells are not interpretable per group.
+
+## 2026-12-23 22:30 — E038: Phase 3 round 2 results; 3D launched
+
+**Runs.** `run_phase3_round2.sh`, six 3M-step runs, 11:30 to 20:48, all finished. The session-bound CPU evaluator stopped after the first model; the other five were evaluated by hand at 22:07. Seeds 4000–4049, plus 4050–4099 in rule cells.
+
+| Trained with | Slow-side f_c50, Hz (seeds) | Ideal-motor survival (seeds) |
+|---|---|---|
+| random 3–200 Hz | 3.8, 2.9, 2.9 | 98, 86, 93% |
+| random 3–30 Hz | 7.2, 2.8, 3.9 | 49, 92, 50% |
+| fixed 6 Hz | 3.7, 2.9 | 0, 0% |
+| ideal (reference) | 10.7, 9.4, 15.0 | 100, 100, 97% |
+
+- **A2** is met by all three 3–200 Hz seeds. **A3** survival is met by one of three.
+- **Odd result:** 3–30 Hz seeds differ a lot (f_c50 2.8 to 7.2 Hz; ideal-motor survival 49 to 92%). One seed would have misled.
+- **Next:** 3D (Amendment 2), launched 22:14: 3–200 Hz plus 25% ideal-motor episodes, seeds 0–2 (`run_phase3_round3.sh`). New option `--fc-ideal`; with it at 0 the code path is unchanged.
+- **Idle time:** GPU idle 20:48–22:14.

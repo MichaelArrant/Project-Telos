@@ -93,3 +93,5 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-23 | E037 | MJX ideal-motor check of the 6 Hz policy (50 episodes) | cuda (WSL) | ~8k | 407 s | n/a | `runs/logs/p3_round2.log` |
 | 2026-12-23 | E038 | Phase 3 round 2: 6 training runs, launched 11:24 | RTX 2080 SUPER (WSL, MJX) | 18M planned | running (~10 h expected) | | `runs/p3*/run_summary.json` |
 | 2026-12-23 | E039 | Round-1 delay + joint-group tests (5,600 episodes), alongside round-2 training | CPU, 6 workers | ~4M | 294 s | n/a | `results/phase3/extensions/` |
+| 2026-12-23 | E038 | Phase 3 round 2: 6 training runs × 3.008M steps, 11:30–20:48 | RTX 2080 SUPER (WSL, MJX) | 18.0M | ~9.3 h | n/a | `runs/p3*/run_summary.json` |
+| 2026-12-23 | E038 | Round-2 CPU evaluation sweeps | CPU, 3–6 workers | ~3M | ~10 min | n/a | `results/phase3/sweep/` |

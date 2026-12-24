@@ -1,0 +1,15 @@
+650 episodes on 6 workers
+p3_wide_s1 fc   inf surv  86% speed  1.22
+p3_wide_s1 fc    40 surv  96% speed  0.87
+p3_wide_s1 fc    30 surv  98% speed  0.86
+p3_wide_s1 fc    20 surv 100% speed  0.91
+p3_wide_s1 fc    15 surv 100% speed  1.04
+p3_wide_s1 fc    12 surv 100% speed  1.10
+p3_wide_s1 fc    10 surv  98% speed  1.08
+p3_wide_s1 fc     8 surv  94% speed  1.05
+p3_wide_s1 fc     6 surv  96% speed  1.03
+p3_wide_s1 fc     5 surv  94% speed  1.00
+p3_wide_s1 fc     4 surv  88% speed  0.94
+p3_wide_s1 fc     3 surv  62% speed  0.80
+p3_wide_s1 fc     2 surv   0% speed  0.50
+wrote results\phase3\sweep\p3_p3_wide_s1.json  wall 59 s

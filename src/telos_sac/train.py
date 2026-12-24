@@ -55,6 +55,7 @@ class TrainConfig:
     fc: float = 0.0                  # Phase 3 (D013): actuator bandwidth in Hz for the humanoid; 0 = nominal (no filter)
     fc_lo: float = 0.0               # Phase 3B: if fc_lo and fc_hi > 0, bandwidth drawn log-uniformly per episode
     fc_hi: float = 0.0
+    fc_ideal: float = 0.0            # Phase 3D: share of randomized episodes with ideal motors
     run_name: str = "debug"
     seed: int = 0
     num_envs: int = 1
@@ -78,12 +79,12 @@ class TrainConfig:
     runs_dir: str = "runs"
 
 
-def make_env(name, fc=0.0, fc_lo=0.0, fc_hi=0.0):
+def make_env(name, fc=0.0, fc_lo=0.0, fc_hi=0.0, fc_ideal=0.0):
     if name == "pendulum":
         return envs_mod.Pendulum()
     if name == "humanoid":
         if fc_lo > 0 and fc_hi > 0:
-            return envs_mod.MJXHumanoid(fc_range=(fc_lo, fc_hi))
+            return envs_mod.MJXHumanoid(fc_range=(fc_lo, fc_hi), fc_ideal_frac=fc_ideal)
         return envs_mod.MJXHumanoid(fc=fc if fc > 0 else None)
     raise ValueError(name)
 
@@ -295,7 +296,7 @@ def train(tc: TrainConfig, sc: SACConfig, env=None):
     if run_dir.exists():
         raise SystemExit(f"{run_dir} exists; refusing to overwrite")
     run_dir.mkdir(parents=True)
-    env = env or make_env(tc.env, tc.fc, tc.fc_lo, tc.fc_hi)
+    env = env or make_env(tc.env, tc.fc, tc.fc_lo, tc.fc_hi, tc.fc_ideal)
     t_start = time.time()
     reset_fn, chunk, evaluate, grad_steps = build(tc, sc, env)
     config = {"train": asdict(tc), "sac": sc.to_dict(), "grad_steps_per_vec_step": grad_steps,
@@ -431,7 +432,7 @@ def main():
     vals["checkpoint"] = str(vals["checkpoint"]).lower() not in ("false", "0", "no")
     vals["obs_norm"] = str(vals["obs_norm"]).lower() in ("true", "1", "yes")
     tc = TrainConfig(**vals)
-    env = make_env(tc.env, tc.fc, tc.fc_lo, tc.fc_hi)
+    env = make_env(tc.env, tc.fc, tc.fc_lo, tc.fc_hi, tc.fc_ideal)
     sc = SACConfig(obs_dim=env.obs_dim, act_dim=env.act_dim, hidden=tuple(int(h) for h in a.hidden.split(",")),
                    gamma=a.gamma, tau=a.tau, lr=a.lr, batch_size=a.batch_size, init_alpha=a.init_alpha,
                    target_entropy=a.target_entropy, layer_norm=a.layer_norm, target_reduce=a.target_reduce,

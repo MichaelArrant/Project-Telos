@@ -3,7 +3,13 @@ phase,kind,job,device,env_steps,wall_s,finished
 3,training,p3a_fc10_s0,GPU (RTX 2080 SUPER),3008000,6190.3,2026-12-23 02:40:36
 3,training,p3a_fc3_s0,GPU (RTX 2080 SUPER),3008000,6055.0,2026-12-23 06:03:13
 3,training,p3a_fc6_s0,GPU (RTX 2080 SUPER),3008000,6090.8,2026-12-23 04:22:12
+3,training,p3a_fc6_s1,GPU (RTX 2080 SUPER),3008000,5446.3,2026-12-23 17:44:25
 3,training,p3b_rand3to30_s0,GPU (RTX 2080 SUPER),3008000,6124.4,2026-12-23 07:45:22
+3,training,p3b_rand3to30_s1,GPU (RTX 2080 SUPER),3008000,5469.8,2026-12-23 14:42:20
+3,training,p3b_rand3to30_s2,GPU (RTX 2080 SUPER),3008000,5485.1,2026-12-23 20:47:56
+3,training,p3c_wide3to200_s0,GPU (RTX 2080 SUPER),3008000,6002.3,2026-12-23 13:11:04
+3,training,p3c_wide3to200_s1,GPU (RTX 2080 SUPER),3008000,5468.6,2026-12-23 16:13:34
+3,training,p3c_wide3to200_s2,GPU (RTX 2080 SUPER),3008000,5515.0,2026-12-23 19:16:25
 1,training,sac_jax_cpu1env_s0,GPU learner + CPU simulation,1000000,6803.4,2026-12-22 02:06:43
 1,training,sac_jax_hum_base_s0,GPU (RTX 2080 SUPER),3008000,6140.8,2026-12-21 19:37:07
 1,training,sac_jax_hum_base_s1,GPU (RTX 2080 SUPER),3008000,5706.7,2026-12-21 21:12:18
@@ -52,10 +58,18 @@ phase,kind,job,device,env_steps,wall_s,finished
 2,evaluation,results/phase2/verification/mjx/ours_s0_fc_nominal.json,GPU (MJX),,457.9,
 2,evaluation,results/phase2/verification/verification_cpu.json,CPU,,7.4,
 3,evaluation,results/phase3/baseline/nominal_policies_4000.json,CPU,,218.0,
+3,evaluation,results/phase3/extensions/round1_delay_groups.json,CPU,,294.0,
 3,evaluation,results/phase3/mjx_check/p3_fc6_s0_nominal.json,GPU (MJX),,407.5,
 3,evaluation,results/phase3/smoke_env.json,CPU,,327.6,
 3,evaluation,results/phase3/sweep/p3_50.json,CPU,,237.5,
 3,evaluation,results/phase3/sweep/p3_extra.json,CPU,,280.3,
+3,evaluation,results/phase3/sweep/p3_extra2.json,CPU,,149.3,
+3,evaluation,results/phase3/sweep/p3_p3_fc6_s1.json,CPU,,37.9,
+3,evaluation,results/phase3/sweep/p3_p3_rand_s1.json,CPU,,66.3,
+3,evaluation,results/phase3/sweep/p3_p3_rand_s2.json,CPU,,53.5,
+3,evaluation,results/phase3/sweep/p3_p3_wide_s1.json,CPU,,59.0,
+3,evaluation,results/phase3/sweep/p3_p3_wide_s2.json,CPU,,63.2,
+3,evaluation,results/phase3/sweep/p3_wide_s0.json,CPU,,106.6,
 1,evaluation,results/sanity/eval_pretrained_ref.json,CPU,,7.5,
 1,evaluation,results/sanity/eval_pretrained_ref_repeat.json,CPU,,7.5,
 1,evaluation,results/sanity/eval_random.json,CPU,,0.2,

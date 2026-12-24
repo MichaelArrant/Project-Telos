@@ -56,7 +56,7 @@ class TelosHumanoidV5(Env):
     def __init__(self, xml=None, integrator="rk4", iterations=4, ls_iterations=8,
                  forward_reward_weight=1.25, ctrl_cost_weight=0.1, contact_cost_weight=5e-7,
                  contact_cost_max=10.0, healthy_reward=5.0, healthy_z_range=(1.0, 2.0),
-                 reset_noise_scale=1e-2, terminate_when_unhealthy=True, fc=None, fc_range=None):
+                 reset_noise_scale=1e-2, terminate_when_unhealthy=True, fc=None, fc_range=None, fc_ideal_frac=0.0):
         self.mj_model = load_mj_model(xml, integrator, iterations, ls_iterations)
         self.sys = mjx.put_model(self.mj_model)
         self._init_q = jnp.array(self.mj_model.qpos0)
@@ -73,6 +73,10 @@ class TelosHumanoidV5(Env):
         # randomization). alpha and g are carried per episode in state.info, so both fixed and random use one path.
         self.fc_range = None if fc_range is None else (float(fc_range[0]), float(fc_range[1]))
         self._h = float(self.mj_model.opt.timestep)
+        # Phase 3D: share of randomized episodes that get ideal motors (alpha = 1, g = 0).
+        self.fc_ideal_frac = float(fc_ideal_frac)
+        if self.fc_ideal_frac:
+            self.config["fc_ideal_frac"] = self.fc_ideal_frac
         if self.fc is not None:
             self.config["fc"] = self.fc
         if self.fc_range is not None:
@@ -120,6 +124,11 @@ class TelosHumanoidV5(Env):
             h = self._h
             info = {"act": jnp.zeros(self._nu), "alpha": 1.0 - jnp.exp(-h / tau),
                     "g": (tau / h) * (1.0 - jnp.exp(-h / tau)), "fc": fc}
+            if self.fc_ideal_frac:
+                ideal = jax.random.uniform(jax.random.fold_in(rng, 11)) < self.fc_ideal_frac
+                info["alpha"] = jnp.where(ideal, 1.0, info["alpha"])
+                info["g"] = jnp.where(ideal, 0.0, info["g"])
+                info["fc"] = jnp.where(ideal, jnp.inf, info["fc"])
         return State(d, obs, zero, zero, self._metrics(x_position=qpos[0]), info)
 
     def step(self, state, action):
