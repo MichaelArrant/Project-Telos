@@ -1531,3 +1531,9 @@ A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3�
 **Why.** Michael asked that the record show clearly who ran the project.
 
 **Correction.** Michael Arrant orchestrated the project and made the decisions. Claude wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction. This applies to every earlier entry, including those written in the first person. Past entries are left as written, per the append-only rule. No experiment was run and no result changed.
+
+## 2026-12-24 — Phase 1 study guide (education only, no training)
+
+- Built at Michael's direction, after he paused experimental work before Phase 4: `docs/phase1/study_guide/` (97-slide PDF, editable source, figures). Claude wrote it; awaiting Michael's review.
+- **No training or new experiment.** `extract_examples.py` played one deterministic CPU episode (reference policy, dev seed 1000, 1000 steps, survived) for the worked example, renders and gait plots. Compute: CPU only, a few minutes in total including reruns; no GPU.
+- **Observation from that one episode (not a result):** raw foot contact shows neither foot down 29% of the time, both down 8%, about 14–16 on/off changes per foot per second. One episode, unfiltered contacts; flight time was not quantified in earlier reports. Listed in the guide as an open question.
