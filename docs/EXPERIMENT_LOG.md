@@ -1547,3 +1547,13 @@ A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3�
 **Not done.** No training, pilot, benchmark, simulation or test; no code, dependency or baseline change. Compute: none beyond rendering the PDF.
 
 **Recommendation recorded (not approved).** A PPO comparison would be useful as a check that the actuator findings are not special to SAC; FastSAC, FastTD3 and TD3 are not recommended now.
+
+## 2026-12-24 — Phase 2 and Phase 3 study guides (education only, no training)
+
+**Why.** Michael asked for guides for Phases 2 and 3 after the literature review, with the same approach as Phase 1.
+
+**What was done.** `docs/phase2/study_guide/` (63 slides) and `docs/phase3/study_guide/` (51 slides), built from saved results, formulas and existing figures. The Phase 1 layout engine got a phase-number setting; a rebuild still gives 97 slides.
+
+**Not done.** No training, pilot or simulation. Compute: a few minutes of CPU to draw figures and build PDFs.
+
+**Noticed while writing (from existing data).** The second fixed-6 Hz run survives 69% at 6 Hz (seed 0: 100%), below the 80% learnability mark. The Phase 3 report states the A1 pass for seed 0 only.

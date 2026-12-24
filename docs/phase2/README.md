@@ -1,5 +1,7 @@
 # Phase 2: Actuator dynamics
 
+To learn this phase from the beginning, use the [study guide](study_guide/Telos_Phase2_Study_Guide.pdf) ([about it](study_guide/README.md)).
+
 **Status:** Complete. Stages 2A–2C (D012: frozen policies, original reward, no training), then the deferred delay and joint-group sweeps and due-diligence checks. Training under the filter (former Stage 2D) is in [Phase 3](../phase3/).
 
 Start with the [report](report/Phase2_Report.pdf) ([Markdown](report/Phase2_Report.md)).

@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 FIG = HERE / "figures"
 OUT = HERE / "Telos_Phase1_Study_Guide.pdf"
+PHASE = 1  # other phases reuse this engine and change PHASE, FIG and OUT
 GITHUB = "https://github.com/MichaelArrant/Project-Telos/blob/main/"
 W, H, M = 960, 540, 38
 
@@ -192,7 +193,7 @@ def chrome(c, lesson, title, number, total, sources):
     c.drawString(M, H - 28, f"LESSON {lesson}  ·  {LESSONS[lesson][0].upper()}")
     c.setFillColor(MUT)
     c.setFont("DV", 9)
-    c.drawRightString(W - M, H - 28, "Project Telos · Phase 1 study guide")
+    c.drawRightString(W - M, H - 28, f"Project Telos · Phase {PHASE} study guide")
     c.setFillColor(INK)
     size = 23
     while pdfmetrics.stringWidth(title, "DVB", size) > W - 2 * M:
@@ -223,7 +224,7 @@ def chrome(c, lesson, title, number, total, sources):
 
 def build():
     c = canvas.Canvas(str(OUT), pagesize=(W, H))
-    c.setTitle("Project Telos: Phase 1 study guide")
+    c.setTitle(f"Project Telos: Phase {PHASE} study guide")
     c.setAuthor("Michael Arrant (project lead); drafted by Claude")
     total = len(SLIDES)
     seen = set()

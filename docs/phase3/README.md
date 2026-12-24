@@ -1,5 +1,7 @@
 # Phase 3: Robust learning
 
+To learn this phase from the beginning, use the [study guide](study_guide/Telos_Phase3_Study_Guide.pdf) ([about it](study_guide/README.md)).
+
 **Status:** experiments finished and reported (Dec 24, 2026); awaiting review. Plan and acceptance criteria: [PLAN.md](PLAN.md). Data: [raw_data/](raw_data/README.md). Results and lessons learned: [report (PDF)](report/Phase3_Report.pdf). Validation protocol: [VALIDATION_P3.md](VALIDATION_P3.md).
 
 ![Survival and speed by test bandwidth, fresh seeds](figures/p3_final_curves.png)
