@@ -38,9 +38,20 @@ A1 applies only to fixed-bandwidth runs: 6 Hz seed 0 and 3 Hz pass; 10 Hz fails 
 
 **Running now (Amendment 2):** 3D, the 3–200 Hz configuration with 25% of episodes on ideal motors, three seeds.
 
-## 4. Round 1 under pure delay
+## 4. Pure delay and single slowed joint groups
 
-Filter training did not buy tolerance to a longer pure delay: at 15 ms, survival was 16% or less for every round-1 filter-trained policy, against 12–42% for the ideal-motor seeds (E039). The joint-group test is not interpretable for policies that fail with ideal motors.
+Survival under a 15 ms pure command delay with ideal motors (E039, E040):
+
+| Trained with | Survival at 15 ms, by seed |
+|---|---|
+| random 3–200 Hz | 82, 46, 84% |
+| random 3–30 Hz | 16, 60, 48% |
+| ideal motors | 42, 26, 12% |
+| any fixed bandwidth | 0–8% |
+
+- Randomized training also helps with delay, which it was not trained on, but the seeds differ a lot. Fixed-bandwidth training does not help.
+- All policies fail at 30 ms.
+- With one joint group slowed, no group is consistently critical for the 3–200 Hz policies. The test is not interpretable for policies that fail with ideal motors.
 
 ## 5. Limits
 

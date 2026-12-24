@@ -1502,3 +1502,10 @@ Run on spare CPU cores during round-2 training: `extensions.py --policies ours_s
 - **Odd result:** 3–30 Hz seeds differ a lot (f_c50 2.8 to 7.2 Hz; ideal-motor survival 49 to 92%). One seed would have misled.
 - **Next:** 3D (Amendment 2), launched 22:14: 3–200 Hz plus 25% ideal-motor episodes, seeds 0–2 (`run_phase3_round3.sh`). New option `--fc-ideal`; with it at 0 the code path is unchanged.
 - **Idle time:** GPU idle 20:48–22:14.
+
+## 2026-12-23 22:25 — E040: round-2 policies under pure delay and single slowed joint groups
+
+`extensions.py`, 4,800 episodes, seeds 4000–4049, 342 s. Results: `results/phase3/extensions/round2_delay_groups.json`.
+- Pure delay, survival at 15 ms: 3–200 Hz seeds 82, 46, 84%; 3–30 Hz seeds 1 and 2: 60, 48%; fixed 6 Hz: 0%. Ideal-motor seeds: 12–42% (E039). All randomized and ideal policies fail at 30 ms.
+- **This narrows the E039 statement.** "Filter training did not buy delay tolerance" holds for the round-1 policies; the round-2 randomized policies do tolerate a 15 ms delay better than the ideal-motor seeds, with a large seed spread.
+- Joint groups: no group is consistently critical for the 3–200 Hz policies; which one hurts differs by seed.

@@ -35,7 +35,8 @@ POLICIES = {  # frozen final checkpoints (D012 condition 6)
 P3_POLICIES = {n: ("jax", f"runs/{r}/checkpoints/actor_3008000.pkl") for n, r in (
     ("p3_fc10_s0", "p3a_fc10_s0"), ("p3_fc6_s0", "p3a_fc6_s0"), ("p3_fc3_s0", "p3a_fc3_s0"), ("p3_rand_s0", "p3b_rand3to30_s0"),
     ("p3_wide_s0", "p3c_wide3to200_s0"), ("p3_rand_s1", "p3b_rand3to30_s1"), ("p3_wide_s1", "p3c_wide3to200_s1"),
-    ("p3_fc6_s1", "p3a_fc6_s1"), ("p3_wide_s2", "p3c_wide3to200_s2"), ("p3_rand_s2", "p3b_rand3to30_s2"))}
+    ("p3_fc6_s1", "p3a_fc6_s1"), ("p3_wide_s2", "p3c_wide3to200_s2"), ("p3_rand_s2", "p3b_rand3to30_s2"),
+    ("p3_ideal_s0", "p3d_wideideal_s0"), ("p3_ideal_s1", "p3d_wideideal_s1"), ("p3_ideal_s2", "p3d_wideideal_s2"))}
 
 FCS = [float("inf"), 40, 30, 20, 15, 12, 10, 8, 6, 5, 4, 3, 2]
 MASS_G = None
