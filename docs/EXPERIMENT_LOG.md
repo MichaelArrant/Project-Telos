@@ -1537,3 +1537,13 @@ A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3�
 - Built at Michael's direction, after he paused experimental work before Phase 4: `docs/phase1/study_guide/` (97-slide PDF, editable source, figures). Claude wrote it; awaiting Michael's review.
 - **No training or new experiment.** `extract_examples.py` played one deterministic CPU episode (reference policy, dev seed 1000, 1000 steps, survived) for the worked example, renders and gait plots. Compute: CPU only, a few minutes in total including reruns; no GPU.
 - **Observation from that one episode (not a result):** raw foot contact shows neither foot down 29% of the time, both down 8%, about 14–16 on/off changes per foot per second. One episode, unfiltered contacts; flight time was not quantified in earlier reports. Listed in the guide as an open question.
+
+## 2026-12-24 — Algorithm literature review (reading only)
+
+**Why.** Michael asked for a focused review of SAC, PPO, TD3, FastSAC and FastTD3 and a feasibility assessment, while experimental work is paused.
+
+**What was done.** Web search and reading of published papers, plus our existing logs. Output: `docs/notes/2026-12-24_algorithm_review.md` (and `.pdf`, 5 pages).
+
+**Not done.** No training, pilot, benchmark, simulation or test; no code, dependency or baseline change. Compute: none beyond rendering the PDF.
+
+**Recommendation recorded (not approved).** A PPO comparison would be useful as a check that the actuator findings are not special to SAC; FastSAC, FastTD3 and TD3 are not recommended now.
