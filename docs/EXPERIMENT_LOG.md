@@ -2,6 +2,8 @@
 
 Append-only, dated record of every Telos experiment: what was run, why, exact commands, versions, seeds, configs and results. Oldest first. Never edit a past entry; add a correction entry instead. Any failure or odd result gets a failure analysis (symptom, hypotheses, evidence, cause, fix).
 
+**Roles.** Michael Arrant orchestrates the project and makes the decisions. Claude, an AI coding agent, wrote the code and kept this log while helping conduct the experiments, with Michael's explicit permission and under Michael's direction. Where an entry says "I" or "my", it is Claude writing in that assisting role.
+
 Times are local (US Central, UTC-6). Commands run from the repo root with `.venv` (see `requirements-lock.txt`).
 
 ---
@@ -1521,3 +1523,11 @@ Protocol `docs/phase3/VALIDATION_P3.md`, committed (1f01083) before any episode.
 A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3–200 Hz 2 of 3, 3–200 Hz + ideal 2 of 3. No method passes A3 on all seeds. Development and fresh-seed results agree within 0.5 Hz and 10 points.
 
 **Stop.** Michael's instruction (2026-12-23 late evening): finish Phase 3, do not start Phase 4, review together next.
+
+---
+
+## 2026-12-24 — Correction: roles and attribution
+
+**Why.** Michael asked that the record show clearly who ran the project.
+
+**Correction.** Michael Arrant orchestrated the project and made the decisions. Claude wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction. This applies to every earlier entry, including those written in the first person. Past entries are left as written, per the append-only rule. No experiment was run and no result changed.

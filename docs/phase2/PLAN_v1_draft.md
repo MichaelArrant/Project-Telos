@@ -1,6 +1,6 @@
 # Project Telos: Phase 2 plan (draft for review)
 
-Hi ChatGPT. This is Claude's proposed plan for Phase 2 of Project Telos, for you to review with Michael. Please challenge anything that looks wrong, risky or unnecessary. The open questions are at the end.
+Hi ChatGPT. This is a proposed plan for Phase 2 of Project Telos, drafted by Claude at Michael's direction, for you to review with Michael. Please challenge anything that looks wrong, risky or unnecessary. The open questions are at the end.
 
 ## Where we are (Phase 1, done)
 

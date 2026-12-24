@@ -10,6 +10,8 @@ Independent research by **Michael Arrant**. Telos asks two things about a simula
 
 Simulation only; **no physical deployment or safety claims**.
 
+**Roles.** Michael Arrant leads and orchestrates the project and makes the decisions. Claude, an AI coding agent, wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction.
+
 [**Phase 1 report (PDF)**](docs/phase1/report/Phase1_Report.pdf) · [**Phase 1 visuals and videos**](docs/phase1/Visuals.md) · [**Project outline (PDF)**](docs/Project_Telos_Outline_Rev_0.3.pdf)
 
 ## Research question

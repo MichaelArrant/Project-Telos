@@ -8,7 +8,8 @@
 
 - **Open the files.** Say which files you actually read. Separate what you checked from what you infer.
 - If a `github.com` page will not load, replace `https://github.com/MichaelArrant/Project-Telos/blob/main/` with `https://raw.githubusercontent.com/MichaelArrant/Project-Telos/main/`. Each report has a Markdown version, which is easier to read than the PDF.
-- The code was written and the experiments were run by an AI coding agent (Claude) under Michael Arrant's direction. Much of Phase 3 ran for about a day with little review. **Please check it, not trust it.** The same agent wrote this guide.
+- **Roles.** Michael Arrant orchestrated the project: set the research question, directed the work and made the decisions. An AI coding agent (Claude) wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction.
+- Much of Phase 3 ran for about a day under a standing instruction to keep work going, and has not yet been reviewed in detail. **Please check it, not trust it.** Claude also drafted this guide.
 - **Scope:** review only. Phase 4 has not started, and no new experiments are running. Simulation only, with no hardware claims.
 
 ## Where the project stands
