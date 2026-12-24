@@ -23,7 +23,7 @@ How do non-ideal actuator dynamics affect the stability of reinforcement-learnin
 | **Phase 0** | Mathematics study: SAC theory, control theory, actuator dynamics | In progress (separate study) | [docs/phase0](docs/phase0/) |
 | **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
 | **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Complete** | [docs/phase2](docs/phase2/) |
-| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **In progress** | [docs/phase3](docs/phase3/) |
+| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **Reported, awaiting review** | [docs/phase3](docs/phase3/) |
 | **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Planned | [docs/phase4](docs/phase4/) |
 
 ## Phase 1: SAC walking baseline

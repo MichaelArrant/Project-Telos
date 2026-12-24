@@ -1509,3 +1509,15 @@ Run on spare CPU cores during round-2 training: `extensions.py --policies ours_s
 - Pure delay, survival at 15 ms: 3–200 Hz seeds 82, 46, 84%; 3–30 Hz seeds 1 and 2: 60, 48%; fixed 6 Hz: 0%. Ideal-motor seeds: 12–42% (E039). All randomized and ideal policies fail at 30 ms.
 - **This narrows the E039 statement.** "Filter training did not buy delay tolerance" holds for the round-1 policies; the round-2 randomized policies do tolerate a 15 ms delay better than the ideal-motor seeds, with a large seed spread.
 - Joint groups: no group is consistently critical for the 3–200 Hz policies; which one hurts differs by seed.
+
+## 2026-12-24 03:00 — E041: round 3 (3D, 3–200 Hz plus 25% ideal episodes)
+
+Three 3M-step runs, 22:14 to 02:57, all finished. Development seeds 4000–4049 plus 4050–4099 in rule cells (`p3_ideal_s*.json`, `p3_extra3.json`).
+f_c50 by seed 3.2, 6.2, 3.9 Hz; ideal-motor survival 100, 100, 98%. **Odd result:** seed 1 survives but walks at 0.6 m/s and tolerates slow motors least. Cause not investigated.
+
+## 2026-12-24 03:20 — E042: Phase 3 one-time fresh-seed validation
+
+Protocol `docs/phase3/VALIDATION_P3.md`, committed (1f01083) before any episode. 12 policies × 13 bandwidths × 100 new seeds = 15,600 episodes, 1,023 s. Run once. Results: `results/phase3/validation/`.
+A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3–200 Hz 2 of 3, 3–200 Hz + ideal 2 of 3. No method passes A3 on all seeds. Development and fresh-seed results agree within 0.5 Hz and 10 points.
+
+**Stop.** Michael's instruction (2026-12-23 late evening): finish Phase 3, do not start Phase 4, review together next.

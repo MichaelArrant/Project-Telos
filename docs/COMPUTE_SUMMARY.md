@@ -7,7 +7,7 @@ The append-only ledger with notes is [COMPUTE_LOG.md](COMPUTE_LOG.md). Hardware:
 |---|---|---|---|---|
 | 1 | 29 | 49.4 | 224 | 2.2 |
 | 2 | 0 | 0.0 | 16 | 1.4 |
-| 3 | 10 | 16.1 | 13 | 0.6 |
+| 3 | 13 | 20.8 | 19 | 1.1 |
 
 Phase 2 ran no training. Run-hours are summed per job: E004 and E005 ran at the same time (about 13.4 h of machine time for 26.8 run-hours).
 

@@ -37,3 +37,9 @@ for p in sorted(R.glob("extensions/*.json")):
         c = [e for e in x if (e["policy"], e["experiment"], e["level"]) == key]
         rows.append([*key, len(c), float(np.mean([e["survived"] for e in c])), float(np.mean([e["speed"] for e in c]))])
 write("delay_and_groups.csv", ["policy", "experiment", "level_ms_or_hz", "n", "survival", "speed"], rows)
+
+v = json.loads((R / "validation/validation_p3.json").read_text())["episodes"]
+write("validation_episodes.csv", keys, [[e[k] for k in keys] for e in v])
+V = json.loads((R / "validation/summary.json").read_text())
+write("validation_summary.csv", ["policy", "f_c50_hz", "boot95_lo", "boot95_hi", "ideal_survival", "ideal_speed", "A2", "A3"],
+      [[p, d["f_c50"], *d["boot95"], d["ideal_survival"], d["ideal_speed"], d.get("A2", ""), d.get("A3", "")] for p, d in V.items()])

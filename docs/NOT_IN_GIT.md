@@ -11,6 +11,5 @@ Everything is under `C:\Users\Michael\Project-Telos` unless noted.
 | Python environments and caches (package versions are in `configs/environment_freeze/`) | several GB | Rebuildable | `.venv/`, `.venv-report/`, WSL `~/telos-mjx` |
 | Page previews and video-frame checks | a few MB | Images of PDFs and videos that are in git | temporary folder |
 | Experiments from before Project Telos | – | Not part of this project, deliberately left untouched | `C:\Users\Michael\MuJoCo-Experiments` |
-| A training run that is still in progress | – | Added when it finishes | `runs/p3*` |
 
 The large items exist only on the PC, so they are not backed up by GitHub.
