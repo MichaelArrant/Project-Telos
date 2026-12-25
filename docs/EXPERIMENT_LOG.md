@@ -1578,3 +1578,7 @@ E1: survival overstates walking; with a 1 m/s requirement most randomized runs h
 ## 2026-12-24 22:03 — E3 training queue started (six runs, frozen protocol)
 
 `experiments/followup/run_e3.sh`, detached in WSL, log `runs/logs/e3_queue.txt`. Seeds 3 and 4 of ideal-motor, 3-200 Hz and 3-200 Hz + 25% ideal.
+
+## 2026-12-25 07:14 — E3 training finished; evaluation script frozen before the run
+
+All six runs finished with exit code 0 and 3,008,000 steps (22:03 to 07:14, about 9.2 h, one at a time). Saved flags match the protocol. `experiments/followup/e3_eval.py` (start states from the protocol's generator rule, 18 policies x 22 bandwidths x 100 starts, analysis included) was committed before any episode on those start states. One smoke episode was run on development start 3000. Choices the protocol left open, fixed here before the run: "five seed pairs" applies to 3-200 Hz and 3-200 Hz + ideal (3-30 Hz has no new runs, so three pairs); pairs are matched by seed number against ideal motors; the 4-8 Hz summary uses the same levels as E1 (8, 6, 5, 4).
