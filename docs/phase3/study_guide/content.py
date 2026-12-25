@@ -354,6 +354,20 @@ slide(7, "What it cost with ideal motors", [
     ("notshown", "The speed bar is strict: one ideal-motor reference seed itself walks at 0.81 m/s."),
 ], fig="e_cost", split=0.42, src=[REPORT])
 
+slide(7, "Added later: two more training seeds", [
+    "After this guide was first written, seeds 3 and 4 were trained for three methods and every policy was tested "
+    "once on 100 new start states.",
+    ("table", [["Method", "f_c50 (Hz), new seeds", "Combined success 4–8 Hz", "Ideal-motor survival"],
+               ["ideal motors", "13.6, 18.4", "0, 0%", "94, 96%"],
+               ["random 3–200 Hz", "3.5, 4.1", "81, 80%", "86, 100%"],
+               ["3–200 Hz + 25% ideal", "5.0, 3.5", "0, 8%", "97, 77%"]], [0.31, 0.25, 0.23, 0.21]),
+    "Combined success means the run survived 15 s <b>and</b> averaged at least 1 m/s.",
+    ("confirmed", "Randomized training again survived far slower motors than ideal-motor training."),
+    ("got", "The 25% share did not reliably protect ideal-motor survival, and its new seeds walk at about 0.7 to 1.0 m/s "
+            "under lag."),
+    ("notshown", "Statistical significance at 0.05: with five seed pairs the smallest possible p is 0.0625."),
+], wide=True, src=[("follow-up", "docs/phase3/FOLLOWUP_2026-12-24.md")])
+
 slide(7, "Did the development results hold up?", [
     "f<sub>c50</sub> matched the development results to within 0.45 Hz. Survival matched within 10 points in 154 "
     "of 156 cells; the largest miss was 22 points (31% fresh, 53% development).",

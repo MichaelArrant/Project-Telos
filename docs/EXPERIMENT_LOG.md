@@ -1582,3 +1582,7 @@ E1: survival overstates walking; with a 1 m/s requirement most randomized runs h
 ## 2026-12-25 07:14 — E3 training finished; evaluation script frozen before the run
 
 All six runs finished with exit code 0 and 3,008,000 steps (22:03 to 07:14, about 9.2 h, one at a time). Saved flags match the protocol. `experiments/followup/e3_eval.py` (start states from the protocol's generator rule, 18 policies x 22 bandwidths x 100 starts, analysis included) was committed before any episode on those start states. One smoke episode was run on development start 3000. Choices the protocol left open, fixed here before the run: "five seed pairs" applies to 3-200 Hz and 3-200 Hz + ideal (3-30 Hz has no new runs, so three pairs); pairs are matched by seed number against ideal motors; the 4-8 Hz summary uses the same levels as E1 (8, 6, 5, 4).
+
+## 2026-12-25 — E3 one-time evaluation and result
+
+39,600 episodes, 2,518 s on 8 workers, run once. Write-up in `docs/phase3/FOLLOWUP_2026-12-24.md`. Replication held: every new randomized run has a much lower f_c50 than the new ideal-motor runs. Five of five pairs better for both 3-200 Hz designs (sign-flip p 0.0625; no significance claimed). Unsuccessful results: the 25% share did not reliably keep ideal-motor survival (seed 4: 77%) or speed under lag (combined success 0 and 8% at 4-8 Hz on the new seeds); 3-200 Hz seed 3 missed the cost bar (86%); the new ideal-motor runs are even less tolerant than the old ones (13.6 and 18.4 Hz). The cause of the seed-to-seed differences in speed and survival is still unknown.

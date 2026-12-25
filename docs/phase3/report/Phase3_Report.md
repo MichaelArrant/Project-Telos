@@ -11,6 +11,7 @@ Plan and criteria: `docs/phase3/PLAN.md` (two dated amendments, each written aft
 - **Adding 25% ideal-motor episodes fixed ideal-motor survival** (100, 98, 100%), but one of its seeds walks at only 0.60 m/s. Its mean f_c50 is higher than without them (4.2 vs 3.5 Hz), but almost all of that difference comes from seed 1 (5.8 Hz), so no conclusion about tolerance follows.
 
 - **Staying upright is not the same as walking well (added 2026-12-24).** Counting only episodes that also reach 1 m/s, most randomized runs hold to about 6-8 Hz, not 3-7 Hz, and two of nine do not at any lag. See [the follow-up](../FOLLOWUP_2026-12-24.md).
+- **Two more training seeds (added 2026-12-25).** On new start states, all four new 3–200 Hz runs (with and without the 25% share) survive far slower motors than the new ideal-motor runs, so the main result replicated. The 25% share did **not** reliably keep ideal-motor survival: the new seeds gave 97% and 77%, so the 100, 98, 100% above does not generalize. No design met the cost bar on all five seeds. Details in [the follow-up](../FOLLOWUP_2026-12-24.md).
 
 ![Survival and speed by test bandwidth](../figures/p3_final_curves.png)
 

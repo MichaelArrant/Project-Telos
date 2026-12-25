@@ -101,3 +101,5 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-24 | E1 | Follow-up statistics and performance map from saved episodes | CPU | 0 | under 1 min | n/a | `results/followup/e1/` |
 | 2026-12-24 | E2 | Motor-sensor counterfactual, 14,400 episodes (plus one aborted attempt, a few minutes) | CPU, 8 workers | ~14M | 924 s | n/a | `results/followup/e2/` |
 | 2026-12-24 | E4 | Saturation before instability, 2,500 episodes | CPU, 8 workers | ~2M | 166 s | n/a | `results/followup/e4/` |
+| 2026-12-24/25 | E3 | 6 training runs × 3.008M steps, one at a time, 22:03–07:14 | RTX 2080 SUPER (WSL, MJX) | 18.0M | ~9.2 h | n/a | `runs/p3e*/run_summary.json` |
+| 2026-12-25 | E3 | One-time evaluation, 39,600 episodes | CPU, 8 workers | ~33M | 2,518 s | n/a | `results/followup/e3/` |
