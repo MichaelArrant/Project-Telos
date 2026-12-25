@@ -163,7 +163,7 @@ slide(3, "Round 1: practise at exactly one bandwidth", [
                ["10 Hz", "72% (A1 fail)", "–", "8.7 Hz", "1%"],
                ["6 Hz", "100% (A1 pass)", "1.61 m/s", "3.7 Hz", "0%"],
                ["3 Hz", "91% (A1 pass)", "0.28 m/s", "below 2", "0%"]], [0.18, 0.24, 0.16, 0.16, 0.26]),
-    "One training seed each, development starts.",
+    "One training seed each, 100 development starts where run. On the predeclared 50 starts: 68%, 100%, 94%.",
 ], wide=True, src=[LOG])
 
 slide(3, "What happened: a band, not a threshold", [
@@ -355,8 +355,8 @@ slide(7, "What it cost with ideal motors", [
 ], fig="e_cost", split=0.42, src=[REPORT])
 
 slide(7, "Did the development results hold up?", [
-    "The fresh-start results matched the development results to within 0.5 Hz in f<sub>c50</sub> and 10 points "
-    "in survival.",
+    "f<sub>c50</sub> matched the development results to within 0.45 Hz. Survival matched within 10 points in 154 "
+    "of 156 cells; the largest miss was 22 points (31% fresh, 53% development).",
     ("confirmed", "Choosing methods on the development starts did not noticeably inflate the numbers for these "
                   "policies."),
     ("notshown", "That a new training run of the same method would do as well. That needs new training seeds."),

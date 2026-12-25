@@ -14,7 +14,7 @@ Dec 19–22, 2026. Covers every experiment from E001 to E030, the decisions alon
   - Ours is less steady during training than SB3: about 85% vs 95% late-training survival.
   - One of the three seeds walks slowly (0.8 m/s).
   - Every SAC policy, SB3 included, has a stiff, jittery gait.
-  - Every policy falls once its actuators respond slower than about 10 Hz. That is the starting point for Phase 2.
+  - Every policy falls once its actuators respond slower than about 10 Hz. That is the starting point for Phase 2. *(Note, 2026-12-24: this came from a preliminary filter, E028. Phase 2's verified model supersedes it: thresholds range from 7 to 17 Hz, and SB3 seed 1 survives 88% at 10 Hz.)*
 
 ![Our three final seeds and SB3 at the same moment of the same episode](../figures/four_policies_snapshot.png)
 

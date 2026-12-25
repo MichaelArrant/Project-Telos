@@ -17,7 +17,7 @@ Michael Arrant · Project Telos · December 22, 2026 · Scope: D012 (frozen poli
   - f_c50 (the bandwidth where survival drops to 50%) ranges from 7.2 Hz (SB3 seed 1) to 16.8 Hz (the Phase 1 policy without the fixes).
   - Our three frozen seeds reach 9.1, 10.4 and 14.9 Hz. Their spread across training seeds (5.8 Hz) is much larger than any single policy's evaluation-seed interval (±0.4–1.0 Hz).
 - **Mechanisms (2C).** Falls are mostly mid-walk, not at start-up: only 9% happen in the first 2 s, and the median fall time is 5.4 s.
-  - Before a fall, command saturation climbs over about 1.5 s, from survivor levels (25–37%) to 86–98% of actuators. The realized activation follows only partly.
+  - Before a fall, command saturation climbs from 34–44% of actuators two seconds before (survivors: 25–37%) to 87–99% at the fall. *(Corrected 2026-12-24: this said it climbs "from survivor levels (25–37%)" to 86–98%; the fall-aligned curves already start above survivor level. Recomputed from `results/phase2/falls/fall_analysis.json`.)* The realized activation follows only partly.
   - Across policies, those that saturate more under nominal actuators fall at higher bandwidths (Spearman ρ = 0.71, n = 6).
   - High-frequency "jitter" in the commands did **not** separate fallers from survivors, and did not predict f_c50 (ρ = 0.20).
   - All of this is correlational evidence for possible mechanisms, not proof.

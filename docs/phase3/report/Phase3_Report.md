@@ -1,6 +1,6 @@
 # Project Telos: Phase 3 report: training under motor limits
 
-Michael Arrant · Project Telos · 2026-12-24 · awaiting review
+Michael Arrant · Project Telos · 2026-12-24 · awaiting review · corrected 2026-12-24 (section 7)
 
 Plan and criteria: `docs/phase3/PLAN.md` (two dated amendments, each written after seeing earlier results). Final numbers come from a **one-time run on 100 fresh seeds**, with the protocol committed beforehand (`docs/phase3/VALIDATION_P3.md`). CPU simulator, 15 s episodes, 15,600 episodes.
 
@@ -8,7 +8,7 @@ Plan and criteria: `docs/phase3/PLAN.md` (two dated amendments, each written aft
 
 - **Training with randomized motor bandwidth moves the breaking point from about 9–15 Hz down to about 3–7 Hz.** All nine randomized policies beat the ideal-motor reference (A2).
 - **No method met the cost bar (A3) on all three training seeds.** With ideal motors it asks for at least 95% survival and 1.0 m/s.
-- **Adding 25% ideal-motor episodes fixed ideal-motor survival** (100, 98, 100%), but one of its seeds walks at only 0.60 m/s. Its slow-motor tolerance is a little worse on average than without them (4.2 vs 3.5 Hz).
+- **Adding 25% ideal-motor episodes fixed ideal-motor survival** (100, 98, 100%), but one of its seeds walks at only 0.60 m/s. Its mean f_c50 is higher than without them (4.2 vs 3.5 Hz), but almost all of that difference comes from seed 1 (5.8 Hz), so no conclusion about tolerance follows.
 
 ![Survival and speed by test bandwidth](../figures/p3_final_curves.png)
 
@@ -42,7 +42,16 @@ These were not in the fresh-seed run, because they fail with ideal motors.
 | 6 Hz | 3.7 / 2.9 | 0 / 0% |
 | 3 Hz | below 2 | 0% |
 
-A fixed bandwidth gives a narrow policy. A1 (at least 80% at the training bandwidth) passes for 6 Hz seed 0 and for 3 Hz, and fails for 10 Hz (72%).
+A fixed bandwidth gives a narrow policy. A1 asks for at least 80% survival at the training bandwidth on seeds 4000–4049 (the 100-seed figure is shown where it was run).
+
+| Policy | Survival at its training bandwidth, seeds 4000–4049 | 100 seeds | A1 |
+|---|---|---|---|
+| 10 Hz, seed 0 | 68% | 72% | **fail** |
+| 6 Hz, seed 0 | 100% | not run | pass |
+| 6 Hz, seed 1 | 60% | 69% | **fail** |
+| 3 Hz, seed 0 | 94% | 91% | pass (but walks at 0.28 m/s) |
+
+So learnability at 6 Hz was not reproduced: one training seed passes and one fails.
 
 ## 4. Pure delay and single slowed joint groups
 
@@ -55,7 +64,9 @@ Survival under a 15 ms pure command delay with ideal motors (E039, E040):
 | ideal motors | 42, 26, 12% |
 | any fixed bandwidth | 0–8% |
 
-- Randomized training also helps with delay, which it was not trained on, but the seeds differ a lot. Fixed-bandwidth training does not help.
+- 3–200 Hz randomized training also helps with delay, which it was not trained on: all three seeds (46–84%) are above all three reference seeds (12–42%), though they differ a lot.
+- 3–30 Hz training is mixed: two seeds (60, 48%) are above the reference seeds and one (16%) is below reference seed 0 (42%).
+- Fixed-bandwidth training does not help.
 - All policies fail at 30 ms.
 - With one joint group slowed, no group is consistently critical for the 3–200 Hz policies. The test is not interpretable for policies that fail with ideal motors.
 - The 3D policies were not delay- or joint-tested: they finished after the instruction to add no new experiments.
@@ -75,7 +86,7 @@ Survival under a 15 ms pure command delay with ideal motors (E039, E040):
 - Cross-checking the collapse with ideal motors on the GPU simulator before reporting it.
 - Replicating with more training seeds. The 3–30 Hz results differ a lot between seeds (f_c50 2.8 to 7.2 Hz), so one seed would have misled.
 
-- Writing the validation protocol and committing it before running the fresh seeds. Results matched the development seeds to within 0.5 Hz and 10 survival points.
+- Writing the validation protocol and committing it before running the fresh seeds. f_c50 matched the development seeds to within 0.45 Hz. Survival matched within 10 points in 154 of 156 cells; the exceptions are 3–200 Hz seed 2 at 3 Hz (31% fresh, 53% development) and 3D seed 1 at 6 Hz (56% vs 45%).
 
 **What did not go well, and bugs**
 
@@ -99,3 +110,15 @@ Survival under a 15 ms pure command delay with ideal motors (E039, E040):
 - A speed check for the 3 Hz policy, which survives by shuffling at about 0.3 m/s.
 - Why one 3D seed (and one ideal-motor reference seed) walks much slower than the others.
 - A minimum-speed requirement during training, or choosing by speed as well as survival.
+
+## 7. Corrections (2026-12-24, after an audit against the raw episodes)
+
+Every number in this report was recomputed with `experiments/audit_report_claims.py` (output: `results/audit_2026-12-24/report_claims.txt`). The tables in sections 2 and 4 and all A2 and A3 results matched. No data changed. The previous text is in git (commit 5b49440).
+
+| Was written | Problem | Now |
+|---|---|---|
+| A1 "passes for 6 Hz seed 0 and for 3 Hz, and fails for 10 Hz (72%)" | Left out that 6 Hz seed 1 failed (60%); 72% is the 100-seed value, not the predeclared 50-seed one (68%) | All four fixed-bandwidth policies listed (section 3) |
+| "Randomized training also helps with delay" | True of 3–200 Hz; not of every 3–30 Hz seed | Split by method (section 4) |
+| Fresh seeds matched "within 0.5 Hz and 10 survival points" | Two of 156 cells differ by more than 10 points (up to 22) | Stated exactly (section 6) |
+| 25% ideal episodes: tolerance "a little worse on average" | The average is driven by one seed | Said so (section 1) |
+

@@ -1557,3 +1557,13 @@ A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3�
 **Not done.** No training, pilot or simulation. Compute: a few minutes of CPU to draw figures and build PDFs.
 
 **Noticed while writing (from existing data).** The second fixed-6 Hz run survives 69% at 6 Hz (seed 0: 100%), below the 80% learnability mark. The Phase 3 report states the A1 pass for seed 0 only.
+
+## 2026-12-24 — Audit of report conclusions against raw episodes (no new episodes)
+
+**Why.** Michael asked to correct the fixed-6 Hz discrepancy, verify the data and check other conclusions.
+
+**Method.** `experiments/audit_report_claims.py` recomputes Phase 2 and Phase 3 numbers from the raw episode files; output in `results/audit_2026-12-24/`. Phase 1 final validation was re-read from its raw JSON.
+
+**Result.** All tables, f_c50 values, A2 and A3 results match. No duplicated episodes. Phase 1 final validation matches. Corrected: Phase 3 A1 (6 Hz seed 1 fails: 60% on 50 seeds, 69% on 100), delay benefit (not true of every 3–30 Hz seed), development-vs-fresh agreement (2 of 156 cells differ by more than 10 points, up to 22; this also corrects the E042 entry above), wording on the 25% ideal average; Phase 2 saturation onset sentence; Phase 1 note that the 10 Hz statement came from the preliminary filter. Failed runs are listed beside successful ones.
+
+**Cause.** Summaries were written from the first seed or from memory of the pattern rather than recomputed cell by cell.

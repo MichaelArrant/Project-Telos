@@ -1,0 +1,162 @@
+repeated rows: development 0, validation 0
+
+== Fresh seeds (validation), recomputed from 15,600 episodes
+ours_s0      n=100 f_c50=10.64 ideal_survival=100% ideal_speed=1.19 A3=pass
+ours_s1      n=100 f_c50= 9.06 ideal_survival=100% ideal_speed=0.81 A3=FAIL
+ours_s2      n=100 f_c50=14.73 ideal_survival=95% ideal_speed=1.20 A3=pass
+p3_ideal_s0  n=100 f_c50= 3.09 ideal_survival=100% ideal_speed=1.23 A3=pass
+p3_ideal_s1  n=100 f_c50= 5.77 ideal_survival=98% ideal_speed=0.60 A3=FAIL
+p3_ideal_s2  n=100 f_c50= 3.78 ideal_survival=100% ideal_speed=1.48 A3=pass
+p3_rand_s0   n=100 f_c50= 7.20 ideal_survival=42% ideal_speed=1.22 A3=FAIL
+p3_rand_s1   n=100 f_c50= 2.66 ideal_survival=94% ideal_speed=1.04 A3=FAIL
+p3_rand_s2   n=100 f_c50= 3.84 ideal_survival=40% ideal_speed=1.55 A3=FAIL
+p3_wide_s0   n=100 f_c50= 4.00 ideal_survival=100% ideal_speed=1.23 A3=pass
+p3_wide_s1   n=100 f_c50= 3.08 ideal_survival=76% ideal_speed=1.26 A3=FAIL
+p3_wide_s2   n=100 f_c50= 3.29 ideal_survival=95% ideal_speed=1.23 A3=pass
+
+== Development seeds, every Phase 3 policy and the references
+ours_s0      f_c50=10.70 ideal_survival=100% ideal_speed=1.19
+ours_s1      f_c50= 9.38 ideal_survival=100% ideal_speed=0.82
+ours_s2      f_c50=15.00 ideal_survival=97% ideal_speed=1.20
+p3_fc10_s0   f_c50= 8.66 ideal_survival=1% ideal_speed=1.14 A1: 72% of 100 at 10 Hz, speed 0.88 -> FAIL
+p3_fc3_s0    f_c50=  nan ideal_survival=0% ideal_speed=nan A1: 91% of 100 at 3 Hz, speed 0.28 -> pass
+p3_fc6_s0    f_c50= 3.72 ideal_survival=0% ideal_speed=nan A1: 100% of 50 at 6 Hz, speed 1.61 -> pass
+p3_fc6_s1    f_c50= 2.91 ideal_survival=0% ideal_speed=nan A1: 69% of 100 at 6 Hz, speed 1.45 -> FAIL
+p3_ideal_s0  f_c50= 3.21 ideal_survival=100% ideal_speed=1.23
+p3_ideal_s1  f_c50= 6.21 ideal_survival=100% ideal_speed=0.60
+p3_ideal_s2  f_c50= 3.91 ideal_survival=98% ideal_speed=1.48
+p3_rand_s0   f_c50= 7.17 ideal_survival=49% ideal_speed=1.22
+p3_rand_s1   f_c50= 2.75 ideal_survival=92% ideal_speed=1.04
+p3_rand_s2   f_c50= 3.92 ideal_survival=50% ideal_speed=1.52
+p3_wide_s0   f_c50= 3.81 ideal_survival=98% ideal_speed=1.22
+p3_wide_s1   f_c50= 2.87 ideal_survival=86% ideal_speed=1.26
+p3_wide_s2   f_c50= 2.93 ideal_survival=93% ideal_speed=1.26
+
+== Speed of survivors by test bandwidth (development), where at least 10% survive
+ours_s0 {'inf': 1.19, '40': 1.15, '30': 1.14, '20': 1.12, '15': 1.12, '12': 1.11, '10': 1.08}
+ours_s1 {'inf': 0.82, '40': 0.76, '30': 0.75, '20': 0.74, '15': 0.72, '12': 0.71, '10': 0.7, '8': 0.67}
+ours_s2 {'inf': 1.2, '40': 1.19, '30': 1.18, '20': 1.15, '15': 1.12, '12': 1.07}
+p3_fc3_s0 {'20': 0.63, '15': 0.56, '12': 0.46, '10': 0.41, '8': 0.33, '6': 0.31, '5': 0.29, '4': 0.28, '3': 0.28, '2': 0.29}
+p3_fc6_s0 {'15': 1.57, '12': 1.63, '10': 1.66, '8': 1.67, '6': 1.61, '5': 1.55, '4': 1.41}
+p3_fc6_s1 {'30': 1.51, '20': 1.5, '15': 1.5, '12': 1.5, '10': 1.5, '8': 1.48, '6': 1.45, '5': 1.41, '4': 1.35, '3': 1.24}
+
+== Development vs fresh seeds
+largest f_c50 difference 0.44 Hz (p3_ideal_s1); largest survival difference 22 points (p3_wide_s2 at 3 Hz)
+
+== Phase 3 pure delay and single slowed joint group
+delay 15 ms: {'ours_s0': '42%', 'ours_s1': '26%', 'ours_s2': '12%', 'p3_fc10_s0': '8%', 'p3_fc3_s0': '0%', 'p3_fc6_s0': '0%', 'p3_fc6_s1': '0%', 'p3_rand_s0': '16%', 'p3_rand_s1': '60%', 'p3_rand_s2': '48%', 'p3_wide_s0': '82%', 'p3_wide_s1': '46%', 'p3_wide_s2': '84%'}
+delay 30 ms: {'ours_s0': '0%', 'ours_s1': '0%', 'ours_s2': '0%', 'p3_fc10_s0': '0%', 'p3_fc3_s0': '0%', 'p3_fc6_s0': '0%', 'p3_fc6_s1': '0%', 'p3_rand_s0': '0%', 'p3_rand_s1': '2%', 'p3_rand_s2': '0%', 'p3_wide_s0': '0%', 'p3_wide_s1': '2%', 'p3_wide_s2': '0%'}
+groups slowed to 6 Hz ours_s0      {'abdomen': '26%', 'arms': '100%', 'hips': '0%', 'knees': '74%'}
+groups slowed to 6 Hz ours_s1      {'abdomen': '32%', 'arms': '100%', 'hips': '0%', 'knees': '92%'}
+groups slowed to 6 Hz ours_s2      {'abdomen': '70%', 'arms': '98%', 'hips': '0%', 'knees': '88%'}
+groups slowed to 6 Hz p3_fc10_s0   {'abdomen': '12%', 'arms': '0%', 'hips': '22%', 'knees': '36%'}
+groups slowed to 6 Hz p3_fc3_s0    {'abdomen': '0%', 'arms': '0%', 'hips': '0%', 'knees': '0%'}
+groups slowed to 6 Hz p3_fc6_s0    {'abdomen': '0%', 'arms': '0%', 'hips': '0%', 'knees': '0%'}
+groups slowed to 6 Hz p3_fc6_s1    {'abdomen': '0%', 'arms': '0%', 'hips': '34%', 'knees': '0%'}
+groups slowed to 6 Hz p3_rand_s0   {'abdomen': '22%', 'arms': '68%', 'hips': '2%', 'knees': '18%'}
+groups slowed to 6 Hz p3_rand_s1   {'abdomen': '92%', 'arms': '96%', 'hips': '100%', 'knees': '96%'}
+groups slowed to 6 Hz p3_rand_s2   {'abdomen': '54%', 'arms': '28%', 'hips': '90%', 'knees': '18%'}
+groups slowed to 6 Hz p3_wide_s0   {'abdomen': '94%', 'arms': '98%', 'hips': '96%', 'knees': '12%'}
+groups slowed to 6 Hz p3_wide_s1   {'abdomen': '6%', 'arms': '88%', 'hips': '18%', 'knees': '66%'}
+groups slowed to 6 Hz p3_wide_s2   {'abdomen': '62%', 'arms': '98%', 'hips': '0%', 'knees': '94%'}
+groups slowed to 10 Hz ours_s0      {'abdomen': '66%', 'arms': '98%', 'hips': '8%', 'knees': '96%'}
+groups slowed to 10 Hz ours_s1      {'abdomen': '76%', 'arms': '100%', 'hips': '70%', 'knees': '100%'}
+groups slowed to 10 Hz ours_s2      {'abdomen': '76%', 'arms': '98%', 'hips': '0%', 'knees': '94%'}
+groups slowed to 10 Hz p3_fc10_s0   {'abdomen': '4%', 'arms': '0%', 'hips': '42%', 'knees': '56%'}
+groups slowed to 10 Hz p3_fc3_s0    {'abdomen': '0%', 'arms': '0%', 'hips': '4%', 'knees': '0%'}
+groups slowed to 10 Hz p3_fc6_s0    {'abdomen': '0%', 'arms': '0%', 'hips': '0%', 'knees': '0%'}
+groups slowed to 10 Hz p3_fc6_s1    {'abdomen': '0%', 'arms': '0%', 'hips': '30%', 'knees': '0%'}
+groups slowed to 10 Hz p3_rand_s0   {'abdomen': '48%', 'arms': '50%', 'hips': '84%', 'knees': '26%'}
+groups slowed to 10 Hz p3_rand_s1   {'abdomen': '92%', 'arms': '98%', 'hips': '98%', 'knees': '94%'}
+groups slowed to 10 Hz p3_rand_s2   {'abdomen': '54%', 'arms': '34%', 'hips': '98%', 'knees': '34%'}
+groups slowed to 10 Hz p3_wide_s0   {'abdomen': '100%', 'arms': '100%', 'hips': '100%', 'knees': '86%'}
+groups slowed to 10 Hz p3_wide_s1   {'abdomen': '0%', 'arms': '82%', 'hips': '98%', 'knees': '56%'}
+groups slowed to 10 Hz p3_wide_s2   {'abdomen': '76%', 'arms': '92%', 'hips': '30%', 'knees': '96%'}
+
+== Phase 2
+repeated rows 0
+base_s0  f_c50=16.81 ideal=55% at20=85% at10=0% at6=0% at4=0%
+ours_s0  f_c50=10.41 ideal=100% at20=98% at10=46% at6=0% at4=0%
+ours_s1  f_c50= 9.06 ideal=100% at20=98% at10=66% at6=2% at4=0%
+ours_s2  f_c50=14.88 ideal=94% at20=78% at10=7% at6=0% at4=0%
+sb3_s0   f_c50= 9.62 ideal=96% at20=83% at10=57% at6=2% at4=0%
+sb3_s1   f_c50= 7.22 ideal=100% at20=100% at10=88% at6=16% at4=0%
+falls 1434: before 2 s 9%, median 5.4 s
+command saturation, fallers_last2s: 49% to 61% over 29 cells
+command saturation, survivors_matched: 17% to 39% over 29 cells
+fallers more saturated than survivors in 29 of 29 cells
+
+== A1 on the predeclared seeds only (4000-4049)
+p3_fc10_s0   68% of 50 at 10 Hz
+p3_fc6_s0    100% of 50 at 6 Hz
+p3_fc6_s1    60% of 50 at 6 Hz
+p3_fc3_s0    94% of 50 at 3 Hz
+
+== Development vs fresh: 2 of 156 cells differ by more than 10 points (policy, Hz, fresh %, development %)
+  p3_wide_s2 3: 31 vs 53
+  p3_ideal_s1 6: 56 vs 45
+
+== Phase 2 pure delay and joint groups
+delay 0 ms: 92% to 100%
+delay 3 ms: 92% to 100%
+delay 6 ms: 84% to 100%
+delay 9 ms: 66% to 100%
+delay 15 ms: 8% to 84%
+delay 30 ms: 0% to 0%
+delay 45 ms: 0% to 0%
+delay 60 ms: 0% to 0%
+abdomen 6.0 base_s0 4%
+abdomen 6.0 ours_s0 16%
+abdomen 6.0 ours_s1 32%
+abdomen 6.0 ours_s2 62%
+abdomen 6.0 sb3_s0 94%
+abdomen 6.0 sb3_s1 92%
+abdomen 10.0 base_s0 30%
+abdomen 10.0 ours_s0 78%
+abdomen 10.0 ours_s1 66%
+abdomen 10.0 ours_s2 84%
+abdomen 10.0 sb3_s0 86%
+abdomen 10.0 sb3_s1 96%
+arms 6.0 base_s0 70%
+arms 6.0 ours_s0 98%
+arms 6.0 ours_s1 100%
+arms 6.0 ours_s2 100%
+arms 6.0 sb3_s0 100%
+arms 6.0 sb3_s1 100%
+arms 10.0 base_s0 74%
+arms 10.0 ours_s0 100%
+arms 10.0 ours_s1 100%
+arms 10.0 ours_s2 96%
+arms 10.0 sb3_s0 98%
+arms 10.0 sb3_s1 100%
+hips 6.0 base_s0 0%
+hips 6.0 ours_s0 0%
+hips 6.0 ours_s1 6%
+hips 6.0 ours_s2 0%
+hips 6.0 sb3_s0 0%
+hips 6.0 sb3_s1 0%
+hips 10.0 base_s0 0%
+hips 10.0 ours_s0 8%
+hips 10.0 ours_s1 62%
+hips 10.0 ours_s2 0%
+hips 10.0 sb3_s0 14%
+hips 10.0 sb3_s1 0%
+knees 6.0 base_s0 2%
+knees 6.0 ours_s0 74%
+knees 6.0 ours_s1 96%
+knees 6.0 ours_s2 88%
+knees 6.0 sb3_s0 34%
+knees 6.0 sb3_s1 94%
+knees 10.0 base_s0 22%
+knees 10.0 ours_s0 94%
+knees 10.0 ours_s1 98%
+knees 10.0 ours_s2 96%
+knees 10.0 sb3_s0 58%
+knees 10.0 sb3_s1 96%
+
+== Phase 2 seed halves in cells that have both (3000-3049 vs 3050-3099)
+35 cells, mean difference 6, above 14 points: 3, largest (30.000000000000004, 'ours_s2', 15.0)
+
+== Phase 2 fall-aligned and across-policy fields
+{"rows": [{"policy": "ours_s0", "nominal_hf_share_above_5hz": 0.8091163852615398, "nominal_cmd_jerk": 0.34497551490360545, "f_c50": 10.413478685741657, "f_c50_boot95": [9.750548685702354, 11.113489910699052], "nominal_sat_cmd": 0.1975, "nominal_survival": 1.0}, {"policy": "ours_s1", "nominal_hf_share_above_5hz": 0.6348508347701856, "nominal_cmd_jerk": 0.31393600673410577, "f_c50": 9.055842968854536, "f_c50_boot95": [8.66353481443603, 9.498087165248208], "nominal_sat_cmd": 0.23897411764705884, "nominal_survival": 1.0}, {"policy": "ours_s2", "nominal_hf_share_above_5hz": 0.6829520588919717, "nominal_cmd_jerk": 0.3321741234543469, "f_c50": 14.880933885461502, "f_c50_boot95": [14.015122796291198, 16.02991749120664], "nominal_sat_cmd": 0.2947284284755899, "nominal_survival": 0.94}, {"policy": "sb3_s0", "nominal_hf_share_above_5hz": 0.8193971978083094, "nominal_cmd_jerk": 0.3761534219874747, "
+{"ours": {"n": 687, "t": [-1.9949999999999999, -1.98, -1.9649999999999999, -1.95, -1.9349999999999998, -1.92, -1.905, -1.89, -1.875, -1.8599999999999999, -1.845, -1.8299999999999998, -1.815, -1.7999999999999998, -1.785, -1.77, -1.755, -1.74, -1.7249999999999999, -1.71, -1.6949999999999998, -1.68, -1.665, -1.65, -1.635, -1.6199999999999999, -1.605, -1.5899999999999999, -1.575, -1.56, -1.545, -1.53, -1.515, -1.5, -1.4849999999999999, -1.47, -1.4549999999999998, -1.44, -1.425, -1.41, -1.395, -1.38, -1.365, -1.3499999999999999, -1.335, -1.3199999999999998, -1.305, -1.29, -1.275, -1.26, -1.24499999

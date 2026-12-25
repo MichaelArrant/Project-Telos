@@ -471,7 +471,7 @@ slide(8, "When do the falls happen?", [
 
 slide(8, "Lining up the falls", [
     "Each column is a policy family. Every fall is shifted so that time 0 is the fall, then averaged.",
-    ("ul", ["<b>Middle row:</b> commands at the limit (dark) climb from about 35–40% to 86–98% over 1.5 s. What the "
+    ("ul", ["<b>Middle row:</b> commands at the limit (dark) climb from about 35–45% to 87–99% over 2 s. What the "
             "motor delivers (blue) lags well behind. Dotted: survivors.",
             "<b>Bottom row:</b> torso height is still above 1.15 m half a second before the fall (ours).",
             "<b>Top row:</b> tracking error |u − a| / 0.4, per joint group."]),
