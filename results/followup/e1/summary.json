@@ -1,0 +1,298 @@
+{
+ "n_start_states": 100,
+ "groups": {
+  "ideal motors": {
+   "f_c50_hz": {
+    "seeds": [
+     10.643594514378243,
+     9.055842968854536,
+     14.734603645728093
+    ],
+    "mean": 11.478013709653624,
+    "range": [
+     9.055842968854536,
+     14.734603645728093
+    ]
+   },
+   "combined_ideal": {
+    "seeds": [
+     1.0,
+     0.0,
+     0.95
+    ],
+    "mean": 0.65,
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "combined_mean_4_to_8hz": {
+    "seeds": [
+     0.005,
+     0.0,
+     0.0025
+    ],
+    "mean": 0.0025,
+    "range": [
+     0.0,
+     0.005
+    ]
+   },
+   "survival_mean_4_to_8hz": {
+    "seeds": [
+     0.01,
+     0.0925,
+     0.0025
+    ],
+    "mean": 0.034999999999999996,
+    "range": [
+     0.0025,
+     0.0925
+    ]
+   },
+   "combined_mean_all_13": {
+    "seeds": [
+     0.4623076923076923,
+     0.0,
+     0.3376923076923077
+    ],
+    "mean": 0.26666666666666666,
+    "range": [
+     0.0,
+     0.4623076923076923
+    ]
+   }
+  },
+  "random 3-30 Hz": {
+   "f_c50_hz": {
+    "seeds": [
+     7.201770786006351,
+     2.6564024798866686,
+     3.8389424391548106
+    ],
+    "mean": 4.565705235015944,
+    "range": [
+     2.6564024798866686,
+     7.201770786006351
+    ],
+    "mean_minus_ideal": -6.91230847463768,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_ideal": {
+    "seeds": [
+     0.42,
+     0.85,
+     0.4
+    ],
+    "mean": 0.5566666666666666,
+    "range": [
+     0.4,
+     0.85
+    ],
+    "mean_minus_ideal": -0.09333333333333338,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.8
+   },
+   "combined_mean_4_to_8hz": {
+    "seeds": [
+     0.2175,
+     0.5725,
+     0.2675
+    ],
+    "mean": 0.35250000000000004,
+    "range": [
+     0.2175,
+     0.5725
+    ],
+    "mean_minus_ideal": 0.35000000000000003,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "survival_mean_4_to_8hz": {
+    "seeds": [
+     0.2175,
+     0.9425,
+     0.815
+    ],
+    "mean": 0.6583333333333333,
+    "range": [
+     0.2175,
+     0.9425
+    ],
+    "mean_minus_ideal": 0.6233333333333333,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_mean_all_13": {
+    "seeds": [
+     0.5361538461538462,
+     0.6761538461538461,
+     0.5453846153846154
+    ],
+    "mean": 0.5858974358974359,
+    "range": [
+     0.5361538461538462,
+     0.6761538461538461
+    ],
+    "mean_minus_ideal": 0.31923076923076926,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   }
+  },
+  "random 3-200 Hz": {
+   "f_c50_hz": {
+    "seeds": [
+     4.0,
+     3.081367252661276,
+     3.2912112823045665
+    ],
+    "mean": 3.4575261783219475,
+    "range": [
+     3.081367252661276,
+     4.0
+    ],
+    "mean_minus_ideal": -8.020487531331677,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_ideal": {
+    "seeds": [
+     1.0,
+     0.71,
+     0.95
+    ],
+    "mean": 0.8866666666666667,
+    "range": [
+     0.71,
+     1.0
+    ],
+    "mean_minus_ideal": 0.2366666666666667,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.9
+   },
+   "combined_mean_4_to_8hz": {
+    "seeds": [
+     0.8075,
+     0.545,
+     0.0
+    ],
+    "mean": 0.45083333333333336,
+    "range": [
+     0.0,
+     0.8075
+    ],
+    "mean_minus_ideal": 0.44833333333333336,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.4
+   },
+   "survival_mean_4_to_8hz": {
+    "seeds": [
+     0.845,
+     0.9525,
+     0.975
+    ],
+    "mean": 0.9241666666666667,
+    "range": [
+     0.845,
+     0.975
+    ],
+    "mean_minus_ideal": 0.8891666666666667,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_mean_all_13": {
+    "seeds": [
+     0.79,
+     0.42230769230769233,
+     0.08923076923076922
+    ],
+    "mean": 0.4338461538461538,
+    "range": [
+     0.08923076923076922,
+     0.79
+    ],
+    "mean_minus_ideal": 0.16717948717948716,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.5
+   }
+  },
+  "3-200 Hz + 25% ideal": {
+   "f_c50_hz": {
+    "seeds": [
+     3.092236489405154,
+     5.770106651823703,
+     3.7802319969497815
+    ],
+    "mean": 4.214191712726213,
+    "range": [
+     3.092236489405154,
+     5.770106651823703
+    ],
+    "mean_minus_ideal": -7.263821996927411,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_ideal": {
+    "seeds": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "mean": 0.6666666666666666,
+    "range": [
+     0.0,
+     1.0
+    ],
+    "mean_minus_ideal": 0.016666666666666607,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 1.0
+   },
+   "combined_mean_4_to_8hz": {
+    "seeds": [
+     0.315,
+     0.0,
+     0.1975
+    ],
+    "mean": 0.1708333333333333,
+    "range": [
+     0.0,
+     0.315
+    ],
+    "mean_minus_ideal": 0.1683333333333333,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.4
+   },
+   "survival_mean_4_to_8hz": {
+    "seeds": [
+     0.955,
+     0.4325,
+     0.825
+    ],
+    "mean": 0.7374999999999999,
+    "range": [
+     0.4325,
+     0.955
+    ],
+    "mean_minus_ideal": 0.7024999999999999,
+    "seed_pairs_all_better": true,
+    "exact_p_two_sided": 0.1
+   },
+   "combined_mean_all_13": {
+    "seeds": [
+     0.6353846153846154,
+     0.0,
+     0.5876923076923077
+    ],
+    "mean": 0.40769230769230774,
+    "range": [
+     0.0,
+     0.6353846153846154
+    ],
+    "mean_minus_ideal": 0.14102564102564108,
+    "seed_pairs_all_better": false,
+    "exact_p_two_sided": 0.6
+   }
+  }
+ }
+}

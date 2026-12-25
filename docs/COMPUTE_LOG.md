@@ -98,3 +98,6 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-23 | E040 | Round-2 delay + joint-group tests (4,800 episodes), alongside round-3 training | CPU, 6 workers | ~4M | 342 s | n/a | `results/phase3/extensions/` |
 | 2026-12-24 | E041 | Phase 3 round 3: 3 training runs × 3.008M steps, 22:14–02:57 | RTX 2080 SUPER (WSL, MJX) | 9.0M | 4.7 h | n/a | `runs/p3d*/run_summary.json` |
 | 2026-12-24 | E042 | Fresh-seed validation, 15,600 episodes (plus round-3 sweeps, a few minutes) | CPU, 8 workers | ~13M | 1,023 s | n/a | `results/phase3/validation/` |
+| 2026-12-24 | E1 | Follow-up statistics and performance map from saved episodes | CPU | 0 | under 1 min | n/a | `results/followup/e1/` |
+| 2026-12-24 | E2 | Motor-sensor counterfactual, 14,400 episodes (plus one aborted attempt, a few minutes) | CPU, 8 workers | ~14M | 924 s | n/a | `results/followup/e2/` |
+| 2026-12-24 | E4 | Saturation before instability, 2,500 episodes | CPU, 8 workers | ~2M | 166 s | n/a | `results/followup/e4/` |

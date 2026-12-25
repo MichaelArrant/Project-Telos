@@ -1,0 +1,46 @@
+25 cells, 2500 episodes
+{
+ "ideal motors": {
+  "qualifying_cells": 9,
+  "fallers_higher": 9,
+  "mean_difference_points": 24.611464619321787,
+  "precedes_instability": true
+ },
+ "random 3-200 Hz": {
+  "qualifying_cells": 6,
+  "fallers_higher": 6,
+  "mean_difference_points": 23.15026197642337,
+  "precedes_instability": true
+ },
+ "3-200 Hz + 25% ideal": {
+  "qualifying_cells": 7,
+  "fallers_higher": 7,
+  "mean_difference_points": 25.206056783484854,
+  "precedes_instability": true
+ }
+}
+ours_s0        12 fall  23 surv  77 pre2 31%/26% pre1 48%/27% last 70%/27%
+ours_s0        10 fall  66 surv  34 pre2 37%/32% pre1 58%/32% last 75%/32%
+ours_s1        12 fall  18 surv  82 pre2 34%/27% pre1 48%/27% last 72%/27%
+ours_s1        10 fall  42 surv  58 pre2 35%/28% pre1 54%/28% last 73%/28%
+ours_s1         8 fall  70 surv  30 pre2 36%/30% pre1 57%/31% last 73%/32%
+ours_s2        30 fall  16 surv  84 pre2 35%/30% pre1 49%/33% last 72%/33%
+ours_s2        20 fall  21 surv  79 pre2 39%/32% pre1 60%/33% last 78%/34%
+ours_s2        15 fall  50 surv  50 pre2 38%/33% pre1 63%/34% last 77%/35%
+ours_s2        12 fall  82 surv  18 pre2 44%/36% pre1 65%/36% last 76%/36%
+p3_wide_s0      5 too few: fallers 8 survivors 92
+p3_wide_s0      4 fall  42 surv  58 pre2 40%/34% pre1 53%/34% last 58%/34%
+p3_wide_s0      3 fall  90 surv  10 pre2 38%/36% pre1 55%/37% last 57%/37%
+p3_wide_s1    inf fall  14 surv  86 pre2 49%/44% pre1 62%/45% last 63%/46%
+p3_wide_s1      4 fall  13 surv  87 pre2 40%/34% pre1 54%/34% last 61%/34%
+p3_wide_s1      3 fall  44 surv  56 pre2 42%/38% pre1 62%/38% last 65%/38%
+p3_wide_s2      4 too few: fallers 4 survivors 96
+p3_wide_s2      3 fall  47 surv  53 pre2 37%/26% pre1 67%/27% last 73%/27%
+p3_ideal_s0     4 fall  17 surv  83 pre2 33%/28% pre1 52%/28% last 60%/28%
+p3_ideal_s0     3 fall  60 surv  40 pre2 34%/31% pre1 53%/31% last 61%/31%
+p3_ideal_s1     8 fall  14 surv  86 pre2 31%/27% pre1 48%/26% last 82%/27%
+p3_ideal_s1     6 fall  55 surv  45 pre2 32%/28% pre1 52%/29% last 78%/29%
+p3_ideal_s1     5 fall  75 surv  25 pre2 35%/31% pre1 62%/31% last 77%/31%
+p3_ideal_s2     6 too few: fallers 4 survivors 96
+p3_ideal_s2     5 fall  17 surv  83 pre2 37%/32% pre1 62%/33% last 70%/33%
+p3_ideal_s2     4 fall  47 surv  53 pre2 42%/34% pre1 60%/35% last 67%/35%

@@ -10,6 +10,8 @@ Plan and criteria: `docs/phase3/PLAN.md` (two dated amendments, each written aft
 - **No method met the cost bar (A3) on all three training seeds.** With ideal motors it asks for at least 95% survival and 1.0 m/s.
 - **Adding 25% ideal-motor episodes fixed ideal-motor survival** (100, 98, 100%), but one of its seeds walks at only 0.60 m/s. Its mean f_c50 is higher than without them (4.2 vs 3.5 Hz), but almost all of that difference comes from seed 1 (5.8 Hz), so no conclusion about tolerance follows.
 
+- **Staying upright is not the same as walking well (added 2026-12-24).** Counting only episodes that also reach 1 m/s, most randomized runs hold to about 6-8 Hz, not 3-7 Hz, and two of nine do not at any lag. See [the follow-up](../FOLLOWUP_2026-12-24.md).
+
 ![Survival and speed by test bandwidth](../figures/p3_final_curves.png)
 
 Thick lines are means over training seeds; thin lines are single seeds. Speed is for surviving episodes, shown where at least 10 of 100 survived.

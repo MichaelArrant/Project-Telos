@@ -1567,3 +1567,14 @@ A2: all nine randomized policies pass. A3 (seeds passing): 3–30 Hz 0 of 3, 3�
 **Result.** All tables, f_c50 values, A2 and A3 results match. No duplicated episodes. Phase 1 final validation matches. Corrected: Phase 3 A1 (6 Hz seed 1 fails: 60% on 50 seeds, 69% on 100), delay benefit (not true of every 3–30 Hz seed), development-vs-fresh agreement (2 of 156 cells differ by more than 10 points, up to 22; this also corrects the E042 entry above), wording on the 25% ideal average; Phase 2 saturation onset sentence; Phase 1 note that the 10 Hz statement came from the preliminary filter. Failed runs are listed beside successful ones.
 
 **Cause.** Summaries were written from the first seed or from memory of the pattern rather than recomputed cell by cell.
+
+## 2026-12-24 — Follow-up E1, E2, E4 (protocol frozen first; no training)
+
+Protocol `docs/plans/2026-12-24_followup_protocol.md`; hypotheses, methods, results and conclusions in `docs/phase3/FOLLOWUP_2026-12-24.md`.
+E1: survival overstates walking; with a 1 m/s requirement most randomized runs hold to 6-8 Hz, two of nine at no lag. E2: predeclared sensitivity rule met by no method; some individual seeds strongly sensitive. E4: fallers more saturated than survivors before onset in all 22 cells, small gap at 1-2 s.
+
+**Failure (E2, first attempt).** Symptom: the block check failed (error 6e-7 Nm) with ideal motors. Hypotheses: wrong joint order, timing, or clipping. Evidence: the size equals gear x (float32(0.4) - 0.4). Cause: MuJoCo clips ctrl to its range and a saturated float32 command is just outside it. Fix: clip in the expected and substituted values; rerun from scratch; error 0. No results were kept from the failed attempt.
+
+## 2026-12-24 22:03 — E3 training queue started (six runs, frozen protocol)
+
+`experiments/followup/run_e3.sh`, detached in WSL, log `runs/logs/e3_queue.txt`. Seeds 3 and 4 of ideal-motor, 3-200 Hz and 3-200 Hz + 25% ideal.
