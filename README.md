@@ -26,8 +26,8 @@ How do non-ideal actuator dynamics affect the stability of reinforcement-learnin
 | **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
 | **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Complete** | [docs/phase2](docs/phase2/) |
 | **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **Reported, awaiting review** | [docs/phase3](docs/phase3/) |
-| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Reported ([report](docs/phase4/report/Phase4_Report.pdf)) | [docs/phase4](docs/phase4/) |
-| **Phase 5** | Mixed actuators: joints with different bandwidths, knees with force, speed and lever-arm limits | In progress ([protocol](docs/phase5/PROTOCOL.md)) | [docs/phase5](docs/phase5/) |
+| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | **Complete** (Dec 27, 2026; [report](docs/phase4/report/Phase4_Report.pdf)) | [docs/phase4](docs/phase4/) |
+| **Phase 5** | Mixed actuators: joints with different bandwidths, knees with force, speed and lever-arm limits | **In progress** ([protocol](docs/phase5/PROTOCOL.md)) | [docs/phase5](docs/phase5/) |
 
 ## Phase 1: SAC walking baseline
 

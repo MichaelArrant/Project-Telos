@@ -1609,3 +1609,8 @@ Michael approved completing both phases, with model checks before the sweeps and
 
 18,000 episodes on 100 new start states, 28 minutes on 4 cores. Protocol `docs/phase4/HELD_OUT_PROTOCOL.md` was committed before the run. Results: `docs/phase4/report/Phase4_Report.md`. Delay (P4-H1) and one slow joint group (P4-H2) are both **inconclusive**: mean gains of 39 and 18 points, each with one of four seed pairs going the other way.
 
+## 2026-12-27 — Side-by-side clip at 6 Hz; Phase 4 marked complete and merged (Michael's approval)
+
+`docs/phase4/videos/locomotion_6hz_comparison.mp4`, made with `experiments/phase5/media.py 6hz` from existing checkpoints, no training. Two single episodes (training seed 0, development start state 3000, chosen before rendering): the ideal-motor policy falls at 2.9 s, the 3-200 Hz policy walks 15 s at 1.17 m/s. An illustration, not a result. Phase 5 stays in progress: its full sweeps have not run.
+
+From here the homepage, phase landing pages, galleries and navigation are maintained by ChatGPT (Michael's decision). Phase 5 work stays in `docs/phase5`, `experiments/phase5`, `results/phase5` and the logs.

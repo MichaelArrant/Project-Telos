@@ -1,6 +1,6 @@
 """Side-by-side clips of saved policies on old development start states (illustrations, not results).
 
-    MUJOCO_GL=egl python experiments/phase5/media.py phase4 | phase5
+    MUJOCO_GL=egl python experiments/phase5/media.py phase4 | 6hz
 """
 import os
 import sys
@@ -31,7 +31,7 @@ def rollout(cond, policy, seed):
     return q, v, bool(term)
 
 
-def clip(path, title, runs, seconds=15.0, width=640, height=600):
+def clip(path, title, runs, seconds=15.0, width=640, height=600, banner=None):
     """runs: [(heading, second line, condition, policy, seed)]. A fallen robot freezes on its last frame."""
     m = mujoco.MjModel.from_xml_path(M.humanoid_xml())
     m.geom_size[m.geom_type == mujoco.mjtGeom.mjGEOM_PLANE, :2] = 200
@@ -48,6 +48,8 @@ def clip(path, title, runs, seconds=15.0, width=640, height=600):
         for k in range(0, int(seconds / .015), 2):
             f = Image.new("RGB", (width * len(runs), height + head + 74), "#17263a"); dr = ImageDraw.Draw(f)
             dr.text((16, 15), title, font=F1, fill="white"); dr.text((f.width - 90, 17), f"{k * .015:4.1f} s", font=F2, fill="#c9d2dc")
+            if banner:
+                dr.text((f.width - 110 - dr.textlength(banner, font=F2), 17), banner, font=F2, fill="#ffd166")
             for i, (x, (q, v, fell)) in enumerate(zip(runs, data)):
                 if k < len(q) or last[i] is None:
                     d.qpos[:] = q[min(k, len(q) - 1)]; mujoco.mj_forward(m, d); r.update_scene(d, cam); last[i] = Image.fromarray(r.render())
@@ -72,5 +74,14 @@ def phase4():
         ("Only the knees at 6 Hz", "start state 3000", cells.slow(("knees",), 6.), "wide_s4", 3000)])
 
 
+def compare_6hz():
+    """All joints at 6 Hz. Training seed 0 and the first development start state, chosen before rendering."""
+    c = cells.slow(tuple(cells.GROUPS), 6.0)
+    clip(M.ROOT / "docs/phase4/videos/locomotion_6hz_comparison.mp4", "All motors at 6 Hz bandwidth", [
+        ("Trained with ideal motors", "training seed 0, start state 3000", c, "ideal_s0", 3000),
+        ("Trained with random 3–200 Hz motors", "training seed 0, start state 3000", c, "wide_s0", 3000)],
+        banner="Representative example (one episode each), not an aggregate result")
+
+
 if __name__ == "__main__":
-    {"phase4": phase4}[sys.argv[1]]()
+    {"phase4": phase4, "6hz": compare_6hz}[sys.argv[1]]()
