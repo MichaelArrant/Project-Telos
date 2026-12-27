@@ -1,0 +1,246 @@
+{
+ "protocol": "docs/phase5/PROTOCOL.md v1.0 + Amendment 1",
+ "wall_s": 37.6,
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "mujoco": "4.2.0",
+ "gymnasium": "1.4.0",
+ "numpy": "2.4.6",
+ "checks": {
+  "V1": {
+   "passed": true,
+   "episodes": 3,
+   "policy_steps": [
+    1000,
+    1000,
+    1000
+   ],
+   "bit_identical": true
+  },
+  "V2": {
+   "passed": true,
+   "bit_identical": {
+    "all joints 10 Hz vs Phase 2 filter": true,
+    "hips 6 Hz vs E035": true,
+    "delay 9 ms vs E035": true
+   }
+  },
+  "V3": {
+   "passed": true,
+   "max_length_error_m": 9.43689570931383e-16,
+   "max_arm_error_m_per_rad": 1.249000902703301e-16,
+   "flexion_deg": [
+    -15,
+    145
+   ]
+  },
+  "V4": {
+   "passed": true,
+   "signs": {
+    "right": {
+     "knee_accel_change": 457.3901017433638,
+     "foot_forward_shift_m": 0.037679099186804954
+    },
+    "left": {
+     "knee_accel_change": 454.556984320874,
+     "foot_forward_shift_m": 0.037679099186804954
+    }
+   },
+   "max_relative_power_error": 3.0206601863440766e-15,
+   "max_relative_accel_error": 7.930861078257167e-15,
+   "random_states": 500
+  },
+  "V5": {
+   "passed": true,
+   "random_states": 1000035,
+   "per_quadrant": [
+    250657,
+    249806,
+    249644,
+    249928
+   ],
+   "max_difference_nm": 4.263256414560601e-14,
+   "max_braking_shortfall_nm": 2.842170943040401e-14,
+   "max_driving_torque_above_no_load_nm": 0.0
+  },
+  "V6": {
+   "passed": true,
+   "relative_errors": {
+    "walking = rotary torque at 0.7 deg": 0.0,
+    "walking = rotary no-load speed at 0.7 deg": 1.4210854715202004e-16,
+    "peak = rotary torque at peak leverage": 1.7763568394002506e-16,
+    "peak = rotary no-load speed at peak leverage": 1.4210854715202004e-16,
+    "peak: rho x 80 Nm at 0.7 deg": 1.6095382253781255e-16,
+    "power scale, peak": 0.0,
+    "power scale, walking": 1.1368683772161603e-16
+   },
+   "rho": 0.551821886362138,
+   "peak_flexion_deg": 52.49976935385232,
+   "f_max_n": {
+    "rotary": 1702.127659574468,
+    "peak": 1702.127659574468,
+    "walking": 3084.5598944899975
+   },
+   "v0_m_per_s_at_25": {
+    "rotary": 1.175,
+    "peak": 1.175,
+    "walking": 0.6483907164755122
+   }
+  },
+  "V7": {
+   "passed": true,
+   "max_bound_violation_nm": 2.842170943040401e-14,
+   "max_observation_error_nm": 0.0,
+   "max_reward_error": 0.0,
+   "repeated_episode_identical": true,
+   "episodes": {
+    "rotary 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.7113,
+     "chatter_steps": 0
+    },
+    "rotary 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.6999,
+     "chatter_steps": 0
+    },
+    "rotary 1002": {
+     "steps": 1000,
+     "cut_fraction": 0.726,
+     "chatter_steps": 0
+    },
+    "rotary mixed 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.6733,
+     "chatter_steps": 0
+    },
+    "rotary mixed 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.6779,
+     "chatter_steps": 0
+    },
+    "rotary mixed 1002": {
+     "steps": 1000,
+     "cut_fraction": 0.6585,
+     "chatter_steps": 0
+    },
+    "peak 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.8747,
+     "chatter_steps": 0
+    },
+    "peak 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.8796,
+     "chatter_steps": 0
+    },
+    "peak 1002": {
+     "steps": 1000,
+     "cut_fraction": 0.8842,
+     "chatter_steps": 0
+    },
+    "peak mixed 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.8471,
+     "chatter_steps": 0
+    },
+    "peak mixed 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.8604,
+     "chatter_steps": 0
+    },
+    "peak mixed 1002": {
+     "steps": 1000,
+     "cut_fraction": 0.8553,
+     "chatter_steps": 0
+    },
+    "walking 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.5889,
+     "chatter_steps": 0
+    },
+    "walking 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.5814,
+     "chatter_steps": 0
+    },
+    "walking 1002": {
+     "steps": 263,
+     "cut_fraction": 0.6338,
+     "chatter_steps": 0
+    },
+    "walking mixed 1000": {
+     "steps": 1000,
+     "cut_fraction": 0.5559,
+     "chatter_steps": 0
+    },
+    "walking mixed 1001": {
+     "steps": 1000,
+     "cut_fraction": 0.5221,
+     "chatter_steps": 0
+    },
+    "walking mixed 1002": {
+     "steps": 1000,
+     "cut_fraction": 0.5414,
+     "chatter_steps": 0
+    }
+   }
+  },
+  "V10": {
+   "passed": true,
+   "chatter_policy_steps": 0,
+   "policy_steps": 17263,
+   "fraction": 0.0
+  },
+  "V8": {
+   "passed": true,
+   "max_error_kg_m2": 1.4432899320127035e-15,
+   "checks": 488
+  },
+  "V9": {
+   "passed": false,
+   "by_knee": {
+    "rotary": {
+     "steps": 1000,
+     "max_rad": 0.01345529568708645,
+     "median_rad": 0.00010244558939143111,
+     "share_above_1e-3": 0.233,
+     "steps_without_contact_or_joint_stop": 0,
+     "max_rad_on_those": null,
+     "limit_refresh_only_max_rad": 0.005164828434069707,
+     "limit_refresh_only_p99_rad": 0.00392997672292803
+    },
+    "peak": {
+     "steps": 1000,
+     "max_rad": 0.01767323880055388,
+     "median_rad": 0.0003029279021464146,
+     "share_above_1e-3": 0.204,
+     "steps_without_contact_or_joint_stop": 0,
+     "max_rad_on_those": null,
+     "limit_refresh_only_max_rad": 0.004549897354266197,
+     "limit_refresh_only_p99_rad": 0.002682696569724515
+    },
+    "walking": {
+     "steps": 752,
+     "max_rad": 0.013122714262142801,
+     "median_rad": 0.00015735484725473703,
+     "share_above_1e-3": 0.24468085106382978,
+     "steps_without_contact_or_joint_stop": 0,
+     "max_rad_on_those": null,
+     "limit_refresh_only_max_rad": 0.010829235457690545,
+     "limit_refresh_only_p99_rad": 0.004599699501784794
+    },
+    "none": {
+     "steps": 1000,
+     "max_rad": 0.014020030829735908,
+     "median_rad": 0.00010105987802353292,
+     "share_above_1e-3": 0.231,
+     "steps_without_contact_or_joint_stop": 0,
+     "max_rad_on_those": null,
+     "limit_refresh_only_max_rad": 0.0,
+     "limit_refresh_only_p99_rad": 0.0
+    }
+   }
+  }
+ }
+}

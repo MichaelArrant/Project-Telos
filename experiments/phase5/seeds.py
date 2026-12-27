@@ -39,13 +39,20 @@ def retrain_set():
     return _draw(20261227, used_before() | set(final_set()))
 
 
+def phase4_set():
+    """Set H: the one-time Phase 4 held-out test (docs/phase4/HELD_OUT_PROTOCOL.md)."""
+    return _draw(20261228, used_before() | set(final_set()) | set(retrain_set()))
+
+
 if __name__ == "__main__":
     import json
     e3 = json.loads((ROOT / "results/followup/e3/episodes.json").read_text())["seeds"]
     old, f, r = used_before(), final_set(), retrain_set()
     assert set(e3) <= old and len(old) == 300
     assert not (set(f) & set(r)) and not (set(f) | set(r)) & old and len(set(f)) == len(set(r)) == 100
-    for name, s in (("F", f), ("R", r)):
+    h = phase4_set()
+    assert not set(h) & (old | set(f) | set(r)) and len(set(h)) == 100
+    for name, s in (("F", f), ("R", r), ("H", h)):
         print(name)
         for i in range(0, 100, 10):
             print(" ".join(map(str, s[i:i + 10])))

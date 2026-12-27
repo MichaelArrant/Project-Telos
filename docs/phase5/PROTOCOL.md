@@ -255,4 +255,11 @@ Estimated compute: 3 to 7 h of CPU for steps 3 and 4. Retraining, if approved: 8
 
 ## Amendments
 
-None.
+### Amendment 1 (2026-12-27, before any model check or sweep was run)
+
+- **Permission (D015).** On 2026-12-26 Michael approved completing Phases 4 and 5, with the verification done before the full sweeps. So the first STOP in section 10 becomes: the sweeps start only if V1-V10 pass; a failure stops the work and is reported. The STOP before retraining is unchanged: it still needs a separate approval.
+- **Where it runs.** The PC was not connected, so the episodes run in a Linux cloud container (4 CPU cores, Python 3.13, MuJoCo 4.2.0, Gymnasium 1.4.0, NumPy 2.4.6) instead of on Windows. MuJoCo and Gymnasium versions are those of the earlier phases. Trajectories are not bit-identical across machines (chaotic contact dynamics), so 4 conditions of the E3 test (400 episodes) are first repeated and compared with the PC's saved results.
+- **Added detail.** V2 also covers the pure delay needed by the Phase 4 held-out test, against the E035 delay code. V9 is also run without knee limits, to show how much of any difference comes from MuJoCo's own time step.
+- **Phase 4.** The missing held-out test has its own frozen protocol, `docs/phase4/HELD_OUT_PROTOCOL.md`, and its own start states.
+
+No hypothesis, threshold, condition or start state above is changed.

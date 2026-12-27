@@ -16,7 +16,9 @@ The clip is evaluated in torque units (bounds times |J|), so a command inside th
 unchanged to the last bit.
 """
 import math
+import re
 import sys
+from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -63,6 +65,7 @@ class Condition:
     omega0: float = INF            # no-load knee speed of the rotary reference (rad/s)
     compensated: bool = True       # the controller knows J(q)
     reflected_mass: float = 0.0    # kg at the actuator of the rotary / peak-matched drive
+    delay_ms: float = 0.0          # pure delay of the command, whole 3 ms steps (Phase 4 held-out test)
 
     def fc_vector(self):
         if isinstance(self.fc, dict):
@@ -111,11 +114,12 @@ class Knee:
         return -t_max * up, t_max * lo, J, floored
 
     def apply(self, tau_cmd, q, qd, compensated=True):
+        """(applied torque, torque requested before the limits, lower, upper, J, floor used)."""
         lo, hi, J, floored = self.torque_bounds(q, qd)
         t = np.asarray(tau_cmd, float)
         if not compensated:                                  # controller assumes the constant matched arm
             t = t * (np.abs(J) / self.r_ref)
-        return np.minimum(np.maximum(t, lo), hi), lo, hi, J, floored
+        return np.minimum(np.maximum(t, lo), hi), t, lo, hi, J, floored
 
 
 class MixedActuators:
@@ -140,6 +144,7 @@ class MixedActuators:
 
     def reset_state(self):
         self.a = np.zeros(17)
+        self.buf = deque(np.zeros(17) for _ in range(round(self.cond.delay_ms / 1000 / A.H)))
         self.n_sub = self.n_floor = self.n_cut = 0
         self.lost = self.asked = 0.0
         self.trace = {k: [] for k in ("u", "applied", "q", "qd", "lo", "hi", "force")}
@@ -148,16 +153,19 @@ class MixedActuators:
         m, d = self.u.model, self.u.data
         c = np.asarray(ctrl, np.float64)
         for _ in range(n_frames):
-            applied = np.where(self.ideal, c, c + (self.a - c) * self.g)
-            self.a = np.where(self.ideal, c, self.a + self.alpha * (c - self.a))
+            u = c
+            if self.buf:
+                self.buf.append(c); u = self.buf.popleft()
+            applied = np.where(self.ideal, u, u + (self.a - u) * self.g)
+            self.a = np.where(self.ideal, u, self.a + self.alpha * (u - self.a))
             if self.knee is not None:
                 q, qd = d.qpos[self.qadr], d.qvel[self.vadr]
                 want = np.clip(applied[KNEES], -A.CTRL_MAX, A.CTRL_MAX) * KNEE_GEAR
-                got, lo, hi, _, fl = self.knee.apply(want, q, qd, self.cond.compensated)
-                cut = got != want
-                applied[KNEES[cut]] = got[cut] / KNEE_GEAR   # untouched commands keep every bit
-                self.n_floor += int(fl.sum()); self.n_cut += int(cut.sum())
-                self.lost += float(np.abs(want - got).sum()); self.asked += float(np.abs(want).sum())
+                got, asked, lo, hi, _, fl = self.knee.apply(want, q, qd, self.cond.compensated)
+                new = got != want
+                applied[KNEES[new]] = got[new] / KNEE_GEAR   # untouched commands keep every bit
+                self.n_floor += int(fl.sum()); self.n_cut += int((got != asked).sum())
+                self.lost += float(np.abs(asked - got).sum()); self.asked += float(np.abs(asked).sum())
                 if self.log:
                     self.trace["lo"].append(lo); self.trace["hi"].append(hi)
             if self.log:
@@ -166,7 +174,7 @@ class MixedActuators:
             mujoco.mj_step(m, d)
             self.n_sub += 1
             if self.log:
-                self.trace["u"].append(c.copy()); self.trace["applied"].append(applied.copy())
+                self.trace["u"].append(c.copy()); self.trace["applied"].append(np.clip(applied, *m.actuator_ctrlrange.T))  # MuJoCo clips too
                 self.trace["force"].append(d.actuator_force.copy())
         d.ctrl[:] = c                                        # the reward uses the commanded action (Phase 2 rule)
         mujoco.mj_rnePostConstraint(m, d)
@@ -190,31 +198,52 @@ def spec_with_linear_knees(armature=0.0, motor=False):
         t.armature = armature
         if motor:
             a = spec.add_actuator(name=f"{side}_linear", target=f"{side}_linear", trntype=mujoco.mjtTrn.mjTRN_TENDON)
-            a.gear[0] = 1.0
+            a.gear[0] = 1.0                                  # ctrl is the actuator force in N
+            a.ctrllimited = mujoco.mjtLimited.mjLIMITED_FALSE
     return spec
 
 
 _XML_CACHE = {}
 
 
+def reflected_xml(knee, mass):
+    """Humanoid-v5's own file with reflected inertia added. Text edits keep every other number as it is
+    (exporting a spec rounds to 6 digits; check V8 caught that)."""
+    if (knee, mass) not in _XML_CACHE:
+        import os
+        import tempfile
+        t = Path(humanoid_xml()).read_text()
+
+        def swap(old, new, count=1):
+            nonlocal t
+            assert t.count(old) == count, (old, t.count(old))
+            t = t.replace(old, new)
+
+        if knee in ("peak", "walking"):
+            m = mass / (RHO**2 if knee == "walking" else 1.0)
+            for side in ("right", "left"):
+                shin = next(x for x in re.findall(r"<body [^>]*>", t) if f'name="{side}_shin"' in x)
+                pos = [float(x) for x in re.search(r'pos="([^"]+)"', shin).group(1).split()]
+                pivot = (pos[0], pos[1], pos[2] + 0.02 + D_PIVOT)
+                crank = (B_CRANK * math.sin(PHI0), 0.0, 0.02 + B_CRANK * math.cos(PHI0))
+                site = '<site name="{}_{}" pos="{!r} {!r} {!r}"/>'
+                swap(shin, site.format(side, "pivot", *pivot) + shin + site.format(side, "crank", *crank))
+            swap("</tendon>", "".join(f'<spatial name="{s}_linear" armature="{m!r}"><site site="{s}_pivot"/><site site="{s}_crank"/></spatial>'
+                                      for s in ("right", "left")) + "</tendon>")
+        else:
+            for n in KNEE_JOINTS:
+                tag = next(x for x in re.findall(r"<joint [^>]*>", t) if f'name="{n}"' in x)
+                swap(tag, tag.replace('armature="0.0060"', f'armature="{0.006 + mass * B_CRANK**2!r}"'))
+        fd, path = tempfile.mkstemp(suffix=".xml")
+        os.write(fd, t.encode()); os.close(fd)
+        _XML_CACHE[knee, mass] = path
+    return _XML_CACHE[knee, mass]
+
+
 def make_env(cond, log=False):
     import gymnasium as gym
     if cond.reflected_mass:
-        import os
-        import tempfile
-        key = (cond.knee, cond.reflected_mass)
-        if key not in _XML_CACHE:
-            linear = cond.knee in ("peak", "walking")
-            mass = cond.reflected_mass / (RHO**2 if cond.knee == "walking" else 1.0)
-            spec = spec_with_linear_knees(armature=mass if linear else 0.0)
-            if not linear:
-                for n in KNEE_JOINTS:
-                    spec.joint(n).armature = spec.joint(n).armature + cond.reflected_mass * B_CRANK**2
-            spec.compile()
-            fd, path = tempfile.mkstemp(suffix=".xml")
-            os.write(fd, spec.to_xml().encode()); os.close(fd)
-            _XML_CACHE[key] = path
-        env = gym.make("Humanoid-v5", xml_file=_XML_CACHE[key])
+        env = gym.make("Humanoid-v5", xml_file=reflected_xml(cond.knee, cond.reflected_mass))
     else:
         env = gym.make("Humanoid-v5")
     return env, MixedActuators(env, cond, log)

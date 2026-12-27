@@ -1,0 +1,58 @@
+[
+ {
+  "policy": "ideal_s0",
+  "bandwidth_hz": "inf",
+  "pc [survival %, success %, speed]": [
+   99,
+   99,
+   1.193
+  ],
+  "cloud": [
+   98,
+   98,
+   1.193
+  ]
+ },
+ {
+  "policy": "wide_s0",
+  "bandwidth_hz": "6",
+  "pc [survival %, success %, speed]": [
+   99,
+   91,
+   1.078
+  ],
+  "cloud": [
+   99,
+   88,
+   1.071
+  ]
+ },
+ {
+  "policy": "wide_s1",
+  "bandwidth_hz": "10",
+  "pc [survival %, success %, speed]": [
+   99,
+   91,
+   1.083
+  ],
+  "cloud": [
+   98,
+   90,
+   1.078
+  ]
+ },
+ {
+  "policy": "ideal_s2",
+  "bandwidth_hz": "12",
+  "pc [survival %, success %, speed]": [
+   21,
+   19,
+   1.069
+  ],
+  "cloud": [
+   21,
+   21,
+   1.085
+  ]
+ }
+]
