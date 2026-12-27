@@ -1,6 +1,6 @@
 """Report figures for Phase 4 and Phase 5, drawn from the raw per-condition files.
 
-    python experiments/phase5/figures.py phase4 | 5a | 5b | 5c
+    python experiments/phase5/figures.py phase4 | 5a | 5b | 5c | timestep | model
 """
 import math
 import sys
@@ -158,5 +158,48 @@ def mechanics():
     fig.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(.5, 1.09)); fig.tight_layout(); save(fig, "5", "p5b_model")
 
 
+def study_5c():
+    """The one-time test: motor bandwidth, the three knees alone, and the combined systems."""
+    import final_test
+    conds, _ = final_test.conditions()
+    st = Study("5c", conds)
+    names = [c.name for c in conds]
+    knee = [n.split("_")[0] for n in final_test.KNEES]
+    panels = [(names[:6], [n.replace("@", "\n").replace("+", " +\n").replace("Hz", " Hz") for n in names[:6]], "slow joint groups"),
+              (["ideal"] + final_test.KNEES, ["ideal"] + knee, "knee drive only (100% torque, 25 rad/s)"),
+              (["ideal"] + final_test.COMBINED, ["ideal"] + knee, "same knees, all other joints finite too")]
+    fig, axs = plt.subplots(1, 3, figsize=(12, 3.9), sharey=True, gridspec_kw={"width_ratios": [6, 4, 4]})
+    for ax, (cs, lab, title) in zip(axs, panels):
+        for i, c in enumerate(cs):
+            for k, f in enumerate(FAM):
+                seed_dots(ax, i + (k - 1) * .27, st.success(c, f), f)
+        ax.set_xticks(range(len(cs)), lab, fontsize=8.5); ax.grid(axis="x", visible=False); ax.set_title(title, fontsize=9.5, loc="left"); ax.set_ylim(-3, 103)
+    axs[0].set_ylabel("walking success (%)")
+    for f in FAM: axs[0].plot([], [], MARK[f], color=COL[f], label=NAME[f])
+    fig.legend(loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(.5, 1.08)); fig.tight_layout(); save(fig, "5", "p5c_final")
+
+
+def timestep():
+    """Protocol Amendment 3: change of the degradation when physics runs at 0.3 ms instead of 3 ms."""
+    import json
+    r = json.loads((M.ROOT / "results/phase5/timestep_check/summary.json").read_text())["bar 1.0 m/s"]["conditions"]
+    n = list(r)
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.9), sharey=True)
+    y = np.arange(len(n))[::-1]
+    for off, key, col, lab in ((.12, "degradation 3 ms", MUT, "3 ms"), (-.12, "degradation 0.3 ms", COL["wide"], "0.3 ms")):
+        v = np.array([r[c][key] for c in n])
+        ax[0].errorbar(v[:, 0], y + off, xerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="o", color=col, ms=5, label=lab)
+    ax[0].set_yticks(y, n); ax[0].set_xlabel("walking success lost against the reference (points)"); ax[0].legend(frameon=False)
+    ax[1].axvspan(-5, 5, color="#efefef", zorder=0); ax[1].axvline(0, color=MUT, lw=.8)
+    for k, f in enumerate(FAM):
+        v = np.array([r[c]["families"][f]["D"][0] for c in n])
+        ax[1].plot(v, y + .22 - .14 * k, MARK[f], color=COL[f], ms=4.5, label=NAME[f])
+    v = np.array([r[c]["D"] for c in n])
+    ax[1].errorbar(v[:, 0], y - .22, xerr=[v[:, 0] - v[:, 1], v[:, 2] - v[:, 0]], fmt="D", color=INK, ms=5, label="all 13 policies, 95% interval")
+    ax[1].set_xlabel("change of that loss, 0.3 ms minus 3 ms (points)\ngrey: 5-point tolerance"); ax[1].legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1, 1))
+    for a in ax: a.grid(axis="y", visible=False)
+    fig.tight_layout(); save(fig, "5", "p5_timestep")
+
+
 if __name__ == "__main__":
-    {"phase4": phase4, "5a": study_5a, "5b": study_5b, "model": mechanics}[sys.argv[1]]()
+    {"phase4": phase4, "5a": study_5a, "5b": study_5b, "5c": study_5c, "timestep": timestep, "model": mechanics}[sys.argv[1]]()
