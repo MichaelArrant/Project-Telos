@@ -12,7 +12,7 @@ Simulation only; **no physical deployment or safety claims**.
 
 **Roles.** Michael Arrant leads and orchestrates the project and makes the decisions. Claude, an AI coding agent, wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction.
 
-[**Phase 1 report (PDF)**](docs/phase1/report/Phase1_Report.pdf) · [**Phase 1 visuals and videos**](docs/phase1/Visuals.md) · [**Project outline (PDF)**](docs/Project_Telos_Outline_Rev_0.3.pdf)
+[**Phase 1 report (PDF)**](docs/phase1/report/Phase1_Report.pdf) · [**Phase 1 visuals and videos**](docs/phase1/Visuals.md) · [**Project outline Rev 0.5 (PDF)**](docs/Project_Telos_Outline_Rev_0.5.pdf)
 
 ## Research question
 
@@ -26,7 +26,8 @@ How do non-ideal actuator dynamics affect the stability of reinforcement-learnin
 | **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
 | **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Complete** | [docs/phase2](docs/phase2/) |
 | **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **Reported, awaiting review** | [docs/phase3](docs/phase3/) |
-| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | Planned | [docs/phase4](docs/phase4/) |
+| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | **Complete** (Dec 27, 2026; [report](docs/phase4/report/Phase4_Report.pdf)) | [docs/phase4](docs/phase4/) |
+| **Phase 5** | Mixed actuators: joints with different bandwidths, knees with force, speed and lever-arm limits | **In progress** ([protocol](docs/phase5/PROTOCOL.md)) | [docs/phase5](docs/phase5/) |
 
 ## Phase 1: SAC walking baseline
 
@@ -87,14 +88,14 @@ The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown versi
 | Compute log | [COMPUTE_LOG.md](docs/COMPUTE_LOG.md) |
 | Literature and analysis notes | [docs/notes](docs/notes/) |
 | Reserved validation seeds | [VALIDATION_SEEDS.md](docs/VALIDATION_SEEDS.md) |
-| Original project outline | [Outline (PDF)](docs/Project_Telos_Outline_Rev_0.3.pdf) (filename Rev 0.3; the page headers say Rev 0.2) |
+| Project outline | [Rev 0.5 (PDF)](docs/Project_Telos_Outline_Rev_0.5.pdf), with Phase 5 and a revision history · [Rev 0.3 (PDF)](docs/Project_Telos_Outline_Rev_0.3.pdf), kept unchanged (its page headers say Rev 0.2) |
 | Interim reports from Phase 1 | [reports/](reports/) |
 
 ## Repository structure
 
 | Folder | Contents |
 |---|---|
-| [docs/](docs/) | One folder per phase (`phase0/` to `phase4/`), plus the experiment and compute logs, notes and plans |
+| [docs/](docs/) | One folder per phase (`phase0/` to `phase5/`), plus the experiment and compute logs, notes and plans |
 | [src/telos_sac/](src/telos_sac/) | Our SAC in JAX: networks, tanh-Gaussian policy, replay buffer, updates, environment adapters, training loop |
 | [experiments/](experiments/) | Evaluation, the MJX Humanoid-v5 environment (`mjx/`), analysis, media and run scripts |
 | [configs/](configs/) | The frozen Phase 1 baseline configuration |

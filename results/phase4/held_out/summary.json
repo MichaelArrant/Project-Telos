@@ -1,0 +1,198 @@
+{
+ "study": "phase4",
+ "episodes": 18000,
+ "results": {
+  "P4-H1 pure delay (9, 12, 15 ms)": {
+   "bar 1.0 m/s": {
+    "mean_success_by_seed": {
+     "ideal": [
+      23.666666666666668,
+      0.0,
+      40.333333333333336,
+      21.333333333333332,
+      20.333333333333332
+     ],
+     "wide": [
+      90.66666666666667,
+      3.6666666666666665,
+      0.0,
+      75.66666666666667,
+      96.66666666666667
+     ],
+     "wide+ideal": [
+      85.66666666666667,
+      0.0,
+      13.666666666666666,
+      28.0,
+      1.0
+     ]
+    },
+    "wide vs ideal": {
+     "difference_by_seed": [
+      67.0,
+      -40.333333333333336,
+      54.33333333333334,
+      76.33333333333334
+     ],
+     "mean": 39.333333333333336,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.25
+    },
+    "wide+ideal vs ideal (secondary)": {
+     "difference_by_seed": [
+      62.0,
+      -26.66666666666667,
+      6.666666666666668,
+      -19.333333333333332
+     ],
+     "mean": 5.666666666666667,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.875
+    }
+   },
+   "bar 0.75 m/s": {
+    "mean_success_by_seed": {
+     "ideal": [
+      64.66666666666667,
+      0.3333333333333333,
+      50.666666666666664,
+      47.666666666666664,
+      38.0
+     ],
+     "wide": [
+      91.66666666666667,
+      67.0,
+      35.0,
+      75.66666666666667,
+      96.66666666666667
+     ],
+     "wide+ideal": [
+      92.66666666666667,
+      0.0,
+      60.333333333333336,
+      90.33333333333333,
+      67.66666666666667
+     ]
+    },
+    "wide vs ideal": {
+     "difference_by_seed": [
+      27.0,
+      -15.666666666666664,
+      28.000000000000007,
+      58.66666666666667
+     ],
+     "mean": 24.500000000000004,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.25
+    },
+    "wide+ideal vs ideal (secondary)": {
+     "difference_by_seed": [
+      28.0,
+      9.666666666666671,
+      42.666666666666664,
+      29.66666666666667
+     ],
+     "mean": 27.500000000000004,
+     "verdict": "supported",
+     "sign_flip_p": 0.125
+    }
+   }
+  },
+  "P4-H2 one slow joint group (6 Hz)": {
+   "bar 1.0 m/s": {
+    "mean_success_by_seed": {
+     "ideal": [
+      46.5,
+      1.0,
+      61.75,
+      22.5,
+      57.25
+     ],
+     "wide": [
+      77.0,
+      40.75,
+      63.25,
+      72.5,
+      48.75
+     ],
+     "wide+ideal": [
+      85.5,
+      0.0,
+      38.25,
+      72.0,
+      43.25
+     ]
+    },
+    "wide vs ideal": {
+     "difference_by_seed": [
+      30.5,
+      1.5,
+      50.0,
+      -8.5
+     ],
+     "mean": 18.375,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.375
+    },
+    "wide+ideal vs ideal (secondary)": {
+     "difference_by_seed": [
+      39.0,
+      -23.5,
+      49.5,
+      -14.0
+     ],
+     "mean": 12.75,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.5
+    }
+   },
+   "bar 0.75 m/s": {
+    "mean_success_by_seed": {
+     "ideal": [
+      48.25,
+      36.75,
+      61.75,
+      42.5,
+      57.25
+     ],
+     "wide": [
+      77.0,
+      43.25,
+      63.5,
+      72.5,
+      48.75
+     ],
+     "wide+ideal": [
+      85.75,
+      0.0,
+      38.5,
+      73.75,
+      50.5
+     ]
+    },
+    "wide vs ideal": {
+     "difference_by_seed": [
+      28.75,
+      1.75,
+      30.0,
+      -8.5
+     ],
+     "mean": 13.0,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.375
+    },
+    "wide+ideal vs ideal (secondary)": {
+     "difference_by_seed": [
+      37.5,
+      -23.25,
+      31.25,
+      -6.75
+     ],
+     "mean": 9.6875,
+     "verdict": "inconclusive",
+     "sign_flip_p": 0.5
+    }
+   }
+  }
+ }
+}
