@@ -1618,3 +1618,9 @@ From here the homepage, phase landing pages, galleries and navigation are mainta
 ## 2026-12-27 — D016: narrow time-step check before the Phase 5 sweeps
 
 Michael's decision after GPT's review of the failed check V9; go-ahead for the run at 1:41 PM CT. Question: do Phase 5's *comparisons* agree at 3 ms and 0.3 ms physics? Design and acceptance rules: `docs/phase5/PROTOCOL.md`, Amendment 3, committed before the run. 20,800 episodes, about 2.5 h on the cloud machine. If it passes, 5A and 5B start as already approved; if it fails materially, the findings go back to Michael first.
+
+## 2026-12-27 — E045: time-step check passes for 5A and 5B
+
+20,800 episodes (`results/phase5/timestep_check/`), rules frozen in Amendment 3. Loss of walking success at 0.3 ms minus loss at 3 ms: -0.1 to +3.6 points in seven conditions (tolerance 5), no material family change, reversal or label flip. Both studies are numerically consistent, so 5A and 5B run at 3 ms. V9 stays failed.
+
+Unexpected: losses are slightly understated at 3 ms (1.5 points on average, 3.6 [0.8, 6.5] for the walking-matched knee), and the peak- against walking-matched order goes from a tie to a 3.5-point gap. Report: `docs/phase5/TIMESTEP_CHECK.md`.

@@ -105,3 +105,4 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-25 | E3 | One-time evaluation, 39,600 episodes | CPU, 8 workers | ~33M | 2,518 s | n/a | `results/followup/e3/` |
 | 2026-12-27 | E043 | Phase 5 model checks and V9 diagnosis (900 episodes, 600 of them at 0.3 ms); 400 E3 episodes repeated to compare machines | Cloud CPU, 4 workers | up to 1.3M | about 10 min | n/a | `results/phase5/verification/` |
 | 2026-12-27 | E044 | Phase 4 held-out test, 18,000 episodes | Cloud CPU, 4 workers | up to 18M | 1,690 s | n/a | `results/phase4/held_out/` |
+| 2026-12-27 | E045 | Phase 5 time-step check, 20,800 episodes, half at 0.3 ms physics | Cloud CPU, 4 workers | up to 20.8M | 8788 s | n/a | `results/phase5/timestep_check/` |
