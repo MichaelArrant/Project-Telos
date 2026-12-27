@@ -263,3 +263,9 @@ Estimated compute: 3 to 7 h of CPU for steps 3 and 4. Retraining, if approved: 8
 - **Phase 4.** The missing held-out test has its own frozen protocol, `docs/phase4/HELD_OUT_PROTOCOL.md`, and its own start states.
 
 No hypothesis, threshold, condition or start state above is changed.
+
+### Amendment 2 (2026-12-27, before any Phase 5 sweep was run)
+
+- **V9 failed.** Its pass level (1e-3 rad after one policy step) is exceeded on about 23% of policy steps. The original Humanoid-v5 without the knee model fails the same way (23%, up to 0.014 rad), because MuJoCo's contacts and joint stops do not converge to that level at 3 ms. Holding the knee limit for 3 ms adds up to 0.011 rad by itself. The level is **not** relaxed and the check stays failed. `experiments/phase5/v9_diagnosis.py` measured the effect on walking success on old development start states: 4 points or less per knee type. Whether the sweeps start despite this is Michael's decision.
+- **Two checks failed at first and were fixed.** V8: MuJoCo's XML export rounds to 6 digits, which changed the reflected inertia by 2e-7 kg m^2; the original XML text is now edited instead. V7: the log recorded a saturated command as float32(0.4), 1.2e-6 Nm above what MuJoCo applies after clipping; only the log was wrong.
+- **Wording made exact** ("the opposite holds by the same margin", section 6). H2 is *not supported* if the worst group alone is at least 20 points **better** than all joints slow in at least 4 of 5 seeds. H3 is *not supported* if peak-matched loses less than 10 points in all 4 seeds, or walking-matched loses at least 20 in all 4. H4 is *not supported* if *ideal* leads by the stated rule in at least 2 of 3 systems.
