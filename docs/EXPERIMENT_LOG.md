@@ -1586,3 +1586,26 @@ All six runs finished with exit code 0 and 3,008,000 steps (22:03 to 07:14, abou
 ## 2026-12-25 — E3 one-time evaluation and result
 
 39,600 episodes, 2,518 s on 8 workers, run once. Write-up in `docs/phase3/FOLLOWUP_2026-12-24.md`. Replication held: every new randomized run has a much lower f_c50 than the new ideal-motor runs. Five of five pairs better for both 3-200 Hz designs (sign-flip p 0.0625; no significance claimed). Unsuccessful results: the 25% share did not reliably keep ideal-motor survival (seed 4: 77%) or speed under lag (combined success 0 and 8% at 4-8 Hz on the new seeds); 3-200 Hz seed 3 missed the cost bar (86%); the new ideal-motor runs are even less tolerant than the old ones (13.6 and 18.4 Hz). The cause of the seed-to-seed differences in speed and survival is still unknown.
+
+## 2026-12-26 — D014: Phase 5 protocol frozen; Phase 4 audited
+
+Michael approved the Phase 5 proposal with seven corrections after ChatGPT's review. `docs/phase5/PROTOCOL.md` v1.0 was committed (5609bea) before any Phase 5 code. `docs/phase4/PHASE4_AUDIT.md`: the core comparison was done; a fully held-out test, a report over all phases and a narrated video were missing. No simulation.
+
+## 2026-12-26 and 27 — D015: Phases 4 and 5 approved
+
+Michael approved completing both phases, with model checks before the sweeps and retraining only with separate approval. Paused at Michael's request at 5:19 PM CT and restarted at midnight. Runs use a cloud machine (4 cores, Linux) because the PC was offline.
+
+## 2026-12-27 — E043: Phase 5 model checks (9 of 10 pass)
+
+`experiments/phase5/verify.py`, output `results/phase5/verification/`. Commit order: protocol, model, checks.
+
+**Failure 1 (V8).** Symptom: reflected inertia off by 2e-7 kg m^2. Cause: MuJoCo's XML export rounds to 6 digits. Fix: edit the original XML text. Now 1e-15.
+**Failure 2 (V7).** Symptom: observed torque differs from the logged torque by 1.2e-6 Nm. Cause: float32(0.4) exceeds 0.4; MuJoCo clips, the log did not. Same cause as the E2 failure of Dec 24. Fix: log the clipped value.
+**Failure 3 (V9), not fixed.** Symptom: 23% of policy steps differ by more than 1e-3 rad from a 10 times finer simulation. Evidence: the original humanoid fails identically (23%, up to 0.014 rad); with fine physics on both sides, holding the knee limit for 3 ms adds up to 0.011 rad. Cause: the pass level ignored MuJoCo's own time-step error at contacts and joint stops, and the 3 ms hold is not negligible either. Effect on walking success over 900 development episodes: 4 points or less per knee type (single policies up to 12, with 25 episodes each). The level was not relaxed; the Phase 5 sweeps wait for Michael's decision.
+
+**Cloud against PC.** Four E3 conditions repeated (400 episodes): survival within 1 point, walking success within 3, speed within 0.02 m/s.
+
+## 2026-12-27 — E044: Phase 4 held-out test (run once)
+
+18,000 episodes on 100 new start states, 28 minutes on 4 cores. Protocol `docs/phase4/HELD_OUT_PROTOCOL.md` was committed before the run. Results: `docs/phase4/report/Phase4_Report.md`. Delay (P4-H1) and one slow joint group (P4-H2) are both **inconclusive**: mean gains of 39 and 18 points, each with one of four seed pairs going the other way.
+
