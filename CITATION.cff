@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you refer to Project Telos, please cite this repository and the relevant phase report."
+title: "Project Telos: Learning Robust Humanoid Locomotion Under Non-Ideal Actuator Dynamics"
+type: software
+authors:
+  - family-names: Arrant
+    given-names: Michael
+repository-code: "https://github.com/MichaelArrant/Project-Telos"
+abstract: "Independent simulation-only research on the effect of non-ideal actuator dynamics on SAC humanoid locomotion and the robustness of bandwidth-randomized training."

@@ -33,12 +33,12 @@ All raw data from Phase 1 stays where the code wrote it, so every path in the ex
 | `results/stage2/` | Every CPU checkpoint evaluation (`cpu_eval_*.json`, per-episode records), per-run summaries, `eval50/` (E020), `heldout/` (E015, E021), `falls/` and `gait/` (E024, E026), `bandwidth/` (E028), `validation/` (E030) | yes |
 | `runs/<run>/checkpoints/<final>` | **Final policy of every run**, so every reported policy can be re-run from GitHub alone (about 0.6 MB each; SB3 `final_model.zip` about 7 MB) | yes |
 | `runs/<run>/checkpoints/` (all others) | Every 50k-step checkpoint of every run, about 1.6 GB in total | **this PC only** |
-| `runs/<run>/final_state.pkl` | Full final training state: actor, critics, optimizer, temperature | **this PC only** |
+| `runs/<run>/final_state.pkl` | Full final training state: actor, critics, optimizer, temperature | Tracked for some runs; check the specific run folder |
 | `data/e026/` | Per-step trajectories of the fall and gait analysis (116 MB) | **this PC only** |
 | `runs/reference/` | Numpy export of the pretrained expert from the earlier MuJoCo-Experiments project (E009). Third-party model, not ours | **this PC only** |
 | `runs/smoke*/` | Smoke tests | **this PC only**, not needed |
 
-**This PC** means `C:\Users\Michael\Project-Telos\`. Nothing there is needed to reproduce a number in the report, because every reported number comes from a file in git. The intermediate checkpoints are only needed to re-evaluate a training curve with a new metric.
+**This PC** means `C:\Users\Michael\Project-Telos\`. Saved report figures and summary values can be inspected using the tracked data. Some historical diagnostics or new intermediate-checkpoint measurements may require the local-only trajectories or checkpoints. See [the local-only inventory](../../NOT_IN_GIT.md) and [reproducibility index](../../REPRODUCIBILITY.md).
 
 ## Naming
 

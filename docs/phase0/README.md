@@ -1,28 +1,29 @@
-# Phase 0: Mathematics study
+# Phase 0 - Mathematical foundations
 
-**Status:** in progress, alongside the engineering phases. Sections 1–2 have been taught and documented; conceptual review is ongoing. The full worked SAC update (Section 3) and formal robotics/control-theory study (Section 4) remain unfinished.
+[Project home](../../README.md) | [Documentation](../README.md) | [Next: Phase 1](../phase1/README.md)
 
-## Study materials
+**Status: study in progress.** This is the continuing learning track, not a completed experiment.
 
-| Material | Description |
-|---|---|
-| [SAC Study Guide (PDF)](Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) | Original 24-page guide: SAC fundamentals, mathematical architecture, worked examples, notation and review checklist |
-| [Study progress and next steps](STUDY_PROGRESS.md) | Topic-by-topic coverage, conceptual gaps, quiz findings and the next study session |
+## What are we learning?
 
-**Current study checkpoint:** Section 1.5, page 7 (hard versus soft maximum). Review prior fundamentals, then continue through on/off-policy learning and the soft Bellman target before completing the architecture review.
+The mathematics behind Soft Actor-Critic (SAC), the algorithm used in Telos, and the control-system concepts needed to understand actuator constraints.
 
-## Scope
+![Conceptual reinforcement learning feedback loop, from the Phase 1 study guide](../phase1/study_guide/figures/d_loop.png)
 
-- Section 1 — SAC fundamentals: maximum entropy, expectation, temperature, soft maximum and on/off-policy learning.
-- Section 2 — SAC mathematical architecture: replay, soft Bellman equations, twin critics, target networks, Gaussian policies, reparameterization, tanh log-density correction and automatic temperature loss.
-- Section 3 — one complete numerical SAC training iteration, planned after the review checkpoint.
-- Section 4 — robotics and research: control theory, physical actuator dynamics, first-order response and bandwidth, and the literature behind Telos.
+*Educational diagram, not a measured result.*
 
-## Related material in the repository
+| Section | Scope | Progress |
+|---|---|---|
+| 1 | Maximum-entropy RL, expectation, temperature, soft maximum, on/off-policy learning | Taught; conceptual review in progress |
+| 2 | Replay, soft Bellman targets, twin critics, target networks, Gaussian policy, reparameterization, tanh log-density correction and temperature loss | Taught; review in progress |
+| 3 | One complete numerical SAC training iteration | Planned after review |
+| 4 | Robotics, control theory, physical actuator dynamics, bandwidth and literature | Planned formal study |
 
-- [Project outline](../Project_Telos_Outline_Rev_0.3.pdf) (reading list, page 8).
-- [Literature and analysis notes](../notes/).
-- [SAC math unit tests](../../tests/test_sac_math.py).
-- [Phase 1 report](../phase1/report/Phase1_Report.pdf) and [implementation](../../src/telos_sac/).
+## Study resources
 
-Phase 0 is a continuing learning track, not a completed prerequisite. The engineering baseline is documented separately in Phase 1.
+- [Original SAC study guide (24-page PDF)](Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) - derivations, worked examples, notation and review checklist.
+- [Study progress and next steps](STUDY_PROGRESS.md) - coverage, quiz findings and conceptual gaps. See this document for the current study checkpoint (Section 1.5, hard vs. soft maximum, as of the existing record).
+- [SAC math tests](../../tests/test_sac_math.py), [JAX implementation](../../src/telos_sac/), [Phase 1 report](../phase1/report/Phase1_Report.pdf).
+- [Project outline](../Project_Telos_Outline_Rev_0.5.pdf), [original outline and reading list](../Project_Telos_Outline_Rev_0.3.pdf), [literature notes](../notes/).
+
+The engineering baseline is documented in Phase 1. The learning track continues independently.
