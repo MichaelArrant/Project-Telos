@@ -1624,3 +1624,11 @@ Michael's decision after GPT's review of the failed check V9; go-ahead for the r
 20,800 episodes (`results/phase5/timestep_check/`), rules frozen in Amendment 3. Loss of walking success at 0.3 ms minus loss at 3 ms: -0.1 to +3.6 points in seven conditions (tolerance 5), no material family change, reversal or label flip. Both studies are numerically consistent, so 5A and 5B run at 3 ms. V9 stays failed.
 
 Unexpected: losses are slightly understated at 3 ms (1.5 points on average, 3.6 [0.8, 6.5] for the walking-matched knee), and the peak- against walking-matched order goes from a tie to a 3.5-point gap. Report: `docs/phase5/TIMESTEP_CHECK.md`.
+
+## 2026-12-27 — E046: 5A bandwidth by joint group (54,750 episodes)
+
+`results/phase5/5a/`, 73 conditions, start states 6000-6049. Analysis by the frozen rules.
+
+- **H1 supported:** the hips have the largest share of the loss at 10 Hz for all four judged ideal-motor policies (60 to 86 points), at both speed bars. By axis, hip flexion (hip_y) does most of it.
+- **Unexpected:** making more joints slow often helps the 3-200 Hz policies. At 6 Hz, hips alone leave 25% walking success, all joints 70%. H2 is judged on set F, not here.
+- Cells for the one-time test 5C, chosen by the preset rule and committed before set F is used: hips at 10 and 6 Hz, hips + arms at 10 Hz, and each 3-200 Hz seed's own worst group (knees, abdomen, hips, hips, knees at both bandwidths).

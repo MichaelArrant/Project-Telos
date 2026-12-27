@@ -1,0 +1,21 @@
+{
+ "single_10hz": "hips",
+ "single_6hz": "hips",
+ "pair_10hz": "hips+arms",
+ "wide_own_worst_group": {
+  "10": {
+   "0": "knees",
+   "1": "abdomen",
+   "2": "hips",
+   "3": "hips",
+   "4": "knees"
+  },
+  "6": {
+   "0": "knees",
+   "1": "abdomen",
+   "2": "hips",
+   "3": "hips",
+   "4": "knees"
+  }
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "study": "5a",
+ "episodes": 54750,
+ "results": {
+  "shapley 10 Hz, bar 1.0": {
+   "points_by_group": {
+    "abdomen": {
+     "ideal_s0": 14.33,
+     "ideal_s1": -5.5,
+     "ideal_s2": 7.83,
+     "ideal_s3": 32.5,
+     "ideal_s4": 6.17,
+     "wide_s0": 0.83,
+     "wide_s1": 20.0,
+     "wide_s2": 5.17,
+     "wide_s3": -11.83,
+     "wide_s4": -5.33,
+     "wide+ideal_s0": 0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": 35.17,
+     "wide+ideal_s3": 14.83,
+     "wide+ideal_s4": 17.33
+    },
+    "hips": {
+     "ideal_s0": 64.0,
+     "ideal_s1": 2.5,
+     "ideal_s2": 85.83,
+     "ideal_s3": 59.83,
+     "ideal_s4": 86.5,
+     "wide_s0": -2.17,
+     "wide_s1": -43.67,
+     "wide_s2": 88.5,
+     "wide_s3": 12.5,
+     "wide_s4": -7.67,
+     "wide+ideal_s0": -0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -13.83,
+     "wide+ideal_s3": 80.83,
+     "wide+ideal_s4": 41.0
+    },
+    "knees": {
+     "ideal_s0": -11.0,
+     "ideal_s1": 2.5,
+     "ideal_s2": -1.83,
+     "ideal_s3": 3.17,
+     "ideal_s4": -2.17,
+     "wide_s0": 2.5,
+     "wide_s1": 2.0,
+     "wide_s2": -3.17,
+     "wide_s3": -9.17,
+     "wide_s4": 14.33,
+     "wide+ideal_s0": -0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -20.5,
+     "wide+ideal_s3": -3.17,
+     "wide+ideal_s4": -53.67
+    },
+    "arms": {
+     "ideal_s0": -1.33,
+     "ideal_s1": 0.5,
+     "ideal_s2": -1.83,
+     "ideal_s3": -1.5,
+     "ideal_s4": -0.5,
+     "wide_s0": 0.83,
+     "wide_s1": 5.67,
+     "wide_s2": 1.5,
+     "wide_s3": -7.5,
+     "wide_s4": -1.33,
+     "wide+ideal_s0": 0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -4.83,
+     "wide+ideal_s3": -0.5,
+     "wide+ideal_s4": -8.67
+    }
+   },
+   "total_loss": {
+    "ideal_s0": 66.0,
+    "ideal_s1": 0.0,
+    "ideal_s2": 90.0,
+    "ideal_s3": 94.0,
+    "ideal_s4": 90.0,
+    "wide_s0": 2.0,
+    "wide_s1": -16.0,
+    "wide_s2": 92.0,
+    "wide_s3": -16.0,
+    "wide_s4": -0.0,
+    "wide+ideal_s0": 0.0,
+    "wide+ideal_s1": 0.0,
+    "wide+ideal_s2": -4.0,
+    "wide+ideal_s3": 92.0,
+    "wide+ideal_s4": -4.0
+   }
+  },
+  "shapley 6 Hz, bar 1.0": {
+   "points_by_group": {
+    "abdomen": {
+     "ideal_s0": 32.0,
+     "ideal_s1": -1.83,
+     "ideal_s2": 17.17,
+     "ideal_s3": 31.0,
+     "ideal_s4": 23.5,
+     "wide_s0": 2.17,
+     "wide_s1": 23.83,
+     "wide_s2": 9.33,
+     "wide_s3": -19.5,
+     "wide_s4": -4.67,
+     "wide+ideal_s0": 21.83,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": 28.67,
+     "wide+ideal_s3": 8.17,
+     "wide+ideal_s4": 23.33
+    },
+    "hips": {
+     "ideal_s0": 56.67,
+     "ideal_s1": 0.83,
+     "ideal_s2": 77.83,
+     "ideal_s3": 31.0,
+     "ideal_s4": 60.17,
+     "wide_s0": -32.83,
+     "wide_s1": -14.17,
+     "wide_s2": 84.0,
+     "wide_s3": 32.83,
+     "wide_s4": -15.33,
+     "wide+ideal_s0": 23.83,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": 46.33,
+     "wide+ideal_s3": 84.17,
+     "wide+ideal_s4": 60.33
+    },
+    "knees": {
+     "ideal_s0": 10.0,
+     "ideal_s1": 0.83,
+     "ideal_s2": 3.5,
+     "ideal_s3": 31.0,
+     "ideal_s4": 1.17,
+     "wide_s0": 40.5,
+     "wide_s1": -8.17,
+     "wide_s2": -3.33,
+     "wide_s3": -9.17,
+     "wide_s4": 23.0,
+     "wide+ideal_s0": 24.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": 22.33,
+     "wide+ideal_s3": 6.5,
+     "wide+ideal_s4": -7.0
+    },
+    "arms": {
+     "ideal_s0": 1.33,
+     "ideal_s1": 0.17,
+     "ideal_s2": -0.5,
+     "ideal_s3": 1.0,
+     "ideal_s4": 5.17,
+     "wide_s0": 0.17,
+     "wide_s1": -3.5,
+     "wide_s2": 2.0,
+     "wide_s3": -10.17,
+     "wide_s4": -1.0,
+     "wide+ideal_s0": 2.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -3.33,
+     "wide+ideal_s3": -0.83,
+     "wide+ideal_s4": -8.67
+    }
+   },
+   "total_loss": {
+    "ideal_s0": 100.0,
+    "ideal_s1": -0.0,
+    "ideal_s2": 98.0,
+    "ideal_s3": 94.0,
+    "ideal_s4": 90.0,
+    "wide_s0": 10.0,
+    "wide_s1": -2.0,
+    "wide_s2": 92.0,
+    "wide_s3": -6.0,
+    "wide_s4": 2.0,
+    "wide+ideal_s0": 72.0,
+    "wide+ideal_s1": 0.0,
+    "wide+ideal_s2": 94.0,
+    "wide+ideal_s3": 98.0,
+    "wide+ideal_s4": 68.0
+   }
+  },
+  "H1, bar 1.0": {
+   "largest_share": {
+    "0": "hips",
+    "2": "hips",
+    "3": "hips",
+    "4": "hips"
+   },
+   "verdict": "supported"
+  },
+  "shapley 10 Hz, bar 0.75": {
+   "points_by_group": {
+    "abdomen": {
+     "ideal_s0": 19.33,
+     "ideal_s1": -1.33,
+     "ideal_s2": 8.17,
+     "ideal_s3": 44.17,
+     "ideal_s4": 6.17,
+     "wide_s0": 0.17,
+     "wide_s1": 27.5,
+     "wide_s2": 0.67,
+     "wide_s3": -11.83,
+     "wide_s4": -5.33,
+     "wide+ideal_s0": 0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": 34.67,
+     "wide+ideal_s3": -5.83,
+     "wide+ideal_s4": 12.0
+    },
+    "hips": {
+     "ideal_s0": 64.67,
+     "ideal_s1": 53.67,
+     "ideal_s2": 85.5,
+     "ideal_s3": 53.83,
+     "ideal_s4": 86.5,
+     "wide_s0": -2.83,
+     "wide_s1": -58.5,
+     "wide_s2": 73.67,
+     "wide_s3": 12.5,
+     "wide_s4": -7.67,
+     "wide+ideal_s0": -0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -13.67,
+     "wide+ideal_s3": 55.83,
+     "wide+ideal_s4": 30.33
+    },
+    "knees": {
+     "ideal_s0": -16.67,
+     "ideal_s1": 40.0,
+     "ideal_s2": -2.17,
+     "ideal_s3": -24.83,
+     "ideal_s4": -2.17,
+     "wide_s0": 2.5,
+     "wide_s1": 7.17,
+     "wide_s2": 14.33,
+     "wide_s3": -9.17,
+     "wide_s4": 14.33,
+     "wide+ideal_s0": -0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -20.33,
+     "wide+ideal_s3": -41.17,
+     "wide+ideal_s4": -65.33
+    },
+    "arms": {
+     "ideal_s0": -1.33,
+     "ideal_s1": 3.67,
+     "ideal_s2": -1.5,
+     "ideal_s3": -1.17,
+     "ideal_s4": -0.5,
+     "wide_s0": 0.17,
+     "wide_s1": 1.83,
+     "wide_s2": 3.33,
+     "wide_s3": -7.5,
+     "wide_s4": -1.33,
+     "wide+ideal_s0": 0.17,
+     "wide+ideal_s1": 0.0,
+     "wide+ideal_s2": -4.67,
+     "wide+ideal_s3": -0.83,
+     "wide+ideal_s4": -7.0
+    }
+   },
+   "total_loss": {
+    "ideal_s0": 66.0,
+    "ideal_s1": 96.0,
+    "ideal_s2": 90.0,
+    "ideal_s3": 72.0,
+    "ideal_s4": 90.0,
+    "wide_s0": 0.0,
+    "wide_s1": -22.0,
+    "wide_s2": 92.0,
+    "wide_s3": -16.0,
+    "wide_s4": -0.0,
+    "wide+ideal_s0": 0.0,
+    "wide+ideal_s1": 0.0,
+    "wide+ideal_s2": -4.0,
+    "wide+ideal_s3": 8.0,
+    "wide+ideal_s4": -30.0
+   }
+  },
+  "shapley 6 Hz, bar 0.75": {
+   "points_by_group": {
+    "abdomen": {
+     "ideal_s0": 32.33,
+     "ideal_s1": 21.5,
+     "ideal_s2": 17.17,
+     "ideal_s3": 40.17,
+     "ideal_s4": 23.5,
+     "wide_s0": -1.67,
+     "wide_s1": 21.83,
+     "wide_s2": 8.5,
+     "wide_s3": -18.33,
+     "wide_s4": -4.67,
+     "wide+ideal_s0": 0.17,
+     "wide+ideal_s1": -0.5,
+     "wide+ideal_s2": 31.5,
+     "wide+ideal_s3": 2.33,
+     "wide+ideal_s4": 22.83
+    },
+    "hips": {
+     "ideal_s0": 59.0,
+     "ideal_s1": 41.5,
+     "ideal_s2": 78.5,
+     "ideal_s3": 48.5,
+     "ideal_s4": 60.17,
+     "wide_s0": -36.67,
+     "wide_s1": -29.17,
+     "wide_s2": 83.17,
+     "wide_s3": 32.0,
+     "wide_s4": -15.33,
+     "wide+ideal_s0": -0.5,
+     "wide+ideal_s1": 0.17,
+     "wide+ideal_s2": 3.17,
+     "wide+ideal_s3": 67.33,
+     "wide+ideal_s4": 19.5
+    },
+    "knees": {
+     "ideal_s0": 7.0,
+     "ideal_s1": 33.17,
+     "ideal_s2": 3.17,
+     "ideal_s3": 3.17,
+     "ideal_s4": 1.17,
+     "wide_s0": 40.67,
+     "wide_s1": -4.17,
+     "wide_s2": -1.5,
+     "wide_s3": -10.0,
+     "wide_s4": 23.0,
+     "wide+ideal_s0": 4.17,
+     "wide+ideal_s1": 0.17,
+     "wide+ideal_s2": -19.17,
+     "wide+ideal_s3": -30.67,
+     "wide+ideal_s4": -62.83
+    },
+    "arms": {
+     "ideal_s0": 1.67,
+     "ideal_s1": -0.17,
+     "ideal_s2": -0.83,
+     "ideal_s3": 2.17,
+     "ideal_s4": 5.17,
+     "wide_s0": -0.33,
+     "wide_s1": -6.5,
+     "wide_s2": 1.83,
+     "wide_s3": -9.67,
+     "wide_s4": -1.0,
+     "wide+ideal_s0": -3.83,
+     "wide+ideal_s1": 0.17,
+     "wide+ideal_s2": -5.5,
+     "wide+ideal_s3": -5.0,
+     "wide+ideal_s4": -9.5
+    }
+   },
+   "total_loss": {
+    "ideal_s0": 100.0,
+    "ideal_s1": 96.0,
+    "ideal_s2": 98.0,
+    "ideal_s3": 94.0,
+    "ideal_s4": 90.0,
+    "wide_s0": 2.0,
+    "wide_s1": -18.0,
+    "wide_s2": 92.0,
+    "wide_s3": -6.0,
+    "wide_s4": 2.0,
+    "wide+ideal_s0": -0.0,
+    "wide+ideal_s1": -0.0,
+    "wide+ideal_s2": 10.0,
+    "wide+ideal_s3": 34.0,
+    "wide+ideal_s4": -30.0
+   }
+  },
+  "H1, bar 0.75": {
+   "largest_share": {
+    "0": "hips",
+    "2": "hips",
+    "3": "hips",
+    "4": "hips"
+   },
+   "verdict": "supported"
+  },
+  "selection for 5C": {
+   "mean success, 13 evaluable policies": {
+    "single": {
+     "10": {
+      "abdomen": 69.07692307692308,
+      "hips": 32.76923076923077,
+      "knees": 84.3076923076923,
+      "arms": 95.6923076923077
+     },
+     "6": {
+      "abdomen": 53.23076923076923,
+      "hips": 15.23076923076923,
+      "knees": 61.84615384615385,
+      "arms": 96.15384615384616
+     }
+    },
+    "pairs at 10 Hz": {
+     "abdomen+hips": 41.07692307692308,
+     "abdomen+knees": 69.84615384615384,
+     "abdomen+arms": 68.61538461538461,
+     "hips+knees": 58.76923076923077,
+     "hips+arms": 34.30769230769231,
+     "knees+arms": 86.0
+    }
+   },
+   "worst_single": {
+    "10": "hips",
+    "6": "hips"
+   },
+   "worst_pair_10hz": "hips+arms",
+   "wide_own_worst_group": {
+    "10": {
+     "0": "knees",
+     "1": "abdomen",
+     "2": "hips",
+     "3": "hips",
+     "4": "knees"
+    },
+    "6": {
+     "0": "knees",
+     "1": "abdomen",
+     "2": "hips",
+     "3": "hips",
+     "4": "knees"
+    }
+   }
+  }
+ }
+}
