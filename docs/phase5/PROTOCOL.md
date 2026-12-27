@@ -269,3 +269,28 @@ No hypothesis, threshold, condition or start state above is changed.
 - **V9 failed.** Its pass level (1e-3 rad after one policy step) is exceeded on about 23% of policy steps. The original Humanoid-v5 without the knee model fails the same way (23%, up to 0.014 rad), because MuJoCo's contacts and joint stops do not converge to that level at 3 ms. Holding the knee limit for 3 ms adds up to 0.011 rad by itself. The level is **not** relaxed and the check stays failed. `experiments/phase5/v9_diagnosis.py` measured the effect on walking success on old development start states: 4 points or less per knee type. Whether the sweeps start despite this is Michael's decision.
 - **Two checks failed at first and were fixed.** V8: MuJoCo's XML export rounds to 6 digits, which changed the reflected inertia by 2e-7 kg m^2; the original XML text is now edited instead. V7: the log recorded a saturated command as float32(0.4), 1.2e-6 Nm above what MuJoCo applies after clipping; only the log was wrong.
 - **Wording made exact** ("the opposite holds by the same margin", section 6). H2 is *not supported* if the worst group alone is at least 20 points **better** than all joints slow in at least 4 of 5 seeds. H3 is *not supported* if peak-matched loses less than 10 points in all 4 seeds, or walking-matched loses at least 20 in all 4. H4 is *not supported* if *ideal* leads by the stated rule in at least 2 of 3 systems.
+
+### Amendment 3 (2026-12-27, frozen before the check it describes was run)
+
+**Decision D016 (Michael, after GPT's review of the failed check V9): wait, and run one narrow time-step check first.** The question is not whether trajectories agree at 3 ms and 0.3 ms (they do not, in the stock simulator either) but whether Phase 5's **comparisons** agree.
+
+**Design** (`experiments/phase5/timestep_check.py`). Every condition runs at 3 ms and at 0.3 ms with the same 13 evaluable policies, the same 100 start states (3000-3099, old development ones, not those of the sweeps), 15 ms decisions and 15 s episodes. At 0.3 ms the motor lag and the knee limit are also updated every 0.3 ms. 8 conditions x 13 x 100 x 2 = 20,800 episodes.
+
+| Role | Conditions |
+|---|---|
+| Reference | stock Humanoid-v5, ideal motors |
+| 5A | all joints at 10 Hz; hips only at 10 Hz; abdomen only at 6 Hz |
+| 5B | the three knees at 75% torque and 15 rad/s; one combined system (peak-matched knee at 100% and 25 rad/s, hips and abdomen at 20 Hz, knees and arms at 60 Hz) |
+
+**Measure.** Degradation = walking success of the reference minus that of the condition, *at the same time step*. D = degradation at 0.3 ms minus degradation at 3 ms, in points. Intervals: 95%, bootstrap over start states, kept paired across policies, conditions and time steps. They do not cover training-seed variation.
+
+**Acceptance, per condition**
+
+1. *Tolerance (all 13 policies).* **Consistent:** D is within 5 points and its interval within 10. **Material:** the whole interval lies outside +-5 points. Otherwise **unresolved**.
+2. *Families.* Material if a family's whole interval for D lies outside +-5 points.
+3. *Reversals.* Compared at both steps: the three 5A conditions with each other and the three knees with each other (per family and over all policies), and *wide* against *ideal* in every condition. Material if the order reverses and the difference excludes zero at both steps. A change of order without that is reported as a tie.
+4. *Thresholds.* Robustness labels (section 6) at both steps, per family. A flip between *robust* and *not robust* is material. A move to or from *inconclusive* is listed and examined.
+
+**Consequence.** A study is numerically consistent if all its conditions are consistent under rule 1 and nothing is material under rules 2-4. Both consistent: 5A and 5B run at 3 ms, with the numerical limitation stated in the report. Only 5B not: 5A runs, 5B is investigated separately. 5A not: nothing runs and Michael decides. *Unresolved* counts as not consistent. MuJoCo and the knee model are not changed to pass.
+
+Also reported: walking success at the 0.75 m/s bar, survival, speed and saturation at both steps. V9 itself stays failed.

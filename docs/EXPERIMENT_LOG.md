@@ -1614,3 +1614,7 @@ Michael approved completing both phases, with model checks before the sweeps and
 `docs/phase4/videos/locomotion_6hz_comparison.mp4`, made with `experiments/phase5/media.py 6hz` from existing checkpoints, no training. Two single episodes (training seed 0, development start state 3000, chosen before rendering): the ideal-motor policy falls at 2.9 s, the 3-200 Hz policy walks 15 s at 1.17 m/s. An illustration, not a result. Phase 5 stays in progress: its full sweeps have not run.
 
 From here the homepage, phase landing pages, galleries and navigation are maintained by ChatGPT (Michael's decision). Phase 5 work stays in `docs/phase5`, `experiments/phase5`, `results/phase5` and the logs.
+
+## 2026-12-27 — D016: narrow time-step check before the Phase 5 sweeps
+
+Michael's decision after GPT's review of the failed check V9; go-ahead for the run at 1:41 PM CT. Question: do Phase 5's *comparisons* agree at 3 ms and 0.3 ms physics? Design and acceptance rules: `docs/phase5/PROTOCOL.md`, Amendment 3, committed before the run. 20,800 episodes, about 2.5 h on the cloud machine. If it passes, 5A and 5B start as already approved; if it fails materially, the findings go back to Michael first.
