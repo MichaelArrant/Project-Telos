@@ -44,7 +44,7 @@ Walking success in percent, by training seed 0 / 1 / 2 / 3 / 4:
 | abdomen at 6 Hz | 20 / 4 / 56 / 0 / 45 | 99 / 3 / 66 / 97 / 85 | 94 / 0 / 12 / 92 / 9 |
 | arms at 6 Hz | 100 / 0 / 96 / 90 / 96 | 99 / 78 / 90 / 98 / 100 | 100 / 0 / 94 / 99 / 95 |
 
-| Hypothesis (3–200 Hz against ideal) | Difference by pair, seeds 0 / 2 / 3 / 4 | Mean | Verdict (the 0.75 m/s bar gives the same) |
+| Hypothesis (3–200 Hz against ideal) | Difference by pair, seeds 0 / 2 / 3 / 4 | Mean (points) | Verdict (the 0.75 m/s bar gives the same) |
 |---|---|---|---|
 | P4-H1: better under delay (mean of 9, 12, 15 ms) | +67 / −40 / +54 / +76 | +39 | **inconclusive** |
 | P4-H2: better with one slow group (mean of four) | +31 / +2 / +50 / −9 | +18 | **inconclusive** |
