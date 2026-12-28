@@ -10,9 +10,13 @@
 
 ## Research question
 
-How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? Can we train it to handle these limitations without compromising its ability to walk under normal conditions?
+How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
-Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. We investigate motor response speed, command delays, differences in response between joints and, in the final phase, mechanical knee constraints.
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training.
+
+**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It observes the robot's current physical state, such as joint angles and velocities, and decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
+
+We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints.
 
 **Simulation only.** This is a controlled robotics research project, not a physical humanoid or a real-world safety validation.
 
@@ -20,40 +24,56 @@ Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo ph
 
 Can a robot trained with varying motor response speeds handle slow actuators better than one trained with ideal actuators?
 
-**What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller requests a certain torque (turning force). In the ideal simulation, the actuator delivers the requested torque within its allowed range as soon as the command is issued. In our non-ideal simulation, the delivered torque gradually changes toward the requested value instead.
+**What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller requests a certain torque (turning force). In our ideal simulation, the actuator delivers the requested torque immediately, within its allowed range. In the non-ideal simulation, the actuator starts responding to the command but takes time to reach the requested torque. That gradual response is the motor lag we are studying. A separate problem, tested in Phase 4, is when the command itself arrives late.
 
-**What does 6 Hz mean?** Bandwidth describes how well an actuator can follow rapidly changing torque commands. A lower bandwidth means a slower response. For example, with our 6 Hz model, if the controller requests a sudden change from 0 to 10 N·m, the actuator delivers only about 6.3 N·m after 27 milliseconds and then continues toward 10 N·m. If the requested torque oscillates smoothly through six cycles per second (6 Hz), the delivered torque oscillates with about 71% of the requested swing and lags behind it. This is a simplified mathematical model of motor response, not a measured hardware specification. It is not the robot's walking frequency or command-update rate.
+**Why 6 Hz in the video below?** Both robots are tested with an actuator bandwidth of 6 Hz. Bandwidth measures how quickly a motor can follow changing torque commands. Higher bandwidth means a faster response; lower bandwidth means more lag.
 
-**Our hypothesis:** a controller that only learned to walk with ideal actuators may lose its balance when the motors can no longer keep up with its commands. A controller that practiced with varying actuator response speeds during training should be better prepared for that same limitation. In the video, both controllers have already finished training; neither learns anything new during the test.
+For example, suppose the controller asks a joint to produce 10 newton-metres (N·m) of torque, starting from zero:
+
+- **Ideal actuator:** delivers the full 10 N·m immediately.
+- **6 Hz actuator:** delivers about 6.3 N·m after 27 milliseconds, then continues approaching 10 N·m.
+
+Bandwidth is measured in hertz because it describes how well the actuator follows repeated changes in torque. It does not mean the motor spins six times per second. Our ideal actuator has no modeled response lag (equivalent to unlimited bandwidth); real actuators have finite bandwidth.
+
+**Our hypothesis:** a robot trained only with ideal actuators may lose its balance when its motors respond more slowly than they did during training. We expect a robot trained with varying motor response speeds to be better able to walk under the same lag. Both robots have finished training before the video begins; neither learns during the test.
 
 [![Two SAC-trained humanoids tested at 6 Hz: the ideal-actuator-trained robot falls and the randomized-actuator-trained robot keeps walking](docs/assets/readme/locomotion_6hz.gif)](docs/assets/readme/locomotion_6hz_comparison.mp4)
 
 | | Left robot | Right robot |
 |---|---|---|
 | **Training** | Learned to walk with ideal actuators (no modeled motor lag) | Learned to walk with a different motor bandwidth drawn from 3–200 Hz each training episode |
-| **Testing** | All actuators limited to 6 Hz; no further learning | All actuators limited to 6 Hz; no further learning |
+| **Testing** | All actuators at 6 Hz (slower torque response); no further learning | All actuators at 6 Hz (same slower torque response); no further learning |
 | **Algorithm** | Soft Actor-Critic (SAC) | Soft Actor-Critic (SAC) |
 | **Result** | Falls after 2.9 seconds | Walks for the full 15 seconds at 1.17 m/s |
 
 *Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. [Full MP4](docs/assets/readme/locomotion_6hz_comparison.mp4) | [Experimental results and technical details](docs/phase3/FOLLOWUP_2026-12-24.md) | [Original recording and run details](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
+**Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
+
 ## Key research findings
 
-Phase 1 established our walking baseline: train controllers using SAC with ideal actuators. The next phases asked what happens when we introduce motor limitations, whether training with those limitations helps, and whether that benefit carries over to other types of motor problems. Each controller is a separately trained neural network (called a *policy* in reinforcement learning).
+Phase 1 established our walking baseline: train the robot using SAC and ideal actuators. Phase 2 tested how those trained models react to motor lag. Phase 3 trained new models to handle lag. Phase 4 investigated other motor problems, such as commands arriving late or only certain joints responding slowly.
 
-### 1. Slower motors can cause the robot to fall (Phase 2)
+### 1. Will slower actuators cause the robot to fall? (Phase 2)
 
-**What we tested:** We took six controllers previously trained in Phase 1 (three of our custom SAC baselines, two Stable-Baselines3 SAC reference models and one earlier custom SAC model). Without changing their learned weights, we tested them at 13 actuator settings, from ideal response down to 2 Hz. We repeated the tests from different initial robot states to measure the percentage of trials in which the robot stayed upright for the full 15 seconds.
+**What we tested:** We selected six previously trained controllers from Phase 1:
 
-**What we found:** Most controllers preserved much of their original survival rate at 20 Hz, but at 6 Hz, even the best controller stayed upright in only 16% of attempts. The estimated bandwidth at which survival fell to 50% ranged from 7.2 to 16.8 Hz across the six controllers. There was no single failure threshold shared by every model.
+- Four models trained using our own SAC implementation (three final baseline models and one earlier version).
+- Two comparison models trained using Stable-Baselines3, an existing reinforcement learning library.
+
+All six were trained with ideal actuators, although their walking performance varied. We tested each at 13 different actuator settings: ideal response (no lag) and 12 finite bandwidths between 40 Hz and 2 Hz. We did not train the controllers again. At each setting, we started the robot in slightly different positions and motions, then counted how many attempts kept it upright for the full 15 seconds.
+
+**What we found:** In general, the faster the actuators could respond, the better the robots could stay upright. At 20 Hz, most models retained much of their original survival rate. At 6 Hz, even the best model stayed upright in only 16% of attempts. Depending on the controller, the estimated survival rate reached 50% somewhere between 7.2 and 16.8 Hz. Different trained models handled slow actuators differently.
 
 We also tested whether slowing certain body parts mattered more than others. When only the six hip actuators were limited to 6 Hz and every other actuator remained ideal, survival fell to just 0–6% across the six controllers. These tests identify the hips as a particularly vulnerable joint group for these models, not a universal ranking of humanoid joints.
 
 [Phase 2 report](docs/phase2/report/Phase2_Report.pdf) | [Failure-threshold data](docs/phase2/raw_data/thresholds.csv)
 
-### 2. Practicing with different motor speeds improves walking under motor lag (Phase 3)
+### 2. Will training with different actuator response speeds improve walking under motor lag? (Phase 3)
 
-**What we tested:** We trained five independent controllers with ideal actuators and five with one shared motor bandwidth randomly selected between 3 and 200 Hz at the start of each training episode. Both groups used SAC and the same training budget. We then tested the finished controllers under identical slow-motor conditions: 4, 5, 6 and 8 Hz.
+Phase 2 only tested existing models; it showed how motor lag affects a robot that learned to walk with ideal actuators. Phase 3 takes the next step: change the training environment itself and see whether the robot learns to cope with lag.
+
+**What we tested:** We trained two groups of five independent controllers from scratch. In the first group, all actuators were ideal throughout training. In the second group, every training episode began with a randomly selected actuator bandwidth between 3 and 200 Hz, shared by all 17 actuators. Both groups used SAC and the same amount of training. Afterwards, we tested the finished controllers under identical slow-actuator conditions: 4, 5, 6 and 8 Hz.
 
 A test counts as successful only when the robot **stays upright for 15 seconds AND averages at least 1 m/s forward speed**. Each controller was tested from 100 new starting states at each of the four bandwidths (400 attempts per controller). This prevents a robot that merely stands or shuffles from being counted as a successful walker.
 
