@@ -44,9 +44,42 @@ for idx, source in enumerate(sources):
         canvas.save(OUT / f"phase{idx}.jpg", quality=91, optimize=True)
         print(f"{source}: {orig.size} -> {canvas.size}")
 
+# Relabel only the original clip's title/footer. Preserve its simulation
+# frames, timeline, fall annotation, duration and original technical recording.
 video = ROOT / "docs/phase4/videos/locomotion_6hz_comparison.mp4"
+public_video = OUT / "locomotion_6hz_comparison.mp4"
 out = OUT / "locomotion_6hz.gif"
 ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+reader = imageio_ffmpeg.read_frames(str(video))
+try:
+    meta = next(reader)
+    assert meta["size"] == (1280, 730), meta["size"]
+finally:
+    reader.close()
+font = ".venv/Lib/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf"
+bold = font.replace(".ttf", "-Bold.ttf")
+# Use font paths relative to ROOT; no drive-letter escaping is necessary.
+def label(message, x, y, size, typeface=font, color="white"):
+    return (f"drawtext=fontfile='{typeface}':text='{message}':"
+            f"x={x}:y={y}:fontsize={size}:fontcolor={color}")
+
+filters = [
+    "drawbox=x=0:y=0:w=1175:h=56:color=0x17263a:t=fill",
+    label("Same test - all actuators at 6 Hz", 16, 7, 25, bold),
+    label("One example per robot", 16, 34, 17, color="0xc9d2dc"),
+    "drawbox=x=0:y=656:w=1280:h=74:color=0x17263a:t=fill",
+    "drawbox=x=639:y=656:w=2:h=74:color=white:t=fill",
+    label("Trained with ideal actuators", 16, 664, 23, bold),
+    label("Instant response during training", 16, 698, 18, color="0xc9d2dc"),
+    label("Trained with randomized bandwidth", 656, 664, 23, bold),
+    label("3-200 Hz during training", 656, 698, 18, color="0xc9d2dc"),
+]
+subprocess.run([
+    ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video),
+    "-vf", ",".join(filters), "-c:v", "libx264", "-crf", "23",
+    "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(public_video)
+], cwd=ROOT, check=True)
+video = public_video
 subprocess.run([
     ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video),
     "-filter_complex",

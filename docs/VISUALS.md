@@ -6,9 +6,11 @@ A curated tour of the actual simulation and measurement outputs. Conceptual diag
 
 ## Robustness at 6 Hz - representative comparison
 
-[![Ideal-trained and randomized-trained policies compared with all motors at 6 Hz](assets/readme/locomotion_6hz.gif)](phase4/videos/locomotion_6hz_comparison.mp4)
+[![Ideal-trained and randomized-trained policies compared with all motors at 6 Hz](assets/readme/locomotion_6hz.gif)](assets/readme/locomotion_6hz_comparison.mp4)
 
-*Matched training seed 0 and start state 3000, both with 6 Hz actuators: ideal-trained falls at 2.9 s, randomized-trained completes 15 s. This comparison illustrates one episode per policy; it is not an aggregate benchmark. [Full recording](phase4/videos/locomotion_6hz_comparison.mp4) | [Five-seed evidence](phase3/FOLLOWUP_2026-12-24.md).*
+*Both robots are tested with the same 6 Hz actuator bandwidth. The ideal-trained robot falls at 2.9 s; the randomized-trained robot walks for the full 15 s at 1.17 m/s. One example per policy, not an aggregate benchmark. [Full recording with plain-language labels](assets/readme/locomotion_6hz_comparison.mp4) | [Five-seed evidence](phase3/FOLLOWUP_2026-12-24.md).*
+
+**Reproduction details:** training seed 0 for both policies; initial state from development evaluation seed 3000 (the same randomized starting condition for both robots). [Original unmodified recording](phase4/videos/locomotion_6hz_comparison.mp4) | [Experiment log](EXPERIMENT_LOG.md).
 
 ## [Phase 0 - Mathematical foundations](phase0/README.md)
 

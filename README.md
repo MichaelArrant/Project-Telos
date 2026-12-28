@@ -10,17 +10,28 @@
 
 ## Research question
 
-How do actuator dynamics affect learned humanoid locomotion, and can training under physical constraints improve robustness without sacrificing nominal walking performance?
+How does a humanoid robot's ability to walk change when its motors cannot respond instantly? Can we train it to handle these limitations without compromising its ability to walk under normal conditions?
 
-Telos uses Gymnasium Humanoid-v5, MuJoCo and a custom JAX implementation of Soft Actor-Critic (SAC). Rather than assuming that the robot can instantly execute every command, we study finite actuator bandwidth, command delay, unequal joint responses and, in the final phase, mechanical knee constraints.
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. Our custom SAC implementation uses JAX. We investigate motor response speed, command delays, differences between joint actuators and, in the final phase, mechanical knee constraints.
 
 **Simulation only.** This is a controlled robotics research project, not a physical humanoid or a real-world safety validation.
 
 ## See the experiment
 
-[![Representative side-by-side simulation: ideal-trained policy falls, randomized-trained policy continues walking at 6 Hz](docs/assets/readme/locomotion_6hz.gif)](docs/phase4/videos/locomotion_6hz_comparison.mp4)
+Can a robot trained with varying motor response speeds handle slow actuators better than one trained with perfect motors?
 
-*Actual MuJoCo output, not concept art. Both policies use actuators limited to 6 Hz, training seed 0 and evaluation start state 3000. The ideal-trained policy falls at 2.9 s; the 3-200 Hz randomized policy completes 15 s. This is one illustrative comparison, not an aggregate benchmark. [Full MP4](docs/phase4/videos/locomotion_6hz_comparison.mp4) | [All evaluation results](docs/phase3/FOLLOWUP_2026-12-24.md).*
+**What does 6 Hz mean?** Actuator bandwidth describes how quickly a motor can follow changing commands. An ideal actuator applies the requested torque (turning force at a joint) immediately. A bandwidth-limited actuator responds gradually; at 6 Hz, the first-order model takes about 27 ms to reach 63% of a sudden change. Fast corrections are therefore weakened and delayed, making balance harder. This is not the robot's walking frequency or the number of commands sent per second.
+
+[![Two SAC-trained humanoids tested at 6 Hz: the ideal-actuator-trained robot falls and the randomized-actuator-trained robot keeps walking](docs/assets/readme/locomotion_6hz.gif)](docs/assets/readme/locomotion_6hz_comparison.mp4)
+
+| | Left robot | Right robot |
+|---|---|---|
+| **Training** | Ideal actuators: instant response | Non-ideal actuators: bandwidth randomized from 3 to 200 Hz |
+| **Testing** | All actuators limited to 6 Hz | All actuators limited to 6 Hz |
+| **Algorithm** | Soft Actor-Critic (SAC) | Soft Actor-Critic (SAC) |
+| **Result** | Falls after 2.9 seconds | Walks for the full 15 seconds at 1.17 m/s |
+
+*Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. [Full MP4](docs/assets/readme/locomotion_6hz_comparison.mp4) | [Experimental results and technical details](docs/phase3/FOLLOWUP_2026-12-24.md) | [Original recording and run details](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
 ## Key research findings
 
