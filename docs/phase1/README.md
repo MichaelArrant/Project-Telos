@@ -12,9 +12,17 @@
 
 *Actual simulation output: three JAX seeds and a Stable-Baselines3 SAC reference, matched development start. [Full comparison video](videos/four_policies_side_by_side.mp4).*
 
+## Observation and action space
+
+At each decision, the SAC policy receives a 348-value observation vector and outputs 17 commands, one per actuator. These are the inputs and outputs of the nominal locomotion baseline.
+
+![The 348 observations in six groups, with their zero-based index ranges and examples](../assets/readme/observation_vector.png)
+
+*These numbers come from the simulator's physics, not from camera images, LiDAR, or 348 individual sensors. For example, index 0 tells the policy the torso height, while indices 253–269 describe the torque delivered by the joint actuators.*
+
 ## Method and results
 
-- Custom JAX SAC, checked against numerical examples and SB3 updates; 348 observations, 17 actions.
+- Custom JAX SAC, checked against numerical examples and SB3 updates.
 - One shared policy trains on 256 parallel GPU MuJoCo MJX environments; the reference uses SB3 on CPU.
 - A 3M-step run takes approximately 1 hour versus 13.4 hours for the CPU reference on the project hardware. This is a measured pipeline comparison, not a controlled algorithm-only speedup.
 - Nominal survival is strong, but two of three final policies satisfy the 1 m/s speed criterion. Training instability, action saturation and gait quality remain limitations.
