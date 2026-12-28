@@ -239,7 +239,7 @@ slide(6, "Two small bugs the checks caught", [
 slide(6, "Does the time step change the conclusions?", [
     "Before the sweeps, 20,800 extra episodes answered one narrow question: is the <b>loss</b> caused by a fault the same at "
     "3 ms and at 0.3 ms? The tolerance of 5 points was fixed first.",
-    ("example", "Abdomen at 6 Hz loses 39.9 points at 3 ms and 41.7 at 0.3 ms. Change: +1.8."),
+    ("real", "Abdomen at 6 Hz loses 39.9 points at 3 ms and 41.7 at 0.3 ms. Change: +1.8."),
     ("got", "All seven conditions stay within −0.1 to +3.6 points. Both studies may use 3 ms."),
     ("notshown", "That single episodes match. 10 to 23% of them end differently, even with the original humanoid."),
     ("key", "3 ms slightly understates losses, most for the walking-matched knee. Small gaps between the two linear knees are ties."),
@@ -262,12 +262,12 @@ slide(7, "Ideal-motor walkers live on fast hips", [
     ("got", "Hips alone at 10 Hz: 0, 2, 2 and 0% walking success. Knees alone: 84, 94, 70 and 98%. Arms alone: 96% or more."),
     ("confirmed", "H1 supported. The hips have the largest Shapley share, 60 to 86 points, in all four judged policies."),
     ("got", "By axis it is hip <b>flexion</b>, the forward swing of the leg: 14% when it alone is at 10 Hz. Sideways 84%, twist 96%."),
-    ("why", "A plausible reading: flexion places the next foot, and a late foot means a fall. The test shows that it matters, not why."),
+    ("hypothesis", "A plausible reading: flexion places the next foot, and a late foot means a fall. The test shows that it matters, not why."),
 ], fig="repo:docs/phase5/figures/p5a_shares.png", layout="top", fig_h=185, src=[R5A])
 
 slide(7, "Less slow is not always better", [
     ("got", "3–200 Hz policies with only the hips at 6 Hz: 25% on average. With <i>every</i> joint at 6 Hz: 70%."),
-    ("example", "Seed 4: knees alone at 6 Hz gives 0%. All joints at 6 Hz gives 98%."),
+    ("real", "Seed 4: knees alone at 6 Hz gives 0%. All joints at 6 Hz gives 98%."),
     ("hypothesis", "In training all joints always shared one bandwidth. Unequal joints are a situation these policies never met."),
     ("notshown", "Whether that is the cause. A policy trained with unequal joints would be needed, and none was."),
 ], fig="repo:docs/phase5/figures/p5a_one_group.png", layout="top", fig_h=215, src=[R5A])
@@ -293,12 +293,12 @@ slide(8, "Not “rotary or linear”, but “matched where?”", [
     ("real", "These policies walk with nearly straight knees: median angle below 2° for most. There the peak-matched knee has 55% of the "
              "rotary torque and the walking-matched knee has all of it."),
     ("key", "The same kind of linear actuator is the best or the worst knee, depending on gearing. Neither type is better in itself."),
-    ("why", "Averages are over the six speed limits, and judged training seeds only."),
+    "Averages are over the six speed limits, and judged training seeds only.",
 ], wide=True, src=[R5B])
 
 slide(8, "A result that was too bad to be true", [
     ("got", "With 20 kg of added actuator inertia, both linear knees failed 100% of the time, for all 15 policies. The rotary knee walked."),
-    ("why", "Suspicious: near a straight leg the linear knees add <i>less</i> inertia than the rotary one."),
+    "Suspicious: near a straight leg the linear knees add <i>less</i> inertia than the rotary one.",
     "The motion was right. The <b>observation</b> was wrong: MuJoCo reported the actuator's inertia force as an outside push, and the policy "
     "read it as ground contact, hundreds of newtons with both feet in the air.",
     ("confirmed", "Same physics, contact forces corrected: the policy walks the full 1,000 steps again, instead of 61 to 127."),
@@ -310,3 +310,60 @@ check(8, ["Peak-matched and walking-matched have equal power. Why does one do so
           "What made the 0% results suspicious before any debugging?"],
       ["Walking happens on nearly straight legs, where the peak-matched knee has only 55% of the torque. Walking-matched trades speed for force there.",
        "All 15 policies failed, though the change was smaller than one they had survived. Results that are too clean often come from the setup."])
+
+# =================================================================== 9
+R5C = ("5C results", "results/phase5/5c/summary.json")
+slide(9, "One shot, on fresh start states", [
+    "5A and 5B were used to <i>choose</i> 12 conditions. The choice followed a rule written before and was committed. Then 100 start "
+    "states nobody had touched were used once.",
+    ("ol", ["Left: slow hips are bad for almost every policy, even when all other joints are fast.",
+            "Middle: at full torque the knee drive alone matters little, except for a few seeds.",
+            "Right: with all joints finite, blue is higher on average but its seeds spread from 8 to 100%."]),
+], fig="repo:docs/phase5/figures/p5c_final.png", layout="top", fig_h=215, src=[R5C, PROTO])
+
+slide(9, "Four hypotheses, four verdicts", [
+    ("table", [["Claim", "Needed", "Found", "Verdict"],
+               ["H1 hips matter most (ideal-motor training)", "all 4 seeds", "60 to 86 points in all 4", "<b>supported</b>"],
+               ["H2 one slow group worse than all slow, 10 Hz", "20 points in 4 of 5 seeds", "11 / 79 / 0 / 50 / 55", "<b>inconclusive</b>"],
+               ["H3 peak-matched costly, walking-matched cheap", "20 and below 10, all 4", "peak 0 / 11 / 3 / −1", "<b>inconclusive</b>"],
+               ["H4 3–200 Hz wins in combined systems", "all 4 pairs, 20 on average, 2 of 3 systems", "+24, +15, +25 on average; each has a losing pair", "<b>inconclusive</b>"]],
+     [0.34, 0.25, 0.25, 0.16]),
+    ("real", "H2: seeds 1, 3 and 4 pass 20 points. Three of five, four needed. At 6 Hz four pass, and that test was named secondary beforehand."),
+    ("key", "Inconclusive is not “false”. It means that this evidence, under this rule, does not decide it."),
+], wide=True, src=[R5C])
+
+slide(9, "Two ways a verdict can wobble", [
+    ("got", "<b>The bar.</b> At 0.75 m/s instead of 1.0 m/s, H4 becomes supported. Seed 2 stays upright but walks a little too slowly."),
+    ("got", "<b>The seed.</b> For the peak-matched system the four differences are +3, +61, +53 and −58. The mean, +15, describes none of them."),
+    ("why", "The main bar was fixed in advance, so the main verdict stands. The other one is reported as sensitivity."),
+    ("real", "Retraining trigger: a loss of 20 points in 4 of 5 seeds. Unequal joint groups meet it, combined systems do not. "
+             "Meeting it only allows a request. It starts nothing."),
+], wide=True, src=[R5C, PROTO])
+
+check(9, ["Why commit the chosen conditions before opening the fresh start states?",
+          "Seed 2 of 3–200 Hz training scores 0% with all joints at 10 Hz. What does that do to H2?"],
+      ["Otherwise the choice could be adjusted to the results, and the fresh states would no longer be fresh.",
+       "It cannot show “worse than all slow”, since nothing is below 0%. H2 then needs all four other seeds."])
+
+# =================================================================== 10
+slide(10, "What Phase 5 can and cannot say", [
+    ("confirmed", "In this simulation, ideal-motor walkers need fast hips more than any other joint. Slow arms cost nothing."),
+    ("got", "One slow joint group can hurt a 3–200 Hz policy far more than slowing everything. Clear at 6 Hz, short of the preset rule at 10 Hz."),
+    ("got", "A linear knee can equal a rotary one if it is geared for the angles the leg uses."),
+], right_body=[
+    ("notshown", "Why unequal joints hurt. Training with unequal joints would test it."),
+    ("notshown", "Anything about Tesla's or any other company's robot."),
+    ("notshown", "That these rankings hold for walkers with bent knees, other algorithms or real hardware."),
+], src=[("Phase 5 report", "docs/phase5/report/Phase5_Report.md")])
+
+slide(10, "Teach it back", [
+    ("ol", ["Draw the crank linkage and mark where the lever arm is longest and where these policies walk.",
+            "Explain driving and braking, and why the limit treats them differently.",
+            "Explain, with two numbers, why “linear or rotary?” is the wrong question.",
+            "Give the four verdicts, and for one of them say what would have changed it.",
+            "Tell the story of the 0% result: symptom, cause, fix, new check."]),
+    ("key", "Note which one stalls. That is where to go back."),
+], wide=True)
+
+for _lesson, _answers in ANSWERS:
+    slide(11, f"Answers to knowledge check {_lesson}", [("ol", _answers)], wide=True)
