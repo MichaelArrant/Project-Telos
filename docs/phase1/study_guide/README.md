@@ -1,8 +1,7 @@
 # Phase 1 study guide
 
 **[Telos_Phase1_Study_Guide.pdf](Telos_Phase1_Study_Guide.pdf)**: 97 slides that teach Phase 1 from no assumed
-robotics knowledge up to our code, experiments and plots. Draft awaiting Michael's review. Phases 2 and 3 are
-not covered yet.
+robotics knowledge up to our code, experiments and plots. Educational guide for Phase 1; Michael's study and review are ongoing. The [documentation center](../../README.md) links the separate study guides for Phases 2, 3 and 4.
 
 | Lesson | Topic | Slides |
 |---|---|---|

@@ -2,15 +2,15 @@
 
 ## Message to paste
 
-> Hi. I want a critical review of my research project, Project Telos: training a simulated humanoid to walk with Soft Actor-Critic when its motors respond slowly. Everything is public at https://github.com/MichaelArrant/Project-Telos. Please follow `docs/REVIEW_GUIDE_FOR_CHATGPT.md` in that repository (attached, or linked here: https://github.com/MichaelArrant/Project-Telos/blob/main/docs/REVIEW_GUIDE_FOR_CHATGPT.md). Read the Phase 1, 2 and 3 reports and check the code and raw data behind their claims. Tell me what is wrong, weak or missing before I plan Phase 4. Be blunt. If you cannot open a link, say so instead of guessing what it contains.
+> Hi. I want a critical review of my research project, Project Telos: training a simulated humanoid to walk with Soft Actor-Critic when its motors respond slowly. Everything is public at https://github.com/MichaelArrant/Project-Telos. Please follow `docs/REVIEW_GUIDE_FOR_CHATGPT.md` in that repository (attached, or linked here: https://github.com/MichaelArrant/Project-Telos/blob/main/docs/REVIEW_GUIDE_FOR_CHATGPT.md). Read the Phase 1-4 reports, the Phase 3 follow-up and the current Phase 5 protocol; check the code and raw data behind their claims. Tell me what is wrong, weak or missing, separating completed results from planned or ongoing experiments. Be blunt. If you cannot open a link, say so instead of guessing what it contains.
 
 ## Ground rules for the reviewer
 
 - **Open the files.** Say which files you actually read. Separate what you checked from what you infer.
 - If a `github.com` page will not load, replace `https://github.com/MichaelArrant/Project-Telos/blob/main/` with `https://raw.githubusercontent.com/MichaelArrant/Project-Telos/main/`. Each report has a Markdown version, which is easier to read than the PDF.
 - **Roles.** Michael Arrant orchestrated the project: set the research question, directed the work and made the decisions. An AI coding agent (Claude) wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction.
-- Much of Phase 3 ran for about a day under a standing instruction to keep work going, and has not yet been reviewed in detail. **Please check it, not trust it.** Claude also drafted this guide.
-- **Scope:** review only. Phase 4 has not started, and no new experiments are running. Simulation only, with no hardware claims.
+- Phase 3 and its follow-up included AI-assisted execution under Michael's direction. A critical review remains useful, particularly for the difference between survival and walking success. **Please check the evidence, not trust summaries.** Claude drafted this guide; ChatGPT updated the navigation and review scope.
+- **Scope:** review only. Phases 1-4 are complete; Phase 5 is in progress. Do not assume unfinished Phase 5 sweeps have results. Simulation only, with no hardware claims.
 
 ## Where the project stands
 
@@ -19,21 +19,22 @@
 | 0 | Mathematics study (separate) | in progress; not under review |
 | 1 | A nominal SAC walking baseline | complete |
 | 2 | Actuator bandwidth model, and how frozen policies fail | complete |
-| 3 | Training with motor bandwidth limits | reported, awaiting review |
-| 4 | Held-out evaluation with matched budgets | not started |
+| 3 | Training with motor bandwidth limits, including five-seed follow-up | complete |
+| 4 | Held-out evaluation with matched budgets | complete; transfer verdicts inconclusive |
+| 5 | Mixed actuator bandwidth and mechanical knee constraints | in progress; see frozen protocol and verification |
 
 ## Known limitations and weak spots (check these first)
 
-1. **Few training seeds.** At most three per setting, fixed-bandwidth settings have one or two, and seeds differ a lot.
-2. **Phase 3 cost bar not met.** A3 asks for at least 95% survival and 1.0 m/s with ideal motors. No method passed on all three training seeds: 3-30 Hz passed 0 of 3, 3-200 Hz 2 of 3, 3-200 Hz plus 25% ideal episodes 2 of 3.
+1. **Few training seeds.** E3 extends the ideal, 3-200 Hz and 25%-ideal designs to five training seeds; the narrow and fixed-bandwidth settings have fewer. Training-seed variability remains important.
+2. **Phase 3 cost bar not met consistently.** A3 asks for at least 95% survival and 1.0 m/s with ideal motors. The E3 follow-up shows no method passed on every seed: ideal 3/5, 3-30 Hz 1/3, 3-200 Hz 2/5, 3-200 Hz plus 25% ideal 3/5.
 3. **One 3D seed walks at only 0.60 m/s**; one ideal-motor reference seed walks at about 0.8 m/s. The cause was not investigated, and survival alone hides it.
 4. **Choices made after seeing results.** The 3-200 Hz and 25%-ideal variants are follow-ups. Acceptance criterion A2 was first written with the sign reversed and was corrected after the first four runs (PLAN.md, Amendment 1).
-5. **Development vs held-out seeds.** Phase 1 and Phase 3 headline numbers each come from one run on 100 fresh seeds. All Phase 2 results, and the Phase 3 fixed-bandwidth, delay and joint-group results, use development seeds only.
+5. **Development vs held-out seeds.** Distinguish Phase 2 development sweeps, Phase 3 fresh-start-state validation and E3 follow-up, and Phase 4 held-out fault types and start states. See the respective frozen protocols.
 6. **Phase 1 speed criterion** (at least 1 m/s) is met by two of the three seeds, not all.
 7. **A preset CPU vs GPU check failed** in Phase 2: 3 of 7 cells near the breaking point missed the 5-point bar. The explanation offered is noise sensitivity.
 8. **Phase 2 failure mechanisms are correlational**, from six policies.
-9. The **3D policies were not delay- or joint-group-tested.**
-10. **Simple actuator model:** a first-order lag, with no torque or rate limits, friction, or sensor noise. No PPO comparison yet.
+9. **Transfer is inconclusive.** Phase 4 tests all three five-seed designs under new pure delay and single slow joint-group faults; the primary transfer hypotheses are inconclusive.
+10. **Simplified actuator model:** Phases 2-4 primarily use first-order lag and pure delay; Phase 5 extends the model with hardware-inspired knee limits and unequal group bandwidth. No physical hardware validation or controlled PPO comparison.
 11. **Some files exist only on Michael's PC** (intermediate checkpoints, one raw trajectory set). See NOT_IN_GIT.
 
 ## 1. Goal and scope
@@ -84,7 +85,18 @@
 
 - **Feedback wanted:** Is comparing each seed against one reference seed (A2) enough? How should training-seed spread be handled? Is anything leaking from development into validation? Is the policy given what it needs? It is not told the bandwidth; check what the observation (for example the actuator force terms) reveals about the motor state. What explains the slow gaits and the loss with ideal motors? Do the report's sentences match its tables?
 
-## 5. Across all phases
+## 5. Follow-up, held-out validation and Phase 5
+
+| Look at | Files |
+|---|---|
+| Phase 3 E1-E4 and E3 five-seed replication | [Follow-up](phase3/FOLLOWUP_2026-12-24.md), [frozen follow-up protocol](plans/2026-12-24_followup_protocol.md), [raw results](../results/followup/) |
+| Phase 4 | [Report](phase4/report/Phase4_Report.md) / [PDF](phase4/report/Phase4_Report.pdf), [audit](phase4/PHASE4_AUDIT.md), [frozen held-out protocol](phase4/HELD_OUT_PROTOCOL.md), [evaluation data](../results/phase4/held_out/) |
+| Phase 5 (in progress) | [Frozen protocol](phase5/PROTOCOL.md), [model and checks](../experiments/phase5/), [verification](../results/phase5/verification/) |
+| Updated roadmap | [Rev. 0.5](Project_Telos_Outline_Rev_0.5.pdf) |
+
+- **Feedback wanted:** distinguish survival-based and combined-success metrics; examine matched seed pairs, selection of evaluable policies, sensitivity to the speed bar, and whether transfer claims match the preset verdicts. For Phase 5, review the signed linkage and force-speed model, numerical time-step sensitivity and protocol without treating planned work as a result.
+
+## 6. Across all phases
 
 | Item | File |
 |---|---|
@@ -101,4 +113,4 @@
 3. **Claims the evidence does not support**, quoted, with what would support them.
 4. **Statistics and methodology** problems.
 5. **Gaps** (missing baselines, controls, ablations).
-6. **Phase 4 advice:** the three most important things to do, what to drop, and pass/fail criteria to fix in advance. Advice only.
+6. **Phase 5 and final-review advice:** the three most important remaining checks, what to drop, and which pass/fail criteria must be fixed in advance. Advice only.

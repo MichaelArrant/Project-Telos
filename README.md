@@ -1,121 +1,171 @@
-# Project Telos - 2027
+# Project Telos
 
-![Concept illustration of humanoid locomotion and actuator-response dynamics](docs/assets/banner.jpg)
+[![Concept illustration of humanoid locomotion and actuator response](docs/assets/banner.jpg)](docs/VISUALS.md)
 
-**Learning Robust Humanoid Locomotion Under Non-Ideal Actuator Dynamics**
+**Learning robust humanoid locomotion under non-ideal actuator dynamics**
 
-Independent research by **Michael Arrant**. Telos asks two things about a simulated humanoid whose walking policy is learned with Soft Actor-Critic (SAC):
-- How does it cope when its motors cannot respond instantly?
-- Does training under those limits make it more robust?
+**Michael Arrant | Independent deep reinforcement learning and robotics research**
 
-Simulation only; **no physical deployment or safety claims**.
-
-**Roles.** Michael Arrant leads and orchestrates the project and makes the decisions. Claude, an AI coding agent, wrote the code and helped conduct the experiments, with Michael's explicit permission and under Michael's direction.
-
-[**Phase 1 report (PDF)**](docs/phase1/report/Phase1_Report.pdf) · [**Phase 1 visuals and videos**](docs/phase1/Visuals.md) · [**Project outline Rev 0.5 (PDF)**](docs/Project_Telos_Outline_Rev_0.5.pdf)
+[Explore the phases](#research-phases) | [Visual gallery](docs/VISUALS.md) | [Reports and study guides](docs/README.md) | [Reproduce the results](docs/REPRODUCIBILITY.md)
 
 ## Research question
 
-How do non-ideal actuator dynamics affect the stability of reinforcement-learning-based humanoid locomotion, and can training under these physical constraints improve robustness without significantly sacrificing nominal performance?
+How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
-## Phases
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training.
 
-| Phase | Topic | Status | Folder |
-|---|---|---|---|
-| **Phase 0** | Mathematics study: SAC theory, control theory, actuator dynamics | In progress (separate study) | [docs/phase0](docs/phase0/) |
-| **Phase 1** | SAC walking baseline: a reproducible nominal walking policy | **Complete** (Dec 22, 2026) | [docs/phase1](docs/phase1/) |
-| **Phase 2** | Actuator dynamics: verify a bandwidth model, measure how walking fails as motors slow | **Complete** | [docs/phase2](docs/phase2/) |
-| **Phase 3** | Robust learning: train under modeled constraints (initially dynamics randomization) | **Reported, awaiting review** | [docs/phase3](docs/phase3/) |
-| **Phase 4** | Evaluation: robustness vs nominal performance on held-out conditions, with matched budgets | **Complete** (Dec 27, 2026; [report](docs/phase4/report/Phase4_Report.pdf)) | [docs/phase4](docs/phase4/) |
-| **Phase 5** | Mixed actuators: joints with different bandwidths, knees with force, speed and lever-arm limits | **In progress** ([protocol](docs/phase5/PROTOCOL.md)) | [docs/phase5](docs/phase5/) |
+**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It observes the robot's current physical state, such as joint angles and velocities, and decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
 
-## Phase 1: SAC walking baseline
+We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints.
 
-- **Our own SAC,** written in JAX, trains **256 humanoids in parallel on the GPU** (MuJoCo MJX).
-- **Speed:** a 3M-step run takes about **1 hour**, against **13.4 hours** for the standard Stable-Baselines3 (SB3) SAC on the CPU.
-- **Task:** the stock Gymnasium Humanoid-v5, unchanged.
+**Simulation only.** This is a controlled robotics research project, not a physical humanoid or a real-world safety validation.
 
-![Our three final policies and SB3 at the same moment of the same episode](docs/phase1/figures/four_policies_snapshot.png)
+## See the experiment
 
-| Result | Value |
-|---|---|
-| Survival on 100 never-used start states (3 seeds, CPU and GPU simulators) | **99%** (SB3 reference: 97–98%) |
-| Walking speed of the final policies | 0.8–1.2 m/s |
-| Training time per 3M-step run | ~1.0 h (SB3: 13.4 h) |
-| GPU and CPU simulators agree | within 1 point of survival and 0.01 m/s |
-| First Phase 2 signal: slower actuators | every policy walks at 20 Hz and falls at 6 Hz or slower |
+Can a robot trained with varying motor response speeds handle slow actuators better than one trained with ideal actuators?
 
-**Limitations, documented rather than tuned away:**
-- Training is less steady than SB3's: about 85% vs 95% survival late in training.
-- One seed walks slowly (0.8 m/s).
-- Every SAC policy, SB3 included, has a stiff, jittery gait.
+**What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller requests a certain torque (turning force). In our ideal simulation, the actuator delivers the requested torque immediately, within its allowed range. In the non-ideal simulation, the actuator starts responding to the command but takes time to reach the requested torque. That gradual response is the motor lag we are studying. A separate problem, tested in Phase 4, is when the command itself arrives late.
 
-The [full Phase 1 report](docs/phase1/report/Phase1_Report.pdf) ([Markdown version](docs/phase1/report/Phase1_Report.md)) covers:
-- all 30 experiments;
-- every bug and how it was fixed;
-- what worked and what didn't;
-- ideas to come back to.
+**Why 6 Hz in the video below?** Both robots are tested with an actuator bandwidth of 6 Hz. Bandwidth measures how quickly a motor can follow changing torque commands. Higher bandwidth means a faster response; lower bandwidth means more lag.
 
-![Reference policy walking, 8 frames 0.15 s apart](docs/phase1/figures/gait_filmstrip_seed0.png)
+For example, suppose the controller asks a joint to produce 10 newton-metres (N·m) of torque, starting from zero:
 
-## Phase 2: Actuator bandwidth (Stages 2A–2C, frozen policies)
+- **Ideal actuator:** delivers the full 10 N·m immediately.
+- **6 Hz actuator:** delivers about 6.3 N·m after 27 milliseconds, then continues approaching 10 N·m.
 
-- **The model:** an exact first-order lag on every motor, inserted at the 3 ms physics step. It passes 7 verification tests (step, magnitude and phase response, bit-for-bit nominal identity, match with MuJoCo's own `filterexact`, no added delay).
-- **The test:** the six frozen policies were evaluated zero-shot at 13 bandwidths, from ideal down to 2 Hz, in 5,650 episodes.
+Bandwidth is measured in hertz because it describes how well the actuator follows repeated changes in torque. It does not mean the motor spins six times per second. Our ideal actuator has no modeled response lag (equivalent to unlimited bandwidth); real actuators have finite bandwidth.
 
-![Survival and speed vs actuator bandwidth for the six frozen policies](docs/phase2/figures/p2_degradation_curves.png)
+**Our hypothesis:** a robot trained only with ideal actuators may lose its balance when its motors respond more slowly than they did during training. We expect a robot trained with varying motor response speeds to be better able to walk under the same lag. Both robots have finished training before the video begins; neither learns during the test.
 
-**Findings:**
-- **Every policy fails between about 20 and 6 Hz.** The 50%-survival bandwidth is 7–17 Hz depending on the policy, and varies more between training seeds than between evaluation seeds.
-- **Falls are mostly mid-walk.**
-- **The hips matter most.** Slowing only the hip motors reproduces most of the failure; the arms hardly matter.
-- **Pure delay** breaks walking at about 9–15 ms.
-- **The best-supported precursor is saturation.** Commands pin at their limits over the ~1.5 s before a fall, faster than the lagged motors can follow. Command "jitter" did not predict who falls.
+[![Two SAC-trained humanoids tested at 6 Hz: the ideal-actuator-trained robot falls and the randomized-actuator-trained robot keeps walking](docs/assets/readme/locomotion_6hz.gif)](docs/assets/readme/locomotion_6hz_comparison.mp4)
 
-[Phase 2 report (PDF)](docs/phase2/report/Phase2_Report.pdf) · [Phase 2 folder](docs/phase2/)
+| | Left robot | Right robot |
+|---|---|---|
+| **Training** | Learned to walk with ideal actuators (no modeled motor lag) | Learned to walk with a different motor bandwidth drawn from 3–200 Hz each training episode |
+| **Testing** | All actuators at 6 Hz (slower torque response); no further learning | All actuators at 6 Hz (same slower torque response); no further learning |
+| **Algorithm** | Soft Actor-Critic (SAC) | Soft Actor-Critic (SAC) |
+| **Result** | Falls after 2.9 seconds | Walks for the full 15 seconds at 1.17 m/s |
 
-## Documentation
+*Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. [Full MP4](docs/assets/readme/locomotion_6hz_comparison.mp4) | [Experimental results and technical details](docs/phase3/FOLLOWUP_2026-12-24.md) | [Original recording and run details](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
-| Material | Where to find it |
-|---|---|
-| Phase 0 mathematics | [SAC study guide (PDF)](docs/phase0/Project_Telos_SAC_Study_Guide_Phase_0_Sections_1_and_2.pdf) · [Study progress](docs/phase0/STUDY_PROGRESS.md) |
-| Phase 1 technical report | [PDF](docs/phase1/report/Phase1_Report.pdf) · [Markdown](docs/phase1/report/Phase1_Report.md) |
-| Phase 2 report (Stages 2A–2C) | [PDF](docs/phase2/report/Phase2_Report.pdf) · [Markdown](docs/phase2/report/Phase2_Report.md) · [Raw data index](docs/phase2/raw_data/README.md) |
-| Compute time, every job | [Summary](docs/COMPUTE_SUMMARY.md) · [Ledger](docs/COMPUTE_LOG.md) · [Per-job CSV](docs/compute_runs.csv) |
-| Visuals and videos | [Phase 1 gallery](docs/phase1/Visuals.md) · [Videos](docs/phase1/videos/) · [All figures](docs/phase1/figures/) |
-| Raw data (every run's settings, training logs, evaluations; Excel-ready summaries) | [Raw data index](docs/phase1/raw_data/README.md) · [Results](results/) · [Runs](runs/) |
-| Experiment log (every experiment, command and failure analysis, dated, append-only) | [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) |
-| Compute log | [COMPUTE_LOG.md](docs/COMPUTE_LOG.md) |
-| Literature and analysis notes | [docs/notes](docs/notes/) |
-| Reserved validation seeds | [VALIDATION_SEEDS.md](docs/VALIDATION_SEEDS.md) |
-| Project outline | [Rev 0.5 (PDF)](docs/Project_Telos_Outline_Rev_0.5.pdf), with Phase 5 and a revision history · [Rev 0.3 (PDF)](docs/Project_Telos_Outline_Rev_0.3.pdf), kept unchanged (its page headers say Rev 0.2) |
-| Interim reports from Phase 1 | [reports/](reports/) |
+**Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
 
-## Repository structure
+## Key research findings
 
-| Folder | Contents |
-|---|---|
-| [docs/](docs/) | One folder per phase (`phase0/` to `phase5/`), plus the experiment and compute logs, notes and plans |
-| [src/telos_sac/](src/telos_sac/) | Our SAC in JAX: networks, tanh-Gaussian policy, replay buffer, updates, environment adapters, training loop |
-| [experiments/](experiments/) | Evaluation, the MJX Humanoid-v5 environment (`mjx/`), analysis, media and run scripts |
-| [configs/](configs/) | The frozen Phase 1 baseline configuration |
-| [tests/](tests/) | SAC math unit tests and the update-by-update comparison with SB3 |
-| [runs/](runs/) | One folder per training run: settings, training log, evaluations, final policy |
-| [results/](results/) | All evaluation results (JSON, per episode) |
-| [reports/](reports/) | Report-building scripts and interim Phase 1 reports |
+Phase 1 established our walking baseline: train the robot using SAC and ideal actuators. Phase 2 tested how those trained models react to motor lag. Phase 3 trained new models to handle lag. Phase 4 investigated other motor problems, such as commands arriving late or only certain joints responding slowly.
 
-## Getting started
+### 1. Will slower actuators cause the robot to fall? (Phase 2)
 
-```bash
-git clone https://github.com/MichaelArrant/Project-Telos.git
-cd Project-Telos
-python -m venv .venv
-.venv/Scripts/activate            # Windows (Linux/macOS: source .venv/bin/activate)
-pip install -r requirements-lock.txt
-# Evaluate the Phase 1 reference policy on the CPU simulator (10 dev seeds):
-python experiments/evaluate.py --jax-actor runs/sac_jax_hum_lsmax0_mreg_s0/checkpoints/actor_3008000.pkl
+**What we tested:** We selected six previously trained controllers from Phase 1:
+
+- Four models trained using our own SAC implementation (three final baseline models and one earlier version).
+- Two comparison models trained using Stable-Baselines3, an existing reinforcement learning library.
+
+All six were trained with ideal actuators, although their walking performance varied. We tested each at 13 different actuator settings: ideal response (no lag) and 12 finite bandwidths between 40 Hz and 2 Hz. We did not train the controllers again. At each setting, we started the robot in slightly different positions and motions, then counted how many attempts kept it upright for the full 15 seconds.
+
+**What we found:** In general, the faster the actuators could respond, the better the robots could stay upright. At 20 Hz, most models retained much of their original survival rate. At 6 Hz, even the best model stayed upright in only 16% of attempts. Depending on the controller, the estimated survival rate reached 50% somewhere between 7.2 and 16.8 Hz. Different trained models handled slow actuators differently.
+
+We also tested whether slowing certain body parts mattered more than others. When only the six hip actuators were limited to 6 Hz and every other actuator remained ideal, survival fell to just 0–6% across the six controllers. These tests identify the hips as a particularly vulnerable joint group for these models, not a universal ranking of humanoid joints.
+
+[Phase 2 report](docs/phase2/report/Phase2_Report.pdf) | [Failure-threshold data](docs/phase2/raw_data/thresholds.csv)
+
+### 2. Will training with different actuator response speeds improve walking under motor lag? (Phase 3)
+
+Phase 2 only tested existing models; it showed how motor lag affects a robot that learned to walk with ideal actuators. Phase 3 takes the next step: change the training environment itself and see whether the robot learns to cope with lag.
+
+**What we tested:** We trained two groups of five independent controllers from scratch. In the first group, all actuators were ideal throughout training. In the second group, every training episode began with a randomly selected actuator bandwidth between 3 and 200 Hz, shared by all 17 actuators. Both groups used SAC and the same amount of training. Afterwards, we tested the finished controllers under identical slow-actuator conditions: 4, 5, 6 and 8 Hz.
+
+A test counts as successful only when the robot **stays upright for 15 seconds AND averages at least 1 m/s forward speed**. Each controller was tested from 100 new starting states at each of the four bandwidths (400 attempts per controller). This prevents a robot that merely stands or shuffles from being counted as a successful walker.
+
+**What we found:** Across those conditions, walking success averaged **59.1% with randomized training compared with 0.1% with ideal-actuator training.** The improvement was not consistent across all five training runs.
+
+| Independent training run | Trained with ideal actuators | Trained with randomized bandwidth |
+|---|---:|---:|
+| Run 1 | 0.5% | 80.8% |
+| Run 2 | 0% | 54.3% |
+| Run 3 | 0% | 0% |
+| Run 4 | 0% | 80.8% |
+| Run 5 | 0% | 79.8% |
+| **Average** | **0.1%** | **59.1%** |
+
+*Each percentage is the fraction of that controller's 400 attempts that met both walking requirements (rounded to one decimal place). The five rows represent independent training runs, not five individual robot episodes.*
+
+![Walking success by test bandwidth for controllers trained with ideal and randomized actuators](docs/assets/readme/phase3_walking_success.png)
+
+**How to read the graph:** Each pair of bars compares the two training methods at the same test bandwidth, averaging their five independently trained controllers. At 6 Hz (the condition in the video), the randomized-training group's success rate was 68.6%, versus 0% for ideal-actuator training. The graph summarizes all five runs, rather than just the example shown in the video.
+
+Run 3 of randomized training stayed upright in many tests but walked at about 0.65 m/s across the restricted-bandwidth conditions, below our 1 m/s requirement. Although the survival improvement replicated in all five matched runs, the training-run sample is small and the paired survival-threshold test did not reach the conventional 5% significance level.
+
+[Phase 3 report](docs/phase3/report/Phase3_Report.pdf) | [Five-run follow-up and full technical plot](docs/phase3/FOLLOWUP_2026-12-24.md#e3-two-more-training-seeds)
+
+### 3. Learning to handle slow motors does not guarantee protection against other motor problems (Phase 4)
+
+**What we tested:** We took the trained controllers and introduced two conditions they had not specifically practiced during training:
+
+- **Command delay:** instead of gradually responding to a command, the actuator receives the entire command late.
+- **Unequal actuator response:** only one group of joints (hips, knees, abdomen or arms) has 6 Hz bandwidth while the other joints remain ideal.
+
+**What we found:** Randomized training helped with command delay in three of four matched training runs, but made walking worse in the fourth. The fifth pair was not used for this decision because its ideal-trained controller already failed the walking-speed requirement under ideal actuation. For the single-slow-joint-group experiment, the average walking-success improvement was 18 percentage points, below our pre-established 20-point requirement. Neither experiment met the criteria we set before testing.
+
+This means the improvement we observed in Phase 3 under the modeled slow-motor conditions did not consistently carry over to other actuator problems. The weak joint group also varied between randomized-trained controllers.
+
+[Phase 4 report](docs/phase4/report/Phase4_Report.pdf) | [Pre-established test criteria](docs/phase4/HELD_OUT_PROTOCOL.md)
+
+### 4. Better tolerance of slow motors can come at the cost of normal walking
+
+Our goal was not simply to keep the robot upright, but to preserve its ability to walk when all actuators work normally. Under ideal actuation, our target was at least 95% survival and an average walking speed of at least 1 m/s.
+
+Only two of five controllers trained with 3–200 Hz randomized bandwidth met both of those requirements with ideal actuators, compared with three of five ideal-trained controllers. None of the training designs met both requirements on every independent training run.
+
+This is an important limitation: training with slow actuators improved performance under lag, but did not reliably preserve normal walking performance. Further improvement would need additional research, rather than simply declaring the new training method superior.
+
+[Performance analysis and limitations](docs/phase3/FOLLOWUP_2026-12-24.md#e1-survival-overstates-walking-for-several-policies) | [Phase 4 report](docs/phase4/report/Phase4_Report.md).
+
+## Research phases
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center"><a href="docs/phase0/README.md"><img src="docs/assets/readme/phase0.jpg" alt="Educational diagram of the reinforcement learning loop" width="100%"><br><b>Phase 0 - Mathematical foundations</b></a><br>Study in progress<br><sub>SAC theory and worked examples</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase1/README.md"><img src="docs/assets/readme/phase1.jpg" alt="Four simulated walking policies" width="100%"><br><b>Phase 1 - Nominal locomotion</b></a><br>Complete<br><sub>Custom SAC baseline and training diagnostics</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase2/README.md"><img src="docs/assets/readme/phase2.jpg" alt="Sequence of a simulated humanoid falling at restricted bandwidth" width="100%"><br><b>Phase 2 - Actuator dynamics</b></a><br>Complete<br><sub>Verified lag model and failure analysis</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top" align="center"><a href="docs/phase3/README.md"><img src="docs/assets/readme/phase3.jpg" alt="Measured bandwidth and locomotion performance curves" width="100%"><br><b>Phase 3 - Robust learning</b></a><br>Complete<br><sub>Bandwidth randomization and five-seed follow-up</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase4/README.md"><img src="docs/assets/readme/phase4.jpg" alt="Held-out delay and joint-group evaluation plots" width="100%"><br><b>Phase 4 - Held-out validation</b></a><br>Complete<br><sub>Transfer, matched budgets and performance trade-offs</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase5/README.md"><img src="docs/assets/readme/phase5.jpg" alt="Conceptual crank knee mechanism" width="100%"><br><b>Phase 5 - Mixed actuator dynamics</b></a><br>In progress<br><sub>Heterogeneous bandwidth and mechanical knee limits</sub></td>
+</tr>
+</table>
+
+*Click any card for the objective, evidence, methods, limitations and resources. The Phase 0 and Phase 5 diagrams illustrate models; the Phase 1-4 images show simulation output or experimental data. Phase 5 has no completed sweep results yet.*
+
+## Core learning and simulation pipeline
+
+```mermaid
+flowchart LR
+    S["Humanoid state<br/>348 observations"] --> A["SAC actor<br/>17 normalized actions"]
+    A --> M["Action scaling<br/>actuator dynamics"]
+    M --> P["MuJoCo / MJX<br/>physics simulation"]
+    P --> S
+    P --> R["Reward and transition"]
+    R --> B["Replay buffer"]
+    B --> C["Twin critics and<br/>SAC updates"]
+    C --> A
 ```
 
-**GPU training** needs Linux (we use WSL2 Ubuntu-22.04) with JAX 0.6.2 (CUDA 12) and MuJoCo MJX 3.17.0. See section 3 of the [Phase 1 report](docs/phase1/report/Phase1_Report.md) and [the training plan](docs/plans/2026-12-21_jax_sac_plan.md).
+*Conceptual interface diagram: during training, one policy is shared by 256 parallel MJX environments; SAC learns from the collected transitions. Frozen-policy evaluation uses CPU MuJoCo. See [Phase 1](docs/phase1/README.md) and [Phase 2](docs/phase2/README.md) for the implementation and mathematical model.*
 
-The final policy of every run is in the repository. The intermediate checkpoints (about 1.6 GB) are not.
+## Limitations
+
+- One simulated humanoid morphology and one primary RL algorithm; no hardware deployment or Tesla actuator replication.
+- Limited training-seed count, unusual stiff-legged gaits and sensitivity to the chosen speed threshold.
+- The Phase 2-4 model primarily represents finite bandwidth and delay. Mechanical constraints are being investigated in Phase 5; the final experiments and numerical verification are not complete.
+- The research measures robustness to specific modeled conditions, not real-world safety or guaranteed sim-to-real transfer.
+
+## Documentation and reproduction
+
+- [Documentation center](docs/README.md) - phase reports, learning sequence, project outline revisions and experiment records.
+- [Visual gallery](docs/VISUALS.md) - representative locomotion videos, actuator plots and mechanical illustrations.
+- [Reproducibility](docs/REPRODUCIBILITY.md) - setup, frozen configurations, checkpoints, evaluation data and code.
+- [Project outline Rev. 0.5 (PDF)](docs/Project_Telos_Outline_Rev_0.5.pdf) - approved roadmap, including Phase 5.
+
+**Project roles:** Michael Arrant directs the research, determines scope and approves decisions. Claude assisted with implementation and experiment execution under Michael's direction; ChatGPT assisted with mathematical study, methodological review and repository presentation. The reports and logs document the work and its limitations.

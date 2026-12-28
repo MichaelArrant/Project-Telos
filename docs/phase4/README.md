@@ -1,22 +1,35 @@
-# Phase 4: Evaluation
+# Phase 4 - Held-out validation
 
-**Status:** complete (Dec 27, 2026).
+[Project home](../../README.md) | [Previous: Phase 3](../phase3/README.md) | [Next: Phase 5](../phase5/README.md)
 
-**Question (outline objective O4):** is training under actuator limits more robust on held-out conditions, with matched budgets, and what does it cost?
+**Status: complete (Dec 27, 2026).**
 
-**Answer:** clearly against slow motors, the fault it practised. Against new kinds of fault (pure delay, one slow joint group) the preset rule gives **inconclusive**: large gains for some training seeds, losses for others.
+**Question:** Does the benefit of bandwidth-randomized training extend to new actuator faults, and what does it cost under ideal conditions?
 
-![Held-out delay and slow joint groups](figures/p4_held_out.png)
+**Answer:** The improvement for slow motors replicated in Phase 3. Transfer to pure delay and single slow joint groups is **inconclusive** under the prespecified walking-success rule.
 
-| Material | Link |
+![Held-out delay and slow joint group results](figures/p4_held_out.png)
+
+*Measured results with 100 fresh start states per cell; the report distinguishes all training seeds from the prespecified judged seed pairs.*
+
+## Method and findings
+
+15 frozen policies (five training seeds each of three training conditions, matched training steps), evaluated on ideal actuation, pure delay and one slow joint group at a time. The primary metric is survival for 15 s and mean forward speed of at least 1 m/s.
+
+- Delay: +39 percentage points on average across four judged seed pairs, with gains in three pairs and a loss in one; the verdict is inconclusive.
+- One slow joint group: +18 points on average, below the prespecified 20-point mean requirement; inconclusive.
+- The worst joint group varies by randomized policy. This motivates Phase 5 but does not establish the mechanism.
+- Nominal-performance and training-seed variation remain important.
+
+## Explore the evidence
+
+| Resource | Link |
 |---|---|
-| Report | [PDF](report/Phase4_Report.pdf) · [Markdown](report/Phase4_Report.md) |
-| Study guide | [PDF, 26 slides](study_guide/Telos_Phase4_Study_Guide.pdf) |
-| Audit of the original objectives | [PHASE4_AUDIT.md](PHASE4_AUDIT.md) |
-| Protocol, frozen before the run | [HELD_OUT_PROTOCOL.md](HELD_OUT_PROTOCOL.md) |
-| Raw data, every episode | [results/phase4/held_out](../../results/phase4/held_out/) |
-| Clips | [15 ms delay](videos/delay_15ms.mp4) · [one slow joint group](videos/one_slow_group_6hz.mp4) |
-| Side-by-side clip, all motors at 6 Hz | [locomotion_6hz_comparison.mp4](videos/locomotion_6hz_comparison.mp4). **A representative example, not an aggregate result:** one episode per policy (training seed 0, start state 3000, chosen before rendering). Aggregate walking success at 6 Hz over 100 start states (E3), training seeds 0 to 4: ideal-motor training 0 / 0 / 0 / 0 / 0%, random 3–200 Hz 91 / 68 / 0 / 88 / 96% |
-| Bandwidth comparison with five training seeds (E3) | [Phase 3 follow-up](../phase3/FOLLOWUP_2026-12-24.md) |
+| Technical report | [PDF](report/Phase4_Report.pdf) / [Markdown](report/Phase4_Report.md) |
+| Study guide | [26-slide PDF](study_guide/Telos_Phase4_Study_Guide.pdf) |
+| Protocol and audit | [Original objectives audit](PHASE4_AUDIT.md) / [Frozen protocol](HELD_OUT_PROTOCOL.md) / [Phase 3 five-seed follow-up](../phase3/FOLLOWUP_2026-12-24.md) |
+| Raw data | [All held-out episodes and summaries](../../results/phase4/held_out/) |
+| Videos | [15 ms delay](videos/delay_15ms.mp4) / [Single slow group](videos/one_slow_group_6hz.mp4) / [Ideal-trained vs randomized at 6 Hz](videos/locomotion_6hz_comparison.mp4) |
+| Code | [Sweep, analysis and plotting](../../experiments/phase5/) / [Reproduction](../REPRODUCIBILITY.md#phase-4) |
 
-Reproduce: `python experiments/phase5/sweep.py phase4`, then `analyze.py phase4` and `figures.py phase4` in the same folder.
+The 6 Hz clip is one episode per policy (training seed 0, start state 3000); it is not an aggregate result. E3 combined success at 6 Hz over 100 fresh start states was 0 / 0 / 0 / 0 / 0% for ideal-trained and 91 / 68 / 0 / 88 / 96% for 3-200 Hz policies (training seeds 0-4).
