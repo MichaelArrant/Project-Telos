@@ -73,11 +73,20 @@ python experiments/phase5/figures.py phase4
 
 The original run took about 28 minutes on four cloud CPU cores; rerun time will vary. These scripts may write results: reproduce in a separate checkout and retain the frozen evidence.
 
-### Phase 5 (in progress)
+### Phase 5 (evaluation complete)
 
 - [Frozen protocol](phase5/PROTOCOL.md) | [Model and experimental scripts](../experiments/phase5/) | [Verification outputs](../results/phase5/verification/)
 
-The model is undergoing verification; final evaluation and training conclusions are not yet available. The protocol sets the rules for any future retraining.
+- [5A joint-group data](../results/phase5/5a/) | [5B knee data and invalidated cells](../results/phase5/5b/) | [5C held-out results](../results/phase5/5c/)
+- [Time-step comparison](phase5/TIMESTEP_CHECK.md) | [Phase 5 report](phase5/report/Phase5_Report.md) | [Independent saved-results audit](../experiments/phase5/audit_saved_results.py)
+
+To validate the saved episode records and regenerate the numerical checks without running simulations:
+
+```bash
+python experiments/phase5/audit_saved_results.py
+```
+
+Set F was used for the one-time 5C evaluation; Set R remains reserved. Preserve the frozen evidence and explicitly invalidated cells. Do not reuse reserved starts or launch retraining without separate approval.
 
 ## Data, seed hygiene and scope of reproduction
 

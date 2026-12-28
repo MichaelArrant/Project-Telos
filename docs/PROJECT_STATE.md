@@ -13,6 +13,12 @@ Short running log of where Telos stands. Newest first.
 - **Scope (Michael, 2026-12-22):** stay in Phase 1. Fixing parallel SAC is only a means to a reliable baseline; no FastSAC modifications until the three D007/E025 runs are compared; no Phase 2 until Michael reviews the baseline. Report failed experiments too; preserve checkpoints, raw data, configs and plots.
 - **Scope:** SAC is primary (PPO secondary). Fix and verify the setup before tuning; no FastSAC (Stage 3) without Michael's review.
 
+## 2026-12-28: Phase 5 evaluation reviewed and complete
+
+- All 5A–5C evaluation stages are complete; the original 15 frozen policies were reused, with no new training. H1 supported; H2 at 10 Hz, H3 and H4 at the primary walking threshold inconclusive. H2 at 6 Hz supported as a secondary result.
+- Independent audit recomputed all 495 sweep summary rows from saved episodes, including explicit exclusion of four invalidated 5B conditions. The original V9 time-step check failed; the amended targeted check passed. V11 documents the corrected contact-force issue.
+- The prespecified retraining trigger is met for unequal joint groups, not combined systems. No retraining is authorized by this publication. See [Phase 5 overview](phase5/README.md) and [report](phase5/report/Phase5_Report.md).
+
 ## 2026-12-22 (06:00): overnight setup checks done (D005); Stage 2 report final, awaiting Michael
 
 - E014 (32 envs): survival halfway to SB3 (one seed). E017 (our SAC on 1 CPU env): matches SB3, so no code bug.

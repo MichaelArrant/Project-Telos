@@ -79,9 +79,17 @@ A curated tour of the actual simulation and measurement outputs. Conceptual diag
 
 ![Analytical knee model](phase5/figures/p5b_model.png)
 
-*Hardware-inspired conceptual linkage and model curves, not measured walking results or a specific commercial actuator. Numerical verification and experimental sweeps are still in progress.*
+*Hardware-inspired conceptual linkage and model curves, not measured walking results or a specific commercial actuator. The geometry and force–speed model are conceptual; walking results are shown separately below.*
 
-[Read the frozen protocol](phase5/PROTOCOL.md).
+![Final held-out evaluation](phase5/figures/p5c_final.png)
+
+*Measured final evaluation, with training seeds shown individually. H2 at 10 Hz, H3 and H4 were inconclusive; see the report for the secondary tests.*
+
+- [Slow versus fast hips at 10 Hz](phase5/videos/hips_slow_vs_hips_fast_10hz.mp4)
+- [Linear knees at half torque](phase5/videos/linear_knees_half_torque.mp4)
+- [One joint group versus all joints slow at 6 Hz](phase5/videos/one_group_vs_all_slow_6hz.mp4)
+- [Narrated project summary](phase5/videos/telos_summary_narrated.mp4) / [captions](phase5/videos/telos_summary_narrated.srt)
+- [All figures](phase5/figures/) | [Phase 5 report](phase5/report/Phase5_Report.md) | [Frozen protocol](phase5/PROTOCOL.md).
 
 ---
 

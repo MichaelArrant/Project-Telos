@@ -8,7 +8,7 @@ Michael Arrant · Project Telos · 2026-12-28. Michael set the question, directe
 
 - **Question.** Reinforcement-learning walkers are usually trained with ideal motors. What happens when the motors respond slowly, and does training with that limit help?
 - **Walking baseline (Phase 1).** Our own soft actor-critic (SAC) in JAX trains a walking policy in about 1 hour on one RTX 2080 SUPER, against 13.4 hours for Stable-Baselines3 on the CPU. The three final policies survive 99% of episodes on 100 reserved start states, at 0.8 to 1.2 m/s.
-- **Slow motors break it (Phase 2).** Six frozen policies keep most of their survival down to 20 Hz of motor bandwidth and fail by 6 Hz.
+- **Slow motors break it (Phase 2).** Six frozen policies keep most of their survival down to 20 Hz of motor bandwidth while at 6 Hz even the best survived only 16% of attempts.
 - **Training under the limit helps (Phase 3).** Randomizing bandwidth between 3 and 200 Hz moves the 50% survival point from 9–18 Hz to 3–4 Hz. This held in all five training-seed pairs.
 - **It carries over only partly (Phase 4).** On faults never trained on, pure delay and one slow joint group, the average gain is +39 and +18 points of walking success, but both preset tests are inconclusive: in each, one seed pair goes the other way.
 - **Unequal motors are a different problem (Phase 5).** Policies trained with ideal motors need fast hips above all. Policies trained with one shared random bandwidth can fail when a single joint group is slow, though they walk when every joint is equally slow. A linear knee can match a rotary one if it is geared for the angles the leg uses. One of four preset hypotheses is supported and three are inconclusive.
@@ -73,7 +73,7 @@ No new training. The 15 frozen policies met 73 bandwidth settings (5A), 80 knee 
 
 | Hypothesis | Result | Verdict by preset rule |
 |---|---|---|
-| H1: the hips matter most for ideal-motor training | 60 to 86 points of the loss, in all four judged seeds | **supported** |
+| H1: the hips matter most for ideal-motor training | 59.8 to 86.5 points of the loss, in all four judged seeds | **supported** |
 | H2: one slow joint group can be worse than all slow (3–200 Hz training, 10 Hz) | true for three of five seeds, four needed; at 6 Hz four of five | inconclusive |
 | H3: a linear knee matched at peak torque costs much, one matched at walking angles little | peak-matched costs 0 to 11 points at full torque | inconclusive |
 | H4: 3–200 Hz training helps in combined systems | mean gains of 24, 15 and 25 points, each with a losing pair | inconclusive; supported at 0.75 m/s |
@@ -82,8 +82,8 @@ No new training. The 15 frozen policies met 73 bandwidth settings (5A), 80 knee 
 
 Each marker is one training seed. Hollow markers never reach 1 m/s and are not judged.
 
-- **Arms can be slow at no cost.** Hip flexion is the axis that matters most.
-- **Gearing decides, not the actuator type.** At half torque, ideal-motor policies average 91% with the walking-matched linear knee, 83% with the rotary one and 64% with the peak-matched one.
+- **Arm-only lag had little effect in the tested settings.** Hip flexion was most sensitive for the evaluable ideal-trained policies.
+- **Gearing strongly affected the simulated knee comparisons.** At half torque, ideal-motor policies average 91% with the walking-matched linear knee, 83% with the rotary one and 64% with the peak-matched one.
 - **The preset trigger for retraining with unequal joints is met.** No retraining was done; it needs separate approval.
 
 ## 8. Checks that failed, and other limits

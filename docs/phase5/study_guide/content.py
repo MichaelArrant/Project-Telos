@@ -260,7 +260,7 @@ slide(7, "Every combination, every policy", [
 
 slide(7, "Ideal-motor walkers live on fast hips", [
     ("got", "Hips alone at 10 Hz: 0, 2, 2 and 0% walking success. Knees alone: 84, 94, 70 and 98%. Arms alone: 96% or more."),
-    ("confirmed", "H1 supported. The hips have the largest Shapley share, 60 to 86 points, in all four judged policies."),
+    ("confirmed", "H1 supported. The hips have the largest Shapley share, 59.8 to 86.5 points, in all four judged policies."),
     ("got", "By axis it is hip <b>flexion</b>, the forward swing of the leg: 14% when it alone is at 10 Hz. Sideways 84%, twist 96%."),
     ("hypothesis", "A plausible reading: flexion places the next foot, and a late foot means a fall. The test shows that it matters, not why."),
 ], fig="repo:docs/phase5/figures/p5a_shares.png", layout="top", fig_h=185, src=[R5A])
@@ -306,7 +306,7 @@ slide(8, "A result that was too bad to be true", [
             "faulty files kept, marked invalid."),
 ], wide=True, src=[PROTO, LOG])
 
-check(8, ["Peak-matched and walking-matched have equal power. Why does one do so much better at half torque?",
+check(8, ["Peak-matched and walking-matched share a force-speed power scale. Why does one do so much better at half torque?",
           "What made the 0% results suspicious before any debugging?"],
       ["Walking happens on nearly straight legs, where the peak-matched knee has only 55% of the torque. Walking-matched trades speed for force there.",
        "All 15 policies failed, though the change was smaller than one they had survived. Results that are too clean often come from the setup."])
@@ -314,7 +314,7 @@ check(8, ["Peak-matched and walking-matched have equal power. Why does one do so
 # =================================================================== 9
 R5C = ("5C results", "results/phase5/5c/summary.json")
 slide(9, "One shot, on fresh start states", [
-    "5A and 5B were used to <i>choose</i> 12 conditions. The choice followed a rule written before and was committed. Then 100 start "
+    "The protocol fixed knee and control settings. 5A selected joint groups by a preset rule. Twelve conditions were committed before 100 fresh start "
     "states nobody had touched were used once.",
     ("ol", ["Left: slow hips are bad for almost every policy, even when all other joints are fast.",
             "Middle: at full torque the knee drive alone matters little, except for a few seeds.",
@@ -323,7 +323,7 @@ slide(9, "One shot, on fresh start states", [
 
 slide(9, "Four hypotheses, four verdicts", [
     ("table", [["Claim", "Needed", "Found", "Verdict"],
-               ["H1 hips matter most (ideal-motor training)", "all 4 seeds", "60 to 86 points in all 4", "<b>supported</b>"],
+               ["H1 hips matter most (ideal-motor training)", "all 4 seeds", "59.8 to 86.5 points in all 4", "<b>supported</b>"],
                ["H2 one slow group worse than all slow, 10 Hz", "20 points in 4 of 5 seeds", "11 / 79 / 0 / 50 / 55", "<b>inconclusive</b>"],
                ["H3 peak-matched costly, walking-matched cheap", "20 and below 10, all 4", "peak 0 / 11 / 3 / −1", "<b>inconclusive</b>"],
                ["H4 3–200 Hz wins in combined systems", "all 4 pairs, 20 on average, 2 of 3 systems", "+24, +15, +25 on average; each has a losing pair", "<b>inconclusive</b>"]],
@@ -347,7 +347,7 @@ check(9, ["Why commit the chosen conditions before opening the fresh start state
 
 # =================================================================== 10
 slide(10, "What Phase 5 can and cannot say", [
-    ("confirmed", "In this simulation, ideal-motor walkers need fast hips more than any other joint. Slow arms cost nothing."),
+    ("confirmed", "In this simulation, ideal-motor walkers need fast hips more than any other joint. Arm-only lag had little effect in the tested settings."),
     ("got", "One slow joint group can hurt a 3–200 Hz policy far more than slowing everything. Clear at 6 Hz, short of the preset rule at 10 Hz."),
     ("got", "A linear knee can equal a rotary one if it is geared for the angles the leg uses."),
 ], right_body=[

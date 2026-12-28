@@ -6,7 +6,7 @@
 
 **Michael Arrant | Independent deep reinforcement learning and robotics research**
 
-[Explore the phases](#research-phases) | [Visual gallery](docs/VISUALS.md) | [Reports and study guides](docs/README.md)
+[Explore the phases](#research-phases) | [Visual gallery](docs/VISUALS.md) | [Technical report (PDF)](docs/phase5/report/Telos_Technical_Report.pdf) | [Reports and study guides](docs/README.md)
 
 ## Research question
 
@@ -86,6 +86,7 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 - **[Phase 2 — Understand the problem](docs/phase2/README.md):** take robots that learned to walk with ideal actuators in Phase 1, slow their motors during testing, and see how often they fall. No further training takes place.
 - **[Phase 3 — Test a solution](docs/phase3/README.md):** train one group of robots with varying motor lag and another with ideal actuators. Then test both groups with the same slow motors to see which training method works better.
 - **[Phase 4 — Evaluate other motor problems](docs/phase4/README.md):** test what happens when commands arrive late or only certain joints respond slowly.
+- **[Phase 5 — Mixed actuator dynamics](docs/phase5/README.md):** isolate joint-group response speeds, compare hardware-inspired knee drives and test the frozen policies under combined constraints.
 
 ### Phase 2 — Will slower actuators cause an ideal-trained robot to fall?
 
@@ -149,6 +150,12 @@ This means the improvement we observed in Phase 3 under the modeled slow-motor c
 
 [Phase 4 report](docs/phase4/report/Phase4_Report.pdf) | [Pre-established test criteria](docs/phase4/HELD_OUT_PROTOCOL.md)
 
+### Phase 5 — Do unequal joints and knee mechanics change walking robustness?
+
+With 15 frozen policies and no new training, Phase 5 evaluated heterogeneous joint bandwidths and three hardware-inspired knee models. In the ideal-actuator-trained policies that met the walking threshold, slowing only the hips to 10 Hz reduced walking success to 0–2% (H1 supported). The primary 10 Hz test of unequal-joint effects, the knee comparison and combined-system transfer tests were inconclusive; the secondary 6 Hz unequal-joint test was supported. The criteria for considering mixed-joint retraining were met, but retraining requires separate approval.
+
+[Phase 5 results and methods](docs/phase5/README.md) | [Phase 5 report (PDF)](docs/phase5/report/Phase5_Report.pdf)
+
 ### Walking performance trade-off — Better tolerance of slow motors can come at a cost
 
 Our goal was not simply to keep the robot upright, but to preserve its ability to walk when all actuators work normally. Under ideal actuation, our target was at least 95% survival and an average walking speed of at least 1 m/s.
@@ -172,11 +179,11 @@ The findings above summarize the main experiments and results. Select a phase be
 <tr>
 <td width="33%" valign="top" align="center"><a href="docs/phase3/README.md"><img src="docs/assets/readme/phase3_concept.jpg" alt="Concept illustration of different actuator response speeds used during randomized training from 3 to 200 Hz" width="100%"><br><b>Phase 3 - Robust learning</b></a><br>Complete<br><sub>Bandwidth randomization and five-seed follow-up</sub></td>
 <td width="33%" valign="top" align="center"><a href="docs/phase4/README.md"><img src="docs/assets/readme/phase4_concept.jpg" alt="Concept illustration of command delay and a slow joint in held-out tests" width="100%"><br><b>Phase 4 - Held-out validation</b></a><br>Complete<br><sub>Transfer, matched budgets and performance trade-offs</sub></td>
-<td width="33%" valign="top" align="center"><a href="docs/phase5/README.md"><img src="docs/assets/readme/phase5_concept.jpg" alt="Concept illustration of joint-specific actuator dynamics and a knee linkage" width="100%"><br><b>Phase 5 - Mixed actuator dynamics</b></a><br>In progress<br><sub>Heterogeneous bandwidth and mechanical knee limits</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase5/README.md"><img src="docs/assets/readme/phase5_concept.jpg" alt="Concept illustration of joint-specific actuator dynamics and a knee linkage" width="100%"><br><b>Phase 5 - Mixed actuator dynamics</b></a><br>Complete<br><sub>Heterogeneous bandwidth and mechanical knee limits</sub></td>
 </tr>
 </table>
 
-*All six phase thumbnails are AI-generated conceptual illustrations, not measured data, actual MuJoCo output or physical hardware. The linked phase pages contain the research evidence; Phase 5 has no completed sweep results yet.*
+*All six phase thumbnails are AI-generated conceptual illustrations, not measured data, actual MuJoCo output or physical hardware. The linked phase pages contain the research evidence.*
 
 ## Core learning and simulation pipeline
 
@@ -188,7 +195,7 @@ The findings above summarize the main experiments and results. Select a phase be
 
 - One simulated humanoid morphology and one primary RL algorithm; no hardware deployment or Tesla actuator replication.
 - Limited training-seed count, unusual stiff-legged gaits and sensitivity to the chosen speed threshold.
-- The Phase 2-4 model primarily represents finite bandwidth and delay. Mechanical constraints are being investigated in Phase 5; the final experiments and numerical verification are not complete.
+- The Phase 2-4 model primarily represents finite bandwidth and delay. Phase 5 also models simplified knee force–speed and linkage limits. The original time-step check (V9) failed; a separate targeted comparison met the amended tolerance. The knee models have not been physically validated.
 - The research measures robustness to specific modeled conditions, not real-world safety or guaranteed sim-to-real transfer.
 
 ## Documentation and reproduction

@@ -2,32 +2,53 @@
 
 [Project home](../../README.md) | [Previous: Phase 4](../phase4/README.md) | [Documentation](../README.md)
 
-**Status: in progress. No completed experimental sweep results are presented here.**
+**Status: complete (5A–5C evaluation). No new policy training.**
 
 **Question:** Do SAC policies trained under simplified actuator dynamics remain robust when joints have different bandwidths and the knees have hardware-inspired force, speed and lever-arm limitations?
 
-![Generic linear crank knee illustration](study_guide/figures/d_crank.png)
+## Results
 
-*Conceptual actuator-transmission model, not a physical Tesla Optimus knee or simulation result.*
+![Phase 5 final held-out evaluation](figures/p5c_final.png)
 
-## Planned investigation
+*Each marker is one training seed evaluated on 100 fresh starts. Hollow markers show the two policies that never reach the primary 1 m/s walking threshold; they are not judged where the frozen protocol excludes them.*
 
-| Stage | Research objective |
+| Stage | Main finding |
 |---|---|
-| 5A | Determine the effects of unequal joint-group bandwidths and identify policy-specific weak groups. |
-| 5B | Compare constant-lever-arm and angle-dependent knee actuation under matched force-speed constraints. |
-| 5C | Evaluate how the existing frozen SAC policies generalize to the combined constraints. Any retraining requires separate approval. |
+| 5A — Heterogeneous bandwidths | Hip-only lag at 10 Hz reduces walking success to 0–2% for all four evaluable ideal-actuator-trained policies. H1 supported; hip flexion is the most sensitive axis in these tests. |
+| 5B — Knee mechanics | Walking-angle matching outperforms peak-angle matching under half-torque constraints; the full-torque contrast is small. |
+| 5C — Held-out validation | H2 at 10 Hz, H3 and H4 at 1 m/s are inconclusive under their preset rules. H2 at 6 Hz and H4 at 0.75 m/s are supported as secondary results. |
 
-The robot, primary RL algorithm, reward and core walking metric are unchanged. Phase 5 isolates mechanics at the knees and heterogeneous response across joint groups; it does not model a complete physical motor, electrical drive or specific commercial robot.
+A mixed-joint retraining trigger was met, but not for the combined systems. Retraining requires separate approval. These are results for specific simulated policies and conditions, not a physical hardware design recommendation.
 
-![Planned knee actuator model response](figures/p5b_model.png)
+## Method
 
-*Model prediction from the proposed equations, not experimental walking performance.*
+- 15 frozen policies; three training designs, five training seeds each. Walking success requires surviving 15 seconds and averaging at least 1 m/s.
+- 5A: 73 configurations, 54,750 episodes. 5B: 80 valid configurations, 60,000 valid episodes. 5C: 18,600 episodes using fresh start states and the prespecified selection rules.
+- Four 5B conditions (3,000 episodes) were invalidated after a contact-force reporting fault. The corrected repeats are used, and the invalid data are retained with labels. V11 covers the correction.
+- V9, the original time-step verification, failed. A separately defined 20,800-episode comparison met the amended tolerance: the largest tested shift was 3.62 percentage points. This is not a universal numerical-accuracy guarantee.
 
-## Evidence and protocol
+![Knee mechanics comparison](figures/p5b_model.png)
 
-- [Frozen Phase 5 protocol](PROTOCOL.md) - hypotheses, parameter assumptions, matching methods, checks, acceptance criteria and amendments.
-- [Implementation and verification scripts](../../experiments/phase5/) and [verification records](../../results/phase5/verification/).
-- [Current outline Rev. 0.5](../Project_Telos_Outline_Rev_0.5.pdf) and [Phase 4 motivation](../phase4/report/Phase4_Report.md).
+*Analytical knee response model, not physical measurements or walking outcomes. The force–speed scale is matched, and mechanical power varies with the operating point.*
 
-Numerical verification is ongoing. Final reports, completed study materials and evaluation evidence will be linked here when available.
+## Reports and study materials
+
+| Resource | Link |
+|---|---|
+| Phase 5 technical report | [PDF](report/Phase5_Report.pdf) / [Markdown](report/Phase5_Report.md) |
+| Study guide (47 slides) | [PDF](study_guide/Telos_Phase5_Study_Guide.pdf) |
+| Project-wide technical report | [PDF](report/Telos_Technical_Report.pdf) / [Markdown](report/Telos_Technical_Report.md) |
+| Frozen protocol and amendments | [Protocol](PROTOCOL.md) |
+| Numerical checks | [Time-step comparison](TIMESTEP_CHECK.md) / [Verification records](../../results/phase5/verification/) |
+| Raw episode evidence and summaries | [5A](../../results/phase5/5a/) / [5B](../../results/phase5/5b/) / [5C](../../results/phase5/5c/) |
+| Implementation and independent audit | [Scripts](../../experiments/phase5/) / [Saved-results audit](../../experiments/phase5/audit_saved_results.py) / [Publication review](PUBLICATION_REVIEW.md) |
+| Figures and videos | [Visual gallery](../VISUALS.md#phase-5---mixed-actuator-dynamics) / [All figures](figures/) |
+
+## Representative videos
+
+- [Slow versus fast hips at 10 Hz](videos/hips_slow_vs_hips_fast_10hz.mp4)
+- [Three knee drives at half torque](videos/linear_knees_half_torque.mp4)
+- [One joint group versus all joints slow at 6 Hz](videos/one_group_vs_all_slow_6hz.mp4)
+- [Narrated project summary](videos/telos_summary_narrated.mp4) / [captions](videos/telos_summary_narrated.srt)
+
+Video examples illustrate behavior; the episode records and preset verdicts determine research conclusions.
