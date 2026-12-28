@@ -14,7 +14,11 @@ How does a humanoid robot's ability to walk change when its motors take longer t
 
 Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), JAX lets us simulate many humanoids in parallel, all sharing one learned controller. In Phase 1 we compared training with 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower. After improving SAC's stability, we retained 256 for the final training configuration.
 
-**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It receives 348 numerical observations of the robot's physical state, including joint angles, how quickly its joints are rotating, and how its body is moving. It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
+**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. At each step, the policy receives a list of 348 numbers describing the robot's current physical state (its observation vector). It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
+
+![The 348 observations in six groups, with their zero-based index ranges and examples](docs/assets/readme/observation_vector.png)
+
+*These numbers come from the simulator's physics, not from camera images, LiDAR, or 348 individual sensors. For example, index 0 tells the policy the torso height, while indices 253–269 describe the torque delivered by the joint actuators.*
 
 We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints. The mechanical investigation is inspired in part by [Tesla's 2022 Optimus hardware presentation](https://www.youtube.com/watch?v=ODSJsviD_SU&t=2062s), which discussed rotary and linear actuators and a knee linkage that changes how actuator force translates into joint torque. Telos uses simplified, hardware-inspired models rather than attempting to replicate Optimus.
 
@@ -74,7 +78,7 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 | **Algorithm** | Soft Actor-Critic (SAC) | Soft Actor-Critic (SAC) |
 | **Result** | Falls after 2.9 seconds | Walks for the full 15 seconds at 1.17 m/s |
 
-*Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. [Full MP4](docs/assets/readme/locomotion_6hz_comparison.mp4) | [Experimental results and technical details](docs/phase3/FOLLOWUP_2026-12-24.md) | [Original recording and run details](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
+*Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. Read more in the [Phase 3 follow-up](docs/phase3/FOLLOWUP_2026-12-24.md) or explore the [visual gallery](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
 **Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait (walking pattern) meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
 
