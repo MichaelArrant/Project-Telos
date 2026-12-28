@@ -44,8 +44,8 @@ annotation = ax.annotate("26.5 ms: 6.3 N·m\n63% of requested change",
                          textcoords="data", fontsize=10.2,
                          color=LAG, weight="bold",
                          arrowprops=dict(arrowstyle="->", color=LAG, lw=1.3))
-fig.text(0.115, 0.033, "Illustration of the first-order model; animation slowed for visibility.",
-         fontsize=9, color=IDEAL)
+footnote = fig.text(0.115, 0.033, "Illustration of the first-order model; animation slowed for visibility.",
+                   fontsize=9, color=IDEAL)
 
 def set_frame(t):
     if t < 0:
@@ -75,6 +75,7 @@ frames[0].save(OUT / "actuator_step_response.gif", save_all=True,
                append_images=frames[1:], loop=0, duration=durations,
                disposal=2, optimize=True)
 set_frame(150)
+footnote.set_text("Illustration of the first-order model; not measured hardware data.")
 fig.savefig(OUT / "actuator_step_response.png", dpi=112)
 plt.close(fig)
 print(f"Loaded {len(frames)} frames; tau={tau_ms:.4f} ms; torque={torque_tau:.4f} N*m")
