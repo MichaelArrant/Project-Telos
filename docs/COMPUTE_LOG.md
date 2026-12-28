@@ -108,3 +108,5 @@ Note (2026-12-22, documentation check): one row (E006 install) contained a Windo
 | 2026-12-27 | E045 | Phase 5 time-step check, 20,800 episodes, half at 0.3 ms physics | Cloud CPU, 4 workers | up to 20.8M | 8788 s | n/a | `results/phase5/timestep_check/` |
 | 2026-12-27 | E046 | Phase 5A bandwidth sweep, 54,750 episodes | Cloud CPU, 4 workers | up to 54.8M | 5896 s | n/a | `results/phase5/5a/` |
 | 2026-12-27 | E047 | Phase 5B knee sweep, 60,000 episodes (3,000 of them invalid, see E047) | Cloud CPU, 4 workers | up to 60M | 8462 s | n/a | `results/phase5/5b/` |
+| 2026-12-28 | E047b | Repeat of the four invalid 5B conditions, 3,000 episodes | Cloud CPU, 4 workers | up to 3M | 490 s | n/a | `results/phase5/5b/*_v2.json` |
+| 2026-12-28 | E048 | Phase 5C one-time final test, 18,600 episodes | Cloud CPU, 4 workers | up to 18.6M | 2171 s + about 1 min | n/a | `results/phase5/5c/` |

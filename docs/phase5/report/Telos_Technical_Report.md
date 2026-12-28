@@ -10,7 +10,7 @@ Michael Arrant · Project Telos · 2026-12-28. Michael set the question, directe
 - **Walking baseline (Phase 1).** Our own soft actor-critic (SAC) in JAX trains a walking policy in about 1 hour on one RTX 2080 SUPER, against 13.4 hours for Stable-Baselines3 on the CPU. The three final policies survive 99% of episodes on 100 reserved start states, at 0.8 to 1.2 m/s.
 - **Slow motors break it (Phase 2).** Six frozen policies keep most of their survival down to 20 Hz of motor bandwidth and fail by 6 Hz.
 - **Training under the limit helps (Phase 3).** Randomizing bandwidth between 3 and 200 Hz moves the 50% survival point from 9–18 Hz to 3–4 Hz. This held in all five training-seed pairs.
-- **It carries over only partly (Phase 4).** On faults never trained on, pure delay and one slow joint group, the average gain is +39 and +18 points of walking success, but both preset tests are inconclusive because one seed pair goes the other way.
+- **It carries over only partly (Phase 4).** On faults never trained on, pure delay and one slow joint group, the average gain is +39 and +18 points of walking success, but both preset tests are inconclusive: in each, one seed pair goes the other way.
 - **Unequal motors are a different problem (Phase 5).** Policies trained with ideal motors need fast hips above all. Policies trained with one shared random bandwidth can fail when a single joint group is slow, though they walk when every joint is equally slow. A linear knee can match a rotary one if it is geared for the angles the leg uses. One of four preset hypotheses is supported and three are inconclusive.
 - **Variation between training seeds is as important as any average.** No randomized design met the ideal-motor cost bar on every seed.
 
@@ -25,7 +25,7 @@ Michael Arrant · Project Telos · 2026-12-28. Michael set the question, directe
 | f_c50 | motor bandwidth at which survival falls to 50%; lower is better |
 | Walking success | episode survives 15 s **and** averages at least 1.0 m/s; the main measure from Phase 4 on |
 
-**How claims were protected.** From Phase 3 on, tests were written down and committed before the run, on start states used once. Every training seed is reported. Preset checks that failed are listed as failed (section 8).
+**How claims were protected.** From Phase 3 on, the rules of each final test were committed before the run, and its start states were used once. Every training seed is reported. Preset checks that failed are listed as failed (section 8).
 
 ## 3. Phase 1: a walking baseline
 
@@ -106,7 +106,7 @@ Each marker is one training seed. Hollow markers never reach 1 m/s and are not j
 
 ## 10. Where everything is
 
-| Phase | Report | Raw data |
+| No. | Report | Raw data |
 |---|---|---|
 | 1 | `docs/phase1/report/` | `docs/phase1/raw_data/`, `runs/` |
 | 2 | `docs/phase2/report/` | `docs/phase2/raw_data/`, `results/phase2/` |

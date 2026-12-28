@@ -1642,3 +1642,14 @@ Unexpected: losses are slightly understated at 3 ms (1.5 points on average, 3.6 
 - **Cause:** MuJoCo adds the tendon's inertia force to `cfrc_ext`, which Humanoid-v5 passes to the policy as contact force.
 - **Fix:** contact forces rebuilt from the contacts for these conditions, new check V11, repeat of the four (protocol, Amendment 4). First files kept and marked invalid.
 - **Lesson:** a model check must also cover what the policy observes, not only the motion.
+
+**Repeat (2026-12-28):** walking success, ideal-motor / 3-200 Hz / 25%-ideal training: peak-matched 20 kg 94 / 68 / 78%, 40 kg 90 / 63 / 40%; walking-matched 20 kg 94 / 62 / 40%, 40 kg 86 / 13 / 7%. No longer 0%.
+
+## 2026-12-28 — E048: 5C, the one-time final test (18,600 episodes on set F)
+
+Rehearsed end to end on three old start states first, then run once. `results/phase5/5c/`.
+
+- **H2 inconclusive** at 10 Hz: the worst single group is 79, 50, 55 and 11 points below all joints slow for seeds 1, 3, 4 and 0, and equal (both 0%) for seed 2. Three of five pass, four needed. At 6 Hz (secondary) four of five pass: supported.
+- **H3 inconclusive:** at full torque and 25 rad/s the peak-matched knee costs ideal-motor policies 0, 11, 3 and -1 points, the walking-matched 1, -1, 2 and 1.
+- **H4 inconclusive:** 3-200 Hz against ideal-motor training in the three combined systems: +24, +15, +25 points on average, with one or two of four pairs negative in each. At the 0.75 m/s bar it is supported (two of three systems), so it depends on the speed bar.
+- **Retraining trigger met** in three cells (hips at 6 Hz, own worst group at 10 and at 6 Hz), in no combined system. Nothing starts: Michael was asked on 2026-12-28.
