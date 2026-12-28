@@ -12,11 +12,11 @@
 
 How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
-Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training.
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), this lets us collect training experience from 256 simulated humanoids in parallel, all sharing one learned controller.
 
-**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It observes the robot's current physical state, such as joint angles and velocities, and decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
+**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It observes the robot's current physical state, such as joint angles, how quickly its joints are rotating, and how its body is moving. It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
 
-We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints.
+We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints. The mechanical investigation is inspired in part by [Tesla's 2022 Optimus hardware presentation](https://www.youtube.com/watch?v=ODSJsviD_SU&t=2062s), which discussed rotary and linear actuators and a knee linkage that changes how actuator force translates into joint torque. Telos uses simplified, hardware-inspired models rather than attempting to replicate Optimus.
 
 **Simulation only.** This is a controlled robotics research project, not a physical humanoid or a real-world safety validation.
 
@@ -24,7 +24,7 @@ We investigate actuator response lag, command delays, differences in response be
 
 Can a robot trained with varying motor response speeds handle slow actuators better than one trained with ideal actuators?
 
-**What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller requests a certain torque (turning force). In our ideal simulation, the actuator delivers the requested torque immediately, within its allowed range. In the non-ideal simulation, the actuator starts responding to the command but takes time to reach the requested torque. That gradual response is the motor lag we are studying. A separate problem, tested in Phase 4, is when the command itself arrives late.
+**What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller (the trained policy) requests a certain torque (turning force). In our ideal simulation, the actuator delivers the requested torque immediately, within its allowed range (think of an ideal step response: the torque jumps directly to the requested value). In the non-ideal simulation, the actuator starts responding to the command but takes time to reach the requested torque. That gradual response is the motor lag we are studying.
 
 **Why 6 Hz in the video below?** Both robots are tested with an actuator bandwidth of 6 Hz. Bandwidth measures how quickly a motor can follow changing torque commands. Higher bandwidth means a faster response; lower bandwidth means more lag.
 
@@ -32,6 +32,8 @@ For example, suppose the controller asks a joint to produce 10 newton-metres (N�
 
 - **Ideal actuator:** delivers the full 10 N·m immediately.
 - **6 Hz actuator:** delivers about 6.3 N·m after 27 milliseconds, then continues approaching 10 N·m.
+
+Where do these numbers come from? In our first-order model, the response time constant is 1 / (2π × bandwidth). At 6 Hz, this is about 26.5 milliseconds. After one time constant, the actuator has completed about 63% of the requested change (6.3 N·m out of 10 N·m).
 
 Bandwidth is measured in hertz because it describes how well the actuator follows repeated changes in torque. It does not mean the motor spins six times per second. Our ideal actuator has no modeled response lag (equivalent to unlimited bandwidth); real actuators have finite bandwidth.
 
@@ -48,7 +50,7 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 
 *Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. [Full MP4](docs/assets/readme/locomotion_6hz_comparison.mp4) | [Experimental results and technical details](docs/phase3/FOLLOWUP_2026-12-24.md) | [Original recording and run details](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
-**Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
+**Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait (walking pattern) meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
 
 ## Key research findings
 
