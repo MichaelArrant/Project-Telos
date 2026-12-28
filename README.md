@@ -12,7 +12,7 @@
 
 How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
-Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), this lets us collect training experience from 256 simulated humanoids in parallel, all sharing one learned controller.
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), JAX lets us simulate many humanoids in parallel, all sharing one learned controller. In Phase 1 we compared training with 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower. After improving SAC's stability, we retained 256 for the final training configuration. [Phase 1 report](docs/phase1/report/Phase1_Report.pdf).
 
 **What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It observes the robot's current physical state, such as joint angles, how quickly its joints are rotating, and how its body is moving. It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
 
@@ -26,6 +26,10 @@ Can a robot trained with varying motor response speeds handle slow actuators bet
 
 **What is an ideal actuator?** An actuator is the mechanism that moves a robot's joint. The controller (the trained policy) requests a certain torque (turning force). In our ideal simulation, the actuator delivers the requested torque immediately, within its allowed range (think of an ideal step response: the torque jumps directly to the requested value). In the non-ideal simulation, the actuator starts responding to the command but takes time to reach the requested torque. That gradual response is the motor lag we are studying.
 
+[![Animated torque step response: ideal actuator jumps to 10 newton-metres; the 6 Hz actuator gradually reaches the same torque](docs/assets/readme/actuator_step_response.gif)](docs/assets/readme/actuator_step_response.png)
+
+*Mathematical illustration of an ideal step response versus a 6 Hz actuator. Both receive the same 10 N·m command at time zero. The animation is slowed down for visibility; click it for a static diagram.*
+
 **Why 6 Hz in the video below?** Both robots are tested with an actuator bandwidth of 6 Hz. Bandwidth measures how quickly a motor can follow changing torque commands. Higher bandwidth means a faster response; lower bandwidth means more lag.
 
 For example, suppose the controller asks a joint to produce 10 newton-metres (N·m) of torque, starting from zero:
@@ -33,7 +37,29 @@ For example, suppose the controller asks a joint to produce 10 newton-metres (N�
 - **Ideal actuator:** delivers the full 10 N·m immediately.
 - **6 Hz actuator:** delivers about 6.3 N·m after 27 milliseconds, then continues approaching 10 N·m.
 
-Where do these numbers come from? In our first-order model, the response time constant is 1 / (2π × bandwidth). At 6 Hz, this is about 26.5 milliseconds. After one time constant, the actuator has completed about 63% of the requested change (6.3 N·m out of 10 N·m).
+**Where do these numbers come from?** We use a first-order model: the actuator changes its delivered torque at a rate proportional to the difference between the requested and delivered torque. A single time constant, $\tau$, describes how quickly it responds. For an actuator with bandwidth $f_c$:
+
+$$
+\tau = \frac{1}{2\pi f_c}
+     = \frac{1}{2\pi(6\ \mathrm{Hz})}
+     \approx 0.0265\ \mathrm{s}
+     = 26.5\ \mathrm{ms}
+$$
+
+When the requested torque suddenly changes from zero to $T_{\mathrm{cmd}}$, the delivered torque $T(t)$ increases according to the equation below, where $t$ is the elapsed time after the command:
+
+$$
+T(t) = T_{\mathrm{cmd}}\left(1-e^{-t/\tau}\right)
+$$
+
+At one time constant ($t=\tau$), the fraction of the requested change that has been delivered is:
+
+$$
+\frac{T(\tau)}{T_{\mathrm{cmd}}} = 1-e^{-1}
+\approx 0.632 = 63.2\%
+$$
+
+That's why the 6 Hz actuator delivers about 6.3 N·m out of the requested 10 N·m after 26.5 ms. The actual modeled response continues toward the requested torque; it does not stop at 63%.
 
 Bandwidth is measured in hertz because it describes how well the actuator follows repeated changes in torque. It does not mean the motor spins six times per second. Our ideal actuator has no modeled response lag (equivalent to unlimited bandwidth); real actuators have finite bandwidth.
 
