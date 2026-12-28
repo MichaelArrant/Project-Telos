@@ -82,18 +82,18 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 
 Phase 1 trains a robot to walk with ideal actuators. The next two phases ask different questions:
 
-- **Phase 2 — Understand the problem:** take the already-trained walking policies, slow the actuators during testing, and measure how often the robot falls.
-- **Phase 3 — Test a solution:** train policies with varying motor lag from the beginning, then see whether they walk better under the same limitations.
+- **Phase 2 — Understand the problem:** take robots that learned to walk with ideal actuators in Phase 1, slow their motors during testing, and see how often they fall. No further training takes place.
+- **Phase 3 — Test a solution:** train one group of robots with varying motor lag and another with ideal actuators. Then test both groups with the same slow motors to see which training method works better.
 
 Phase 4 tests other actuator problems, such as commands arriving late or only certain joints responding slowly.
 
 ### 1. Will slower actuators cause an ideal-trained robot to fall? (Phase 2)
 
-**What we tested:** We selected six previously trained controllers (policies) from Phase 1. Remember, a policy is the learned decision rule that maps the robot's observations to its motor commands. During a training run, parallel simulated robots share the same policy, but each receives its own observations and chooses its own actions. Separate training runs produce different policies.
+**What we tested:** We selected six previously trained controllers (policies) from Phase 1. Think of a policy as the robot's learned instructions for walking. It looks at the robot's current position and motion, then tells its motors how much torque to apply. During training, many simulated robots practice at once using the same policy. Each robot makes decisions based on its own situation. Each independent training run learns its own policy.
 
 The six policies were:
 
-- **Four using our own SAC code:** we implemented the standard SAC algorithm in JAX rather than calling a ready-made SAC trainer. Three policies came from our final Phase 1 configuration; the fourth was trained before we made the stability improvements.
+- **Four using our own SAC code:** we implemented the standard SAC algorithm in JAX ourselves so we could understand and control the training process and train many robots in parallel on the GPU. Three policies came from our final Phase 1 training setup, and one came from before we improved training stability.
 - **Two using Stable-Baselines3 (SB3):** SAC models trained with an established reinforcement learning library, serving as a comparison.
 
 All six policies were trained with ideal actuators. We then **tested them without further training** at 13 actuator settings: no lag (ideal) and 12 bandwidths from 40 Hz down to 2 Hz. At each setting, we tried different initial robot positions and motions. We counted the percentage of attempts that stayed upright for all 15 seconds.
@@ -106,9 +106,9 @@ We also slowed only the **six hip actuators out of the robot's 17**, keeping the
 
 ### 2. Can training with varying motor lag improve the robot's walking? (Phase 3)
 
-Unlike Phase 2, which only tested policies that learned under ideal conditions, Phase 3 changes how the robot learns to walk.
+In Phase 2, the robots first experienced motor lag after they had finished training. In Phase 3, we let one group experience motor lag while learning to walk. The other group trains with ideal actuators for comparison.
 
-**What we tested:** We compared 10 independently trained SAC policies, five per training method, using the same training budget.
+**What we tested:** Five independent SAC training runs per group (10 total), using the same training budget.
 
 | Training method | Motor behavior during training |
 |---|---|
