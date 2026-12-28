@@ -236,7 +236,44 @@ slide(6, "Two small bugs the checks caught", [
             "bugs, and small bugs often have large relatives."),
 ], wide=True, src=[LOG, VERIFY])
 
+slide(6, "Does the time step change the conclusions?", [
+    "Before the sweeps, 20,800 extra episodes answered one narrow question: is the <b>loss</b> caused by a fault the same at "
+    "3 ms and at 0.3 ms? The tolerance of 5 points was fixed first.",
+    ("example", "Abdomen at 6 Hz loses 39.9 points at 3 ms and 41.7 at 0.3 ms. Change: +1.8."),
+    ("got", "All seven conditions stay within −0.1 to +3.6 points. Both studies may use 3 ms."),
+    ("notshown", "That single episodes match. 10 to 23% of them end differently, even with the original humanoid."),
+    ("key", "3 ms slightly understates losses, most for the walking-matched knee. Small gaps between the two linear knees are ties."),
+], fig="repo:docs/phase5/figures/p5_timestep.png", layout="top", fig_h=190, src=[("time-step check", "docs/phase5/TIMESTEP_CHECK.md")])
+
 check(6, ["A check fails. Name the first two things to find out before touching the pass mark.",
           "Why run the check on the original humanoid too?"],
       ["Whether the thing under test causes the failure at all, and whether the failure affects the results you care about.",
        "It is the control. Without it you would blame the new model for something the simulator already does."])
+
+# =================================================================== 7
+R5A = ("5A results", "results/phase5/5a/summary.csv")
+slide(7, "Every combination, every policy", [
+    ("ol", ["Each cell is one policy: 50 episodes. Dark blue means it nearly always walks.",
+            "Ideal motors (left block): the rows with slow hips are nearly white.",
+            "3–200 Hz (middle block): no single row is white for all five seeds."]),
+], fig="repo:docs/phase5/figures/p5a_combinations.png", layout="top", fig_h=300, src=[R5A])
+
+slide(7, "Ideal-motor walkers live on fast hips", [
+    ("got", "Hips alone at 10 Hz: 0, 2, 2 and 0% walking success. Knees alone: 84, 94, 70 and 98%. Arms alone: 96% or more."),
+    ("confirmed", "H1 supported. The hips have the largest Shapley share, 60 to 86 points, in all four judged policies."),
+    ("got", "By axis it is hip <b>flexion</b>, the forward swing of the leg: 14% when it alone is at 10 Hz. Sideways 84%, twist 96%."),
+    ("why", "A plausible reading: flexion places the next foot, and a late foot means a fall. The test shows that it matters, not why."),
+], fig="repo:docs/phase5/figures/p5a_shares.png", layout="top", fig_h=185, src=[R5A])
+
+slide(7, "Less slow is not always better", [
+    ("got", "3–200 Hz policies with only the hips at 6 Hz: 25% on average. With <i>every</i> joint at 6 Hz: 70%."),
+    ("example", "Seed 4: knees alone at 6 Hz gives 0%. All joints at 6 Hz gives 98%."),
+    ("hypothesis", "In training all joints always shared one bandwidth. Unequal joints are a situation these policies never met."),
+    ("notshown", "Whether that is the cause. A policy trained with unequal joints would be needed, and none was."),
+], fig="repo:docs/phase5/figures/p5a_one_group.png", layout="top", fig_h=215, src=[R5A])
+
+check(7, ["Why can a Shapley share be negative, and what did the hips' −44 points for 3–200 Hz seed 1 at 10 Hz mean?",
+          "Arms at 4 Hz still give 92 to 98%. Does that prove arms are useless for walking?"],
+      ["A share is the average change from adding that group. Here, slowing the hips on top of other slow joints restored success: "
+       "abdomen alone gives 6%, abdomen and hips together 86%.",
+       "No. It shows that <i>slow</i> arms are good enough. The arms still move and still have full torque."])
