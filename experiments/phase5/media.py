@@ -1,6 +1,6 @@
 """Side-by-side clips of saved policies on old development start states (illustrations, not results).
 
-    MUJOCO_GL=egl python experiments/phase5/media.py phase4 | 6hz
+    MUJOCO_GL=egl python experiments/phase5/media.py phase4 | 6hz | phase5
 """
 import os
 import sys
@@ -83,5 +83,20 @@ def compare_6hz():
         banner="Representative example (one episode each), not an aggregate result")
 
 
+def phase5():
+    """Training seeds and conditions as in the report; start state 3000 fixed before rendering."""
+    v, note = M.ROOT / "docs/phase5/videos", "Representative example, not an aggregate result"
+    G = tuple(cells.GROUPS)
+    clip(v / "hips_slow_vs_hips_fast_10hz.mp4", "Trained with ideal motors, seed 0", [
+        ("Only the hips at 10 Hz", "start state 3000", cells.slow(("hips",), 10.), "ideal_s0", 3000),
+        ("Everything except the hips at 10 Hz", "start state 3000", cells.slow(tuple(g for g in G if g != "hips"), 10.), "ideal_s0", 3000)], banner=note)
+    clip(v / "one_group_vs_all_slow_6hz.mp4", "Random 3–200 Hz training, seed 4", [
+        ("Only the knees at 6 Hz", "start state 3000", cells.slow(("knees",), 6.), "wide_s4", 3000),
+        ("All joints at 6 Hz", "start state 3000", cells.slow(G, 6.), "wide_s4", 3000)], banner=note)
+    clip(v / "linear_knees_half_torque.mp4", "Random 3–200 Hz training, seed 0", [
+        ("Linear knee matched at peak torque", "50% torque, 25 rad/s, start state 3000", cells.knee("peak", .5, 25.), "wide_s0", 3000),
+        ("Linear knee matched at walking angle", "50% torque, 25 rad/s, start state 3000", cells.knee("walking", .5, 25.), "wide_s0", 3000)], banner=note)
+
+
 if __name__ == "__main__":
-    {"phase4": phase4, "6hz": compare_6hz}[sys.argv[1]]()
+    {"phase4": phase4, "6hz": compare_6hz, "phase5": phase5}[sys.argv[1]]()
