@@ -1,0 +1,452 @@
+{
+ "study": "5c",
+ "episodes": 18000,
+ "results": {
+  "bar 1.0 m/s": {
+   "H2 at 10 Hz": {
+    "own worst group": [
+     "knees@10Hz",
+     "abdomen@10Hz",
+     "hips@10Hz",
+     "hips@10Hz",
+     "knees@10Hz"
+    ],
+    "alone": [
+     88.0,
+     11.0,
+     0.0,
+     48.0,
+     45.0
+    ],
+    "all joints": [
+     99.0,
+     90.0,
+     0.0,
+     98.0,
+     100.0
+    ],
+    "alone minus all": [
+     -11.0,
+     -79.0,
+     -0.0,
+     -50.0,
+     -55.0
+    ],
+    "verdict": "inconclusive"
+   },
+   "H2 at 6 Hz (secondary)": {
+    "own worst group": [
+     "knees@6Hz",
+     "abdomen@6Hz",
+     "hips@6Hz",
+     "hips@6Hz",
+     "knees@6Hz"
+    ],
+    "alone": [
+     12.0,
+     3.0,
+     0.0,
+     2.0,
+     0.0
+    ],
+    "all joints": [
+     91.0,
+     71.0,
+     0.0,
+     87.0,
+     97.0
+    ],
+    "alone minus all": [
+     -79.0,
+     -68.0,
+     -0.0,
+     -85.0,
+     -97.0
+    ],
+    "verdict": "supported"
+   },
+   "H3": {
+    "rotary": [
+     100.0,
+     0.0,
+     96.0,
+     97.0,
+     95.0
+    ],
+    "lost by peak-matched (evaluable)": [
+     0.0,
+     11.0,
+     3.0,
+     -1.0
+    ],
+    "lost by walking-matched (evaluable)": [
+     1.0,
+     -1.0,
+     2.0,
+     1.0
+    ],
+    "verdict": "inconclusive"
+   },
+   "H4": {
+    "systems": {
+     "rotary_T100_w25_mixed": {
+      "difference_by_seed": [
+       5.0,
+       -8.0,
+       59.0,
+       39.0
+      ],
+      "mean": 23.75,
+      "verdict": "inconclusive",
+      "sign_flip_p": 0.375
+     },
+     "peak_T100_w25_mixed": {
+      "difference_by_seed": [
+       3.0,
+       61.0,
+       53.0,
+       -58.0
+      ],
+      "mean": 14.75,
+      "verdict": "inconclusive",
+      "sign_flip_p": 0.625
+     },
+     "walking_T100_w25_mixed": {
+      "difference_by_seed": [
+       4.0,
+       -8.0,
+       66.0,
+       36.0
+      ],
+      "mean": 24.5,
+      "verdict": "inconclusive",
+      "sign_flip_p": 0.375
+     }
+    },
+    "verdict": "inconclusive"
+   },
+   "retraining trigger": {
+    "rotary_T100_w25_mixed": {
+     "points lost by seed": [
+      -2.0,
+      33.0,
+      51.0,
+      -7.0,
+      0.0
+     ],
+     "met": false
+    },
+    "peak_T100_w25_mixed": {
+     "points lost by seed": [
+      -1.0,
+      30.0,
+      -10.0,
+      -8.0,
+      92.0
+     ],
+     "met": false
+    },
+    "walking_T100_w25_mixed": {
+     "points lost by seed": [
+      -2.0,
+      31.0,
+      43.0,
+      -9.0,
+      0.0
+     ],
+     "met": false
+    },
+    "hips@10Hz": {
+     "points lost by seed": [
+      -2.0,
+      -19.0,
+      86.0,
+      43.0,
+      46.0
+     ],
+     "met": false
+    },
+    "hips@6Hz": {
+     "points lost by seed": [
+      6.0,
+      31.0,
+      86.0,
+      89.0,
+      97.0
+     ],
+     "met": true
+    },
+    "hips+arms@10Hz": {
+     "points lost by seed": [
+      -2.0,
+      16.0,
+      86.0,
+      41.0,
+      36.0
+     ],
+     "met": false
+    },
+    "own worst group 10 Hz": {
+     "points lost by seed": [
+      10.0,
+      43.0,
+      86.0,
+      43.0,
+      55.0
+     ],
+     "met": true
+    },
+    "own worst group 6 Hz": {
+     "points lost by seed": [
+      86.0,
+      51.0,
+      86.0,
+      89.0,
+      100.0
+     ],
+     "met": true
+    }
+   },
+   "labels of combined systems": {
+    "rotary_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "inconclusive",
+     "wide+ideal": "inconclusive"
+    },
+    "peak_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "inconclusive",
+     "wide+ideal": "inconclusive"
+    },
+    "walking_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "inconclusive",
+     "wide+ideal": "inconclusive"
+    }
+   }
+  },
+  "bar 0.75 m/s": {
+   "H2 at 10 Hz": {
+    "own worst group": [
+     "knees@10Hz",
+     "abdomen@10Hz",
+     "hips@10Hz",
+     "hips@10Hz",
+     "knees@10Hz"
+    ],
+    "alone": [
+     88.0,
+     11.0,
+     28.000000000000004,
+     48.0,
+     45.0
+    ],
+    "all joints": [
+     99.0,
+     99.0,
+     0.0,
+     98.0,
+     100.0
+    ],
+    "alone minus all": [
+     -11.0,
+     -88.0,
+     28.000000000000004,
+     -50.0,
+     -55.0
+    ],
+    "verdict": "inconclusive"
+   },
+   "H2 at 6 Hz (secondary)": {
+    "own worst group": [
+     "knees@6Hz",
+     "abdomen@6Hz",
+     "hips@6Hz",
+     "hips@6Hz",
+     "knees@6Hz"
+    ],
+    "alone": [
+     12.0,
+     3.0,
+     0.0,
+     3.0,
+     0.0
+    ],
+    "all joints": [
+     97.0,
+     95.0,
+     0.0,
+     87.0,
+     97.0
+    ],
+    "alone minus all": [
+     -85.0,
+     -92.0,
+     -0.0,
+     -84.0,
+     -97.0
+    ],
+    "verdict": "supported"
+   },
+   "H3": {
+    "rotary": [
+     100.0,
+     99.0,
+     96.0,
+     97.0,
+     95.0
+    ],
+    "lost by peak-matched (evaluable)": [
+     0.0,
+     11.0,
+     3.0,
+     -1.0
+    ],
+    "lost by walking-matched (evaluable)": [
+     1.0,
+     -1.0,
+     2.0,
+     1.0
+    ],
+    "verdict": "inconclusive"
+   },
+   "H4": {
+    "systems": {
+     "rotary_T100_w25_mixed": {
+      "difference_by_seed": [
+       5.0,
+       53.0,
+       58.0,
+       38.0
+      ],
+      "mean": 38.5,
+      "verdict": "supported",
+      "sign_flip_p": 0.125
+     },
+     "peak_T100_w25_mixed": {
+      "difference_by_seed": [
+       3.0,
+       64.0,
+       53.0,
+       -59.0
+      ],
+      "mean": 15.25,
+      "verdict": "inconclusive",
+      "sign_flip_p": 0.625
+     },
+     "walking_T100_w25_mixed": {
+      "difference_by_seed": [
+       4.0,
+       43.0,
+       65.0,
+       34.0
+      ],
+      "mean": 36.5,
+      "verdict": "supported",
+      "sign_flip_p": 0.125
+     }
+    },
+    "verdict": "supported"
+   },
+   "retraining trigger": {
+    "rotary_T100_w25_mixed": {
+     "points lost by seed": [
+      -2.0,
+      -34.0,
+      -10.0,
+      -7.0,
+      0.0
+     ],
+     "met": false
+    },
+    "peak_T100_w25_mixed": {
+     "points lost by seed": [
+      -1.0,
+      -35.0,
+      -13.0,
+      -8.0,
+      92.0
+     ],
+     "met": false
+    },
+    "walking_T100_w25_mixed": {
+     "points lost by seed": [
+      -2.0,
+      -32.0,
+      -8.0,
+      -9.0,
+      0.0
+     ],
+     "met": false
+    },
+    "hips@10Hz": {
+     "points lost by seed": [
+      -2.0,
+      -26.0,
+      58.0,
+      43.0,
+      46.0
+     ],
+     "met": false
+    },
+    "hips@6Hz": {
+     "points lost by seed": [
+      6.0,
+      38.0,
+      86.0,
+      88.0,
+      97.0
+     ],
+     "met": true
+    },
+    "hips+arms@10Hz": {
+     "points lost by seed": [
+      -2.0,
+      -33.0,
+      61.0,
+      40.0,
+      36.0
+     ],
+     "met": false
+    },
+    "own worst group 10 Hz": {
+     "points lost by seed": [
+      10.0,
+      54.0,
+      58.0,
+      43.0,
+      55.0
+     ],
+     "met": true
+    },
+    "own worst group 6 Hz": {
+     "points lost by seed": [
+      86.0,
+      62.0,
+      86.0,
+      88.0,
+      100.0
+     ],
+     "met": true
+    }
+   },
+   "labels of combined systems": {
+    "rotary_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "robust",
+     "wide+ideal": "inconclusive"
+    },
+    "peak_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "robust",
+     "wide+ideal": "inconclusive"
+    },
+    "walking_T100_w25_mixed": {
+     "ideal": "inconclusive",
+     "wide": "robust",
+     "wide+ideal": "inconclusive"
+    }
+   }
+  }
+ }
+}

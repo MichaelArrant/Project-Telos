@@ -277,3 +277,36 @@ check(7, ["Why can a Shapley share be negative, and what did the hips' −44 poi
       ["A share is the average change from adding that group. Here, slowing the hips on top of other slow joints restored success: "
        "abdomen alone gives 6%, abdomen and hips together 86%.",
        "No. It shows that <i>slow</i> arms are good enough. The arms still move and still have full torque."])
+
+# =================================================================== 8
+R5B = ("5B results", "results/phase5/5b/summary.csv")
+slide(8, "Three knees, three torques, six speeds", [
+    ("ol", ["Top row, ideal-motor training: at full torque every knee works. At half torque green (walking-matched) leads and red (peak-matched) trails.",
+            "Middle row, 3–200 Hz: red is lowest almost everywhere.",
+            "Bottom row, 25% ideal: speed limits hurt a lot, whichever knee."]),
+], fig="repo:docs/phase5/figures/p5b_knees.png", layout="top", fig_h=335, src=[R5B])
+
+slide(8, "Not “rotary or linear”, but “matched where?”", [
+    ("table", [["Average walking success", "Rotary", "Linear, peak-matched", "Linear, walking-matched"],
+               ["ideal-motor training, 100% torque", "96%", "93%", "96%"], ["ideal-motor training, 50% torque", "83%", "64%", "91%"],
+               ["3–200 Hz training, 100% torque", "84%", "74%", "81%"], ["3–200 Hz training, 50% torque", "65%", "27%", "68%"]], [0.4, 0.15, 0.22, 0.23]),
+    ("real", "These policies walk with nearly straight knees: median angle below 2° for most. There the peak-matched knee has 55% of the "
+             "rotary torque and the walking-matched knee has all of it."),
+    ("key", "The same kind of linear actuator is the best or the worst knee, depending on gearing. Neither type is better in itself."),
+    ("why", "Averages are over the six speed limits, and judged training seeds only."),
+], wide=True, src=[R5B])
+
+slide(8, "A result that was too bad to be true", [
+    ("got", "With 20 kg of added actuator inertia, both linear knees failed 100% of the time, for all 15 policies. The rotary knee walked."),
+    ("why", "Suspicious: near a straight leg the linear knees add <i>less</i> inertia than the rotary one."),
+    "The motion was right. The <b>observation</b> was wrong: MuJoCo reported the actuator's inertia force as an outside push, and the policy "
+    "read it as ground contact, hundreds of newtons with both feet in the air.",
+    ("confirmed", "Same physics, contact forces corrected: the policy walks the full 1,000 steps again, instead of 61 to 127."),
+    ("key", "The check V8 tested the motion, not what the policy sees. A new check, V11, does. The four conditions were repeated and the "
+            "faulty files kept, marked invalid."),
+], wide=True, src=[PROTO, LOG])
+
+check(8, ["Peak-matched and walking-matched have equal power. Why does one do so much better at half torque?",
+          "What made the 0% results suspicious before any debugging?"],
+      ["Walking happens on nearly straight legs, where the peak-matched knee has only 55% of the torque. Walking-matched trades speed for force there.",
+       "All 15 policies failed, though the change was smaller than one they had survived. Results that are too clean often come from the setup."])
