@@ -1653,3 +1653,5 @@ Rehearsed end to end on three old start states first, then run once. `results/ph
 - **H3 inconclusive:** at full torque and 25 rad/s the peak-matched knee costs ideal-motor policies 0, 11, 3 and -1 points, the walking-matched 1, -1, 2 and 1.
 - **H4 inconclusive:** 3-200 Hz against ideal-motor training in the three combined systems: +24, +15, +25 points on average, with one or two of four pairs negative in each. At the 0.75 m/s bar it is supported (two of three systems), so it depends on the speed bar.
 - **Retraining trigger met** in three cells (hips at 6 Hz, own worst group at 10 and at 6 Hz), in no combined system. Nothing starts: Michael was asked on 2026-12-28.
+
+**Outputs (2026-12-28):** `docs/phase5/report/` (Phase 5 report, technical report over all phases), `docs/phase5/study_guide/`, `docs/phase5/videos/` (three example clips with start state 3000 fixed before rendering, one narrated summary with a synthetic voice and captions). No retraining.

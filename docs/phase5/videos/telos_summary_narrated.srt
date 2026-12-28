@@ -1,0 +1,143 @@
+1
+00:00:00,000 --> 00:00:02,100
+Project Telos asks a simple question.
+
+2
+00:00:02,100 --> 00:00:05,731
+Robots learn to walk in simulation, usually with perfect motors.
+
+3
+00:00:05,731 --> 00:00:10,498
+What happens when the motors respond slowly, and does training with that limit help?
+
+4
+00:00:11,398 --> 00:00:12,411
+First, a baseline.
+
+5
+00:00:12,411 --> 00:00:18,655
+Our own reinforcement learning code trains a simulated humanoid to walk in about one hour on one graphics card.
+
+6
+00:00:18,655 --> 00:00:23,043
+The three final policies stay upright in ninety nine percent of test episodes.
+
+7
+00:00:23,943 --> 00:00:25,441
+Then we slowed the motors.
+
+8
+00:00:25,441 --> 00:00:29,414
+Bandwidth, in hertz, says how quickly a motor can follow its command.
+
+9
+00:00:29,414 --> 00:00:32,351
+Down to twenty hertz these policies mostly stay up.
+
+10
+00:00:32,351 --> 00:00:33,733
+By six hertz, they fall.
+
+11
+00:00:34,633 --> 00:00:36,997
+Next, we trained with random motor speeds.
+
+12
+00:00:36,997 --> 00:00:39,810
+This is one example with every motor at six hertz.
+
+13
+00:00:39,810 --> 00:00:42,230
+The policy trained with ideal motors falls.
+
+14
+00:00:42,230 --> 00:00:45,155
+The one trained with random bandwidth keeps walking.
+
+15
+00:00:45,155 --> 00:00:49,432
+Across five training runs the advantage held every time for staying upright.
+
+16
+00:00:50,332 --> 00:00:55,489
+Phase four tested faults that no policy had trained on: a pure delay, and one slow joint group.
+
+17
+00:00:55,489 --> 00:00:57,390
+On average, random training helped.
+
+18
+00:00:57,390 --> 00:01:03,525
+But one of four training pairs went the other way each time, so by our preset rule both results are inconclusive.
+
+19
+00:01:04,425 --> 00:01:07,056
+Phase five asked which joints need fast motors.
+
+20
+00:01:07,056 --> 00:01:10,920
+For policies trained with ideal motors the answer is clear: the hips.
+
+21
+00:01:10,920 --> 00:01:15,399
+In this example, slow hips cause a fall, while slowing everything else does not.
+
+22
+00:01:16,299 --> 00:01:17,502
+Here is the surprise.
+
+23
+00:01:17,502 --> 00:01:19,908
+This policy trained with random bandwidth.
+
+24
+00:01:19,908 --> 00:01:21,913
+With only its knees slow, it falls.
+
+25
+00:01:21,913 --> 00:01:23,746
+With every joint slow, it walks.
+
+26
+00:01:23,746 --> 00:01:26,610
+At six hertz four of five training runs show this.
+
+27
+00:01:26,610 --> 00:01:29,474
+At ten hertz only three do, one short of our rule.
+
+28
+00:01:30,374 --> 00:01:33,004
+We also compared a rotary knee with linear ones.
+
+29
+00:01:33,004 --> 00:01:34,812
+Neither type is better in itself.
+
+30
+00:01:34,812 --> 00:01:38,757
+At half torque, a linear knee geared for nearly straight legs does well.
+
+31
+00:01:38,757 --> 00:01:42,373
+The same kind of actuator, geared for its best angle, often fails.
+
+32
+00:01:43,273 --> 00:01:51,873
+One final test, on start states used only once, gave one supported hypothesis, about the hips, which came from the main sweep, and three inconclusive ones.
+
+33
+00:01:51,873 --> 00:01:55,423
+The spread between training runs is as important as any average.
+
+34
+00:01:56,323 --> 00:02:01,863
+So, training under a motor limit helps with that limit, and carries over only partly to other faults.
+
+35
+00:02:01,863 --> 00:02:04,550
+This is simulation, one robot, and one algorithm.
+
+36
+00:02:04,550 --> 00:02:07,731
+All the data, including what failed, is in the repository.
