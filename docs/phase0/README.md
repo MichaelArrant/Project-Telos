@@ -1,6 +1,6 @@
 # Phase 0 - Mathematical foundations
 
-[Project home](../../README.md) | [Documentation](../README.md) | [Next: Phase 1](../phase1/README.md)
+[Project home](../../README.md) | [Research phases](../RESEARCH_PHASES.md) | [Documentation](../README.md) | [Next: Phase 1](../phase1/README.md)
 
 **Status: study in progress.** This is the continuing learning track, not a completed experiment.
 

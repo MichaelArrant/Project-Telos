@@ -1,6 +1,6 @@
 # Phase 1 - Nominal locomotion
 
-[Project home](../../README.md) | [Previous: Phase 0](../phase0/README.md) | [Next: Phase 2](../phase2/README.md)
+[Project home](../../README.md) | [Research phases](../RESEARCH_PHASES.md) | [Previous: Phase 0](../phase0/README.md) | [Next: Phase 2](../phase2/README.md)
 
 **Status: complete.**
 
@@ -23,7 +23,8 @@ At each decision, the SAC policy receives a 348-value observation vector and out
 ## Method and results
 
 - Custom JAX SAC, checked against numerical examples and SB3 updates.
-- One shared policy trains on 256 parallel GPU MuJoCo MJX environments; the reference uses SB3 on CPU.
+- One shared policy trains on 256 parallel GPU MuJoCo MJX environments; the reference uses SB3 on CPU. JAX supports numerical calculations, automatic differentiation and GPU acceleration. MJX is MuJoCo's GPU-capable physics engine.
+- We compared 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower; after improving SAC stability, 256 was retained for the final training configuration.
 - A 3M-step run takes approximately 1 hour versus 13.4 hours for the CPU reference on the project hardware. This is a measured pipeline comparison, not a controlled algorithm-only speedup.
 - Nominal survival is strong, but two of three final policies satisfy the 1 m/s speed criterion. Training instability, action saturation and gait quality remain limitations.
 

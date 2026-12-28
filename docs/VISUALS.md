@@ -1,6 +1,6 @@
 # Telos visual gallery
 
-[Project home](../README.md) | [Documentation center](README.md) | [Reproducibility](REPRODUCIBILITY.md)
+[Project home](../README.md) | [Research phases](RESEARCH_PHASES.md) | [Documentation center](README.md) | [Reproducibility](REPRODUCIBILITY.md)
 
 A curated tour of the actual simulation and measurement outputs. Conceptual diagrams are explicitly labeled. Click the MP4 links to open or download the full recordings; the silent GIF plays inline.
 

@@ -1,6 +1,6 @@
 # Telos documentation center
 
-[Project home](../README.md) | [Visual gallery](VISUALS.md) | [Reproducibility](REPRODUCIBILITY.md)
+[Project home](../README.md) | [Research phases](RESEARCH_PHASES.md) | [Visual gallery](VISUALS.md) | [Reproducibility](REPRODUCIBILITY.md)
 
 ## Start here
 

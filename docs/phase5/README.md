@@ -1,10 +1,12 @@
 # Phase 5 - Mixed actuator dynamics and mechanical constraints
 
-[Project home](../../README.md) | [Previous: Phase 4](../phase4/README.md) | [Documentation](../README.md)
+[Project home](../../README.md) | [Research phases](../RESEARCH_PHASES.md) | [Previous: Phase 4](../phase4/README.md) | [Documentation](../README.md)
 
 **Status: complete (5A–5C evaluation). No new policy training.**
 
 **Question:** Do SAC policies trained under simplified actuator dynamics remain robust when joints have different bandwidths and the knees have hardware-inspired force, speed and lever-arm limitations?
+
+The separate mechanical investigation was inspired in part by [Tesla's 2022 Optimus hardware presentation](https://www.youtube.com/watch?v=ODSJsviD_SU&t=2062s), including rotary and linear actuators and the knee linkage that changes how actuator force translates to joint torque. Telos uses simplified hardware-inspired models rather than replicating Optimus.
 
 ## Results
 

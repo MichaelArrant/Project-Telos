@@ -1,6 +1,6 @@
 # Phase 4 - Held-out validation
 
-[Project home](../../README.md) | [Previous: Phase 3](../phase3/README.md) | [Next: Phase 5](../phase5/README.md)
+[Project home](../../README.md) | [Research phases](../RESEARCH_PHASES.md) | [Previous: Phase 3](../phase3/README.md) | [Next: Phase 5](../phase5/README.md)
 
 **Status: complete (Dec 27, 2026).**
 
@@ -16,10 +16,10 @@
 
 15 frozen policies (five training seeds each of three training conditions, matched training steps), evaluated on ideal actuation, pure delay and one slow joint group at a time. The primary metric is survival for 15 s and mean forward speed of at least 1 m/s.
 
-- Delay: +39 percentage points on average across four judged seed pairs, with gains in three pairs and a loss in one; the verdict is inconclusive.
-- One slow joint group: +18 points on average, below the prespecified 20-point mean requirement; inconclusive.
+- Pure command delay (a command arrives late rather than gradually taking effect): +39 percentage points on average across four judged seed pairs, with gains in three pairs and a loss in one; the verdict is inconclusive. The fifth pair was not judged because its ideal-trained policy already failed the walking-speed requirement under ideal actuation.
+- One slow joint group at 6 Hz (hips, knees, abdomen or arms, with all other joints ideal): +18 points on average, below the prespecified 20-point mean requirement; inconclusive.
 - The worst joint group varies by randomized policy. This motivates Phase 5 but does not establish the mechanism.
-- Nominal-performance and training-seed variation remain important.
+- Nominal-performance and training-seed variation remain important; see the [normal-walking trade-off and seed results](../phase3/README.md#nominal-performance-trade-off).
 
 ## Explore the evidence
 
