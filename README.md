@@ -80,6 +80,8 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 
 *Actual MuJoCo output, not concept art. Both robots start under the same conditions and face the same motor limitation. The difference is how they were trained. The left recording freezes when the simulator detects a fall. This is one representative example, not a guarantee of success. Read more in the [Phase 3 follow-up](docs/phase3/FOLLOWUP_2026-12-24.md) or explore the [visual gallery](docs/VISUALS.md#robustness-at-6-hz---representative-comparison).*
 
+**Across repeated evaluations at 6 Hz:** randomized training achieved 68.6% walking success versus 0% for ideal-actuator training (five independently trained policies per method, 100 evaluation starts per policy). [Full Phase 3 results and plot](docs/phase3/README.md#method-and-results).
+
 **Why does the right robot still look awkward?** Although it walks without falling, its posture is hunched and its arms move unnaturally. The training reward encourages forward speed and staying upright, with penalties for control effort and contact forces; it does not explicitly require human-like posture or smooth movement. The learned gait (walking pattern) meets our walking criteria, but it is not a realistic human gait. We have not established the exact cause of this particular posture.
 
 ## Key research findings
@@ -133,10 +135,6 @@ After training, we tested both groups at 4, 5, 6 and 8 Hz, with 100 attempts per
 *Each row represents two independently trained policies. The percentages show how many of each policy's 400 walking attempts succeeded.*
 
 **Why did randomized Run 3 score 0%?** The robot often stayed upright, but averaged only about 0.65 m/s under these motor limitations, below our 1 m/s requirement. We have not established why that training run learned a slower walking pattern.
-
-![Walking success by test bandwidth for policies trained with ideal and randomized actuators](docs/assets/readme/phase3_walking_success.png)
-
-*Each pair of bars compares the two training methods at the same test bandwidth, averaged over all five policies per method. At 6 Hz (the same condition as the video), randomized training achieved 68.6% walking success versus 0% for ideal training.*
 
 The results are encouraging, but not conclusive: five independent training runs per method are a small sample, and the statistical test of the survival threshold did not reach the conventional 5% significance level.
 

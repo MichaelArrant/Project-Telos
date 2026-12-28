@@ -21,6 +21,10 @@ SAC training uses the same task and prescribed training budget while varying act
 - The two-sided sign-flip p-value for the five matched survival-cutoff pairs is 0.0625; no significance at 0.05 is claimed.
 - A fixed-6 Hz experiment passed the 80% survival threshold on one seed and failed on another. Motor-sensor substitution was not consistently supported across seeds.
 
+![Walking success by test bandwidth for policies trained with ideal and randomized actuators](../assets/readme/phase3_walking_success.png)
+
+*Each pair compares the five independently trained policies per method at the same test bandwidth, with 100 evaluation starts per policy. Walking success requires remaining upright for 15 seconds and averaging at least 1 m/s forward speed. At 6 Hz, randomized training achieved 68.6% versus 0% for ideal-actuator training.*
+
 ## Explore the evidence
 
 | Resource | Link |
