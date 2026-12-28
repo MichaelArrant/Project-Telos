@@ -157,6 +157,7 @@ def study_5b(st):
         geo, _, rest = c.partition("_")
         if geo == "rotary" or c == "ideal":
             continue
+        rest = rest.removesuffix("_v2")                      # corrected added-inertia cells (protocol Amendment 4)
         twin = f"rotary_{rest}" if f"rotary_{rest}" in st.raw else "rotary_T100_winf"
         res[f"{c} minus {twin}"] = {f: {"by_seed": (st.success(c, f) - st.success(twin, f)).tolist(), "mean_evaluable": float(ev(st.success(c, f) - st.success(twin, f), f).mean())} for f in FAM}
     return res

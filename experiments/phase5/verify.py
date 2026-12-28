@@ -152,6 +152,26 @@ def v8():
     report("V8", err < 1e-9, max_error_kg_m2=err, checks=n)
 
 
+def v11():
+    """Added after 5B (Amendment 4): the policy must see contact forces only, not the added tendon's inertia force."""
+    import policies
+    out = {}
+    for name, cond in (("stock", M.Condition()), ("peak, 20 kg", M.Condition(knee="peak", reflected_mass=20.0))):
+        env, act = M.make_env(cond); u = env.unwrapped
+        obs, _ = M.reset(env, act, 1000)
+        err = no_contact = 0.0
+        for _ in range(300):
+            obs, _, term, trunc, _ = env.step(policies.load("ideal_s0")(obs)[0].astype(np.float32))
+            if name == "stock":
+                err = max(err, np.abs(M.contact_wrench(u.model, u.data) - u.data.cfrc_ext)[1:].max())
+            elif u.data.ncon == 0:
+                no_contact = max(no_contact, np.abs(obs[270:348]).max())
+            if term or trunc:
+                obs, _ = M.reset(env, act, 1001)
+        out[name] = err if name == "stock" else no_contact
+    report("V11", out["stock"] < 1e-6 and out["peak, 20 kg"] == 0, max_difference_to_mujoco_stock=out["stock"], largest_reported_force_without_contact=out["peak, 20 kg"])
+
+
 # ---------- V5, V6: the limit itself ----------
 def driving_braking(knee, tau_cmd, q, qd):
     """Second version, written from the physical statement instead of signed bounds."""
@@ -283,7 +303,7 @@ def v9():
 
 if __name__ == "__main__":
     t0 = time.time()
-    checks = dict(V1=v1, V2=v2, V3=v3, V4=v4, V5=v5, V6=v6, V7=v7_v10, V8=v8, V9=v9)
+    checks = dict(V1=v1, V2=v2, V3=v3, V4=v4, V5=v5, V6=v6, V7=v7_v10, V8=v8, V9=v9, V11=v11)
     for name in (sys.argv[1:] or checks):
         checks[name]()
     if len(sys.argv) == 1:

@@ -28,7 +28,7 @@ def study_5a():
 def study_5b():
     out = [knee(g, s, o) for g in GEOMETRIES for s in (1.0, 0.75, 0.5) for o in SPEEDS]
     out += [knee(g, 1.0, o, dict.fromkeys(GROUPS, fc), f"_all{fc:g}Hz") for g in GEOMETRIES for o in (INF, 25.0, 15.0) for fc in (20.0, 10.0)]
-    out += [knee(g, 1.0, INF, tag=f"_{m:g}kg", reflected_mass=m) for g in GEOMETRIES for m in (20.0, 40.0)]
+    out += [knee(g, 1.0, INF, tag=f"_{m:g}kg" + ("" if g == "rotary" else "_v2"), reflected_mass=m) for g in GEOMETRIES for m in (20.0, 40.0)]
     out += [knee(g, 1.0, INF, tag="_uncompensated", compensated=False) for g in ("peak", "walking")]
     return out
 

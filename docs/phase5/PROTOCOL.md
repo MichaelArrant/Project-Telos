@@ -294,3 +294,13 @@ No hypothesis, threshold, condition or start state above is changed.
 **Consequence.** A study is numerically consistent if all its conditions are consistent under rule 1 and nothing is material under rules 2-4. Both consistent: 5A and 5B run at 3 ms, with the numerical limitation stated in the report. Only 5B not: 5A runs, 5B is investigated separately. 5A not: nothing runs and Michael decides. *Unresolved* counts as not consistent. MuJoCo and the knee model are not changed to pass.
 
 Also reported: walking success at the 0.75 m/s bar, survival, speed and saturation at both steps. V9 itself stays failed.
+
+### Amendment 4 (2026-12-28, after the 5B sweep, before the repeat it describes)
+
+**Four 5B conditions are invalid and are repeated: the two linear knees with 20 and 40 kg of reflected mass.** All 15 policies fell within about 2 s in all of them, although the added inertia at the knee is smaller than in the rotary version, where they walk.
+
+- **Cause.** The linear drive's inertia is a MuJoCo tendon with armature. The motion is right (mass matrix error 3e-15, velocity term error 1e-10). But MuJoCo also reports the tendon's inertia force as an *external force* on thigh and shin (`cfrc_ext`), and Humanoid-v5 feeds that to the policy as contact force. The policies saw hundreds of newtons with no foot on the ground.
+- **Evidence.** Ideal-motor seed 0, start states 6000 to 6002: 126, 61 and 127 steps with the reported forces, 1000 each when it sees contact forces only, and 1000 each with the same inertia written without a tendon.
+- **Fix.** For these conditions `cfrc_ext` is rebuilt from the contacts. New check V11: on the stock humanoid the rebuilt values equal MuJoCo's exactly, and without contact the policy sees zero.
+- **What is repeated.** Only these four, same policies and start states, as `*_20kg_v2` and `*_40kg_v2`. The first files stay in place, marked invalid. No other condition uses a tendon, so nothing else changes, 5C included.
+- **Why the checks missed it.** V8 tested the inertia, not what the policy observes.

@@ -1,0 +1,2 @@
+V11  PASS  {"max_difference_to_mujoco_stock": 0.0, "largest_reported_force_without_contact": 0.0}
+all passed 0 s

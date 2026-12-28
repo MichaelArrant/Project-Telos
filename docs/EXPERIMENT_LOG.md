@@ -1632,3 +1632,13 @@ Unexpected: losses are slightly understated at 3 ms (1.5 points on average, 3.6 
 - **H1 supported:** the hips have the largest share of the loss at 10 Hz for all four judged ideal-motor policies (60 to 86 points), at both speed bars. By axis, hip flexion (hip_y) does most of it.
 - **Unexpected:** making more joints slow often helps the 3-200 Hz policies. At 6 Hz, hips alone leave 25% walking success, all joints 70%. H2 is judged on set F, not here.
 - Cells for the one-time test 5C, chosen by the preset rule and committed before set F is used: hips at 10 and 6 Hz, hips + arms at 10 Hz, and each 3-200 Hz seed's own worst group (knees, abdomen, hips, hips, knees at both bandwidths).
+
+## 2026-12-27 and 28 — E047: 5B knee sweep; four of 80 conditions invalid (sensor artifact)
+
+`results/phase5/5b/`, 60,000 episodes.
+
+- **Symptom:** both linear knees with 20 or 40 kg of reflected mass gave 0% for all 15 policies, falling in about 2 s. The rotary knee with the same mass walks.
+- **Ruled out:** wrong mass matrix or velocity term (exact), contact solver (Newton, 500 iterations and Euler fail the same way), size of the inertia (constant joint inertia of the same size walks).
+- **Cause:** MuJoCo adds the tendon's inertia force to `cfrc_ext`, which Humanoid-v5 passes to the policy as contact force.
+- **Fix:** contact forces rebuilt from the contacts for these conditions, new check V11, repeat of the four (protocol, Amendment 4). First files kept and marked invalid.
+- **Lesson:** a model check must also cover what the policy observes, not only the motion.

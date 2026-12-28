@@ -122,6 +122,22 @@ class Knee:
         return np.minimum(np.maximum(t, lo), hi), t, lo, hi, J, floored
 
 
+def contact_wrench(m, d):
+    """cfrc_ext from contacts alone, in MuJoCo's own convention (check V11)."""
+    ext, f = np.zeros((m.nbody, 6)), np.zeros(6)
+    for i in range(d.ncon):
+        con = d.contact[i]
+        mujoco.mj_contactForce(m, d, i, f)
+        R = con.frame.reshape(3, 3)
+        F, T = R.T @ f[:3], R.T @ f[3:]
+        for geom, sign in ((con.geom1, -1), (con.geom2, 1)):
+            b = m.geom_bodyid[geom]
+            if b:
+                ext[b, :3] += sign * (T + np.cross(con.pos - d.subtree_com[m.body_rootid[b]], F))
+                ext[b, 3:] += sign * F
+    return ext
+
+
 class MixedActuators:
     """Installs a Condition in one Gymnasium Humanoid-v5 env by replacing its motor step (as in Phase 2)."""
 
@@ -139,6 +155,8 @@ class MixedActuators:
         assert np.all(m.actuator_gear[KNEES, 0] == KNEE_GEAR)
         if self.knee is not None and not cond.compensated:
             m.actuator_ctrlrange[KNEES] = [-2.0, 2.0]        # this diagnostic may exceed 80 Nm (protocol 3.6)
+        # MuJoCo reports a tendon's inertia force as an external force on thigh and shin; the policy would see it as contact
+        self.tendon_inertia = bool(np.any(m.tendon_armature > 0))
         self.reset_state()
         self.u._step_mujoco_simulation = self._step
 
@@ -178,6 +196,8 @@ class MixedActuators:
                 self.trace["force"].append(d.actuator_force.copy())
         d.ctrl[:] = c                                        # the reward uses the commanded action (Phase 2 rule)
         mujoco.mj_rnePostConstraint(m, d)
+        if self.tendon_inertia:
+            d.cfrc_ext[:] = contact_wrench(m, d)
 
 
 def humanoid_xml():
