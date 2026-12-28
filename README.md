@@ -10,7 +10,7 @@
 
 ## Research question
 
-How does a humanoid robot's ability to walk change when its actuators take longer to deliver the torque requested by its controller? Can we train the robot to tolerate this response lag without compromising its walking ability under normal conditions?
+How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
 Telos uses a simulated Gymnasium Humanoid-v5 robot, the MuJoCo physics engine, and a custom implementation of Soft Actor-Critic (SAC) in JAX. A learned neural-network controller receives [348 observations](docs/phase1/README.md#observation-and-action-space) and sends 17 actuator commands. Training uses parallel GPU simulation with MJX.
 
@@ -22,7 +22,22 @@ The research progresses from nominal walking to limited actuator bandwidth, robu
 
 Can a robot trained with varying actuator response speeds handle slow actuators better than one trained with ideal actuators?
 
-An ideal actuator delivers requested torque immediately in the model; a non-ideal actuator responds gradually. At 6 Hz, a first-order actuator delivers about 63% of a sudden torque change in 26.5 milliseconds. [See the model and derivation](docs/phase2/README.md#what-6-hz-means). Both robots below are tested at the same 6 Hz bandwidth, with no further learning.
+**What is actuator response lag?** The controller (the learned policy) requests a certain torque, or turning force, from an actuator at a robot's joint. In the ideal simulation, the actuator delivers that torque immediately, within its permitted range. A non-ideal actuator takes time to respond to a change in the command.
+
+![One torque command, two actuator responses: ideal torque jumps to 10 N·m and a 6 Hz actuator gradually approaches it](docs/assets/readme/actuator_step_response.png)
+
+*Mathematical illustration of a torque step response, not measured hardware data. Both actuators receive the same command at time zero. [Animated step response](docs/assets/readme/actuator_step_response.gif).*
+
+**What does 6 Hz mean?** Actuator bandwidth measures how quickly the actuator can follow changing torque commands. Higher bandwidth means faster response; lower bandwidth means more lag. It does not mean the motor rotates six times per second.
+
+Suppose the controller suddenly requests 10 newton-metres (N·m) of torque:
+
+- **Ideal actuator:** delivers 10 N·m immediately.
+- **6 Hz actuator:** delivers about 6.3 N·m after 26.5 milliseconds, then continues approaching 10 N·m.
+
+For our first-order lag model, the time constant is $\tau=1/(2\pi f_c)$. With a bandwidth of $f_c=6\,\mathrm{Hz}$, $\tau\approx26.5\,\mathrm{ms}$. At one time constant, about 63.2% of the requested torque change has been delivered. [See the full derivation in Phase 2](docs/phase2/README.md#what-6-hz-means).
+
+**Why does that matter for walking?** A learned policy may request a torque correction to keep the robot balanced, but the motor cannot deliver it immediately. Our hypothesis is that experiencing varied actuator response speeds during training can make the policy more robust to this lag. Both robots below have finished training and are tested with the same 6 Hz actuator bandwidth.
 
 [![Two SAC-trained humanoids tested at 6 Hz: the ideal-actuator-trained robot falls and the randomized-actuator-trained robot keeps walking](docs/assets/readme/locomotion_6hz.gif)](docs/assets/readme/locomotion_6hz_comparison.mp4)
 
@@ -60,5 +75,3 @@ An ideal actuator delivers requested torque immediately in the model; a non-idea
 
 - [Documentation center](docs/README.md) — technical reports, study guides, experimental records and the research roadmap.
 - [Reproducibility guide](docs/REPRODUCIBILITY.md) — setup, frozen configurations, checkpoints, evaluation data and code.
-
-**Project roles:** Michael Arrant directs the research, determines scope and approves decisions. Claude assisted with implementation and experiment execution under Michael's direction; ChatGPT assisted with mathematical study, methodological review and repository presentation. The reports and logs document the work and its limitations.

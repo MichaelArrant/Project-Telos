@@ -8,9 +8,9 @@
 
 The mathematics behind Soft Actor-Critic (SAC), the algorithm used in Telos, and the control-system concepts needed to understand actuator constraints.
 
-![Conceptual reinforcement learning feedback loop, from the Phase 1 study guide](../phase1/study_guide/figures/d_loop.png)
+![SAC's maximum-entropy policy objective and a four-action worked example showing critic values and action probabilities at two entropy temperatures](sac_math_foundations.png)
 
-*Educational diagram, not a measured result.*
+*Illustrative mathematical example from the study topic of hard versus soft maximization. At a fixed state, the critic gives the action values and the entropy term encourages a less concentrated policy. Raising the temperature changes the optimal probabilities. Telos uses continuous actions and a squashed-Gaussian policy, not a four-action softmax. [Reproduce the illustration](build_sac_math_figure.py).*
 
 | Section | Scope | Progress |
 |---|---|---|
