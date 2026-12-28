@@ -12,7 +12,7 @@
 
 How does a humanoid robot's ability to walk change when its motors take longer to deliver the turning force requested by its controller? This is called **actuator response lag**. Can we train the robot to handle that lag without compromising its ability to walk under normal conditions?
 
-Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), JAX lets us simulate many humanoids in parallel, all sharing one learned controller. In Phase 1 we compared training with 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower. After improving SAC's stability, we retained 256 for the final training configuration. [Phase 1 report](docs/phase1/report/Phase1_Report.pdf).
+Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), JAX lets us simulate many humanoids in parallel, all sharing one learned controller. In Phase 1 we compared training with 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower. After improving SAC's stability, we retained 256 for the final training configuration.
 
 **What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. It receives 348 numerical observations of the robot's physical state, including joint angles, how quickly its joints are rotating, and how its body is moving. It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
 
@@ -80,14 +80,12 @@ Bandwidth is measured in hertz because it describes how well the actuator follow
 
 ## Key research findings
 
-Phase 1 trains a robot to walk with ideal actuators. The next two phases ask different questions:
+- **[Phase 1 — Establish a baseline](docs/phase1/README.md):** train the robot to walk with ideal actuators.
+- **[Phase 2 — Understand the problem](docs/phase2/README.md):** take robots that learned to walk with ideal actuators in Phase 1, slow their motors during testing, and see how often they fall. No further training takes place.
+- **[Phase 3 — Test a solution](docs/phase3/README.md):** train one group of robots with varying motor lag and another with ideal actuators. Then test both groups with the same slow motors to see which training method works better.
+- **[Phase 4 — Evaluate other motor problems](docs/phase4/README.md):** test what happens when commands arrive late or only certain joints respond slowly.
 
-- **Phase 2 — Understand the problem:** take robots that learned to walk with ideal actuators in Phase 1, slow their motors during testing, and see how often they fall. No further training takes place.
-- **Phase 3 — Test a solution:** train one group of robots with varying motor lag and another with ideal actuators. Then test both groups with the same slow motors to see which training method works better.
-
-Phase 4 tests other actuator problems, such as commands arriving late or only certain joints responding slowly.
-
-### 1. Will slower actuators cause an ideal-trained robot to fall? (Phase 2)
+### Phase 2 — Will slower actuators cause an ideal-trained robot to fall?
 
 **What we tested:** We selected six previously trained controllers (policies) from Phase 1. Think of a policy as the robot's learned instructions for walking. It looks at the robot's current position and motion, then tells its motors how much torque to apply. During training, many simulated robots practice at once using the same policy. Each robot makes decisions based on its own situation. Each independent training run learns its own policy.
 
@@ -104,7 +102,7 @@ We also slowed only the **six hip actuators out of the robot's 17**, keeping the
 
 [Phase 2 report](docs/phase2/report/Phase2_Report.pdf) | [Failure-threshold data](docs/phase2/raw_data/thresholds.csv)
 
-### 2. Can training with varying motor lag improve the robot's walking? (Phase 3)
+### Phase 3 — Can training with varying motor lag improve the robot's walking?
 
 In Phase 2, the robots first experienced motor lag after they had finished training. In Phase 3, we let one group experience motor lag while learning to walk. The other group trains with ideal actuators for comparison.
 
@@ -140,7 +138,7 @@ The results are encouraging, but not conclusive: five independent training runs 
 
 [Phase 3 report](docs/phase3/report/Phase3_Report.pdf) | [Five-run follow-up and full technical plot](docs/phase3/FOLLOWUP_2026-12-24.md#e3-two-more-training-seeds)
 
-### 3. Learning to handle slow motors does not guarantee protection against other motor problems (Phase 4)
+### Phase 4 — Does the benefit extend to other motor problems?
 
 **What we tested:** We took the trained controllers and introduced two conditions they had not specifically practiced during training:
 
@@ -153,7 +151,7 @@ This means the improvement we observed in Phase 3 under the modeled slow-motor c
 
 [Phase 4 report](docs/phase4/report/Phase4_Report.pdf) | [Pre-established test criteria](docs/phase4/HELD_OUT_PROTOCOL.md)
 
-### 4. Better tolerance of slow motors can come at the cost of normal walking
+### Walking performance trade-off — Better tolerance of slow motors can come at a cost
 
 Our goal was not simply to keep the robot upright, but to preserve its ability to walk when all actuators work normally. Under ideal actuation, our target was at least 95% survival and an average walking speed of at least 1 m/s.
 
@@ -164,6 +162,8 @@ This is an important limitation: training with slow actuators improved performan
 [Performance analysis and limitations](docs/phase3/FOLLOWUP_2026-12-24.md#e1-survival-overstates-walking-for-several-policies) | [Phase 4 report](docs/phase4/report/Phase4_Report.md).
 
 ## Research phases
+
+The findings above summarize the main experiments and results. Select a phase below to explore the work in more detail, including the experimental methods, actual results, graphs, simulation videos, technical reports, raw data and study guides where available.
 
 <table>
 <tr>
@@ -178,23 +178,13 @@ This is an important limitation: training with slow actuators improved performan
 </tr>
 </table>
 
-*Click any card for the objective, evidence, methods, limitations and resources. The Phase 0 and Phase 5 diagrams illustrate models; the Phase 1-4 images show simulation output or experimental data. Phase 5 has no completed sweep results yet.*
+*The Phase 0 and Phase 5 images are educational or conceptual diagrams; the Phase 1–4 images show simulation output or experimental data. Phase 5 has no completed sweep results yet.*
 
 ## Core learning and simulation pipeline
 
-```mermaid
-flowchart LR
-    S["Humanoid state<br/>348 observations"] --> A["SAC actor<br/>17 normalized actions"]
-    A --> M["Action scaling<br/>actuator dynamics"]
-    M --> P["MuJoCo / MJX<br/>physics simulation"]
-    P --> S
-    P --> R["Reward and transition"]
-    R --> B["Replay buffer"]
-    B --> C["Twin critics and<br/>SAC updates"]
-    C --> A
-```
+![Telos learning pipeline: shared policy receives 348 observations, sends 17 motor commands through the actuator model to 256 parallel MJX simulations, and learns from experiences stored in the replay buffer](docs/assets/readme/core_learning_pipeline.png)
 
-*Conceptual interface diagram: during training, one policy is shared by 256 parallel MJX environments; SAC learns from the collected transitions. Frozen-policy evaluation uses CPU MuJoCo. See [Phase 1](docs/phase1/README.md) and [Phase 2](docs/phase2/README.md) for the implementation and mathematical model.*
+*The top loop shows how the policy controls the robots. The bottom loop shows how it learns from their experiences during training. The network and torque curves are schematic; the robot images are actual MuJoCo renders. During testing, we use the finished policy without further learning. See [Phase 1](docs/phase1/README.md) for SAC training and [Phase 2](docs/phase2/README.md) for the actuator model.*
 
 ## Limitations
 
