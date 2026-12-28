@@ -6,7 +6,7 @@
 
 **Michael Arrant | Independent deep reinforcement learning and robotics research**
 
-[Explore the phases](#research-phases) | [Visual gallery](docs/VISUALS.md) | [Reports and study guides](docs/README.md) | [Reproduce the results](docs/REPRODUCIBILITY.md)
+[Explore the phases](#research-phases) | [Visual gallery](docs/VISUALS.md) | [Reports and study guides](docs/README.md)
 
 ## Research question
 
