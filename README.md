@@ -169,18 +169,18 @@ The findings above summarize the main experiments and results. Select a phase be
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center"><a href="docs/phase0/README.md"><img src="docs/assets/readme/phase0.jpg" alt="Educational diagram of the reinforcement learning loop" width="100%"><br><b>Phase 0 - Mathematical foundations</b></a><br>Study in progress<br><sub>SAC theory and worked examples</sub></td>
-<td width="33%" valign="top" align="center"><a href="docs/phase1/README.md"><img src="docs/assets/readme/phase1.jpg" alt="Four simulated walking policies" width="100%"><br><b>Phase 1 - Nominal locomotion</b></a><br>Complete<br><sub>Custom SAC baseline and training diagnostics</sub></td>
-<td width="33%" valign="top" align="center"><a href="docs/phase2/README.md"><img src="docs/assets/readme/phase2.jpg" alt="Sequence of a simulated humanoid falling at restricted bandwidth" width="100%"><br><b>Phase 2 - Actuator dynamics</b></a><br>Complete<br><sub>Verified lag model and failure analysis</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase0/README.md"><img src="docs/assets/readme/phase0_concept.jpg" alt="Concept illustration of the SAC entropy-regularized value term and a probability distribution" width="100%"><br><b>Phase 0 - Mathematical foundations</b></a><br>Study in progress<br><sub>SAC theory and worked examples</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase1/README.md"><img src="docs/assets/readme/phase1_concept.jpg" alt="Concept illustration of a wireframe humanoid walking gait cycle" width="100%"><br><b>Phase 1 - Nominal locomotion</b></a><br>Complete<br><sub>Custom SAC baseline and training diagnostics</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase2/README.md"><img src="docs/assets/readme/phase2_concept.jpg" alt="Concept illustration of a rotary motor and first-order torque response lag" width="100%"><br><b>Phase 2 - Actuator dynamics</b></a><br>Complete<br><sub>Verified lag model and failure analysis</sub></td>
 </tr>
 <tr>
-<td width="33%" valign="top" align="center"><a href="docs/phase3/README.md"><img src="docs/assets/readme/phase3.jpg" alt="Measured bandwidth and locomotion performance curves" width="100%"><br><b>Phase 3 - Robust learning</b></a><br>Complete<br><sub>Bandwidth randomization and five-seed follow-up</sub></td>
-<td width="33%" valign="top" align="center"><a href="docs/phase4/README.md"><img src="docs/assets/readme/phase4.jpg" alt="Held-out delay and joint-group evaluation plots" width="100%"><br><b>Phase 4 - Held-out validation</b></a><br>Complete<br><sub>Transfer, matched budgets and performance trade-offs</sub></td>
-<td width="33%" valign="top" align="center"><a href="docs/phase5/README.md"><img src="docs/assets/readme/phase5.jpg" alt="Conceptual crank knee mechanism" width="100%"><br><b>Phase 5 - Mixed actuator dynamics</b></a><br>In progress<br><sub>Heterogeneous bandwidth and mechanical knee limits</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase3/README.md"><img src="docs/assets/readme/phase3_concept.jpg" alt="Concept illustration of different actuator response speeds used during randomized training from 3 to 200 Hz" width="100%"><br><b>Phase 3 - Robust learning</b></a><br>Complete<br><sub>Bandwidth randomization and five-seed follow-up</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase4/README.md"><img src="docs/assets/readme/phase4_concept.jpg" alt="Concept illustration of command delay and a slow joint in held-out tests" width="100%"><br><b>Phase 4 - Held-out validation</b></a><br>Complete<br><sub>Transfer, matched budgets and performance trade-offs</sub></td>
+<td width="33%" valign="top" align="center"><a href="docs/phase5/README.md"><img src="docs/assets/readme/phase5_concept.jpg" alt="Concept illustration of joint-specific actuator dynamics and a knee linkage" width="100%"><br><b>Phase 5 - Mixed actuator dynamics</b></a><br>In progress<br><sub>Heterogeneous bandwidth and mechanical knee limits</sub></td>
 </tr>
 </table>
 
-*The Phase 0 and Phase 5 images are educational or conceptual diagrams; the Phase 1–4 images show simulation output or experimental data. Phase 5 has no completed sweep results yet.*
+*All six phase thumbnails are AI-generated conceptual illustrations, not measured data, actual MuJoCo output or physical hardware. The linked phase pages contain the research evidence; Phase 5 has no completed sweep results yet.*
 
 ## Core learning and simulation pipeline
 
