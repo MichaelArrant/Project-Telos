@@ -14,11 +14,7 @@ How does a humanoid robot's ability to walk change when its motors take longer t
 
 Telos trains a simulated humanoid robot (Gymnasium Humanoid-v5) in the MuJoCo physics simulator using Soft Actor-Critic (SAC), a deep reinforcement learning algorithm. We implement SAC ourselves using **JAX**, a Python library for numerical calculations and automatic differentiation that supports GPU-accelerated training. Together with MJX (MuJoCo's GPU-capable physics engine), JAX lets us simulate many humanoids in parallel, all sharing one learned controller. In Phase 1 we compared training with 32 and 256 parallel humanoids. Using 32 improved training consistency but was slower. After improving SAC's stability, we retained 256 for the final training configuration.
 
-**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. At each step, the policy receives a list of 348 numbers describing the robot's current physical state (its observation vector). It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
-
-![The 348 observations in six groups, with their zero-based index ranges and examples](docs/assets/readme/observation_vector.png)
-
-*These numbers come from the simulator's physics, not from camera images, LiDAR, or 348 individual sensors. For example, index 0 tells the policy the torso height, while indices 253–269 describe the torque delivered by the joint actuators.*
+**What is the controller?** In this project, it is the robot's learned neural network, also called its *policy*. At each step, the policy receives a list of 348 numbers describing the robot's current physical state (its [observation vector](docs/phase1/README.md#observation-and-action-space)). It then decides what commands to send to its 17 actuators. It is software, not a physical motor driver or circuit board.
 
 We investigate actuator response lag, command delays, differences in response between joints and, in the final phase, mechanical knee constraints. The mechanical investigation is inspired in part by [Tesla's 2022 Optimus hardware presentation](https://www.youtube.com/watch?v=ODSJsviD_SU&t=2062s), which discussed rotary and linear actuators and a knee linkage that changes how actuator force translates into joint torque. Telos uses simplified, hardware-inspired models rather than attempting to replicate Optimus.
 
