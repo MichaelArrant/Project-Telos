@@ -1,12 +1,13 @@
 # Telos documentation center
 
-[Project home](../README.md) | [Research phases](RESEARCH_PHASES.md) | [Visual gallery](VISUALS.md) | [Reproducibility](REPRODUCIBILITY.md)
+[Project home](../README.md)
 
 ## Start here
 
-**[Project-wide technical report (PDF)](phase5/report/Telos_Technical_Report.pdf)**
+Select a phase name for its research overview, results and supporting evidence.
 
-Select a phase name to explore its methods, results and supporting evidence. Technical reports document the research; study guides teach the underlying concepts.
+- **Technical report:** Start here if you want to understand what was tested, experimental methods, quantitative findings, limitations and evidence.
+- **Study guide:** Start here if you want to learn how the concepts or algorithms work, through explanations, equations, diagrams, worked examples and knowledge checks.
 
 | Phase | Technical report | Study guide |
 |---|---|---|
@@ -17,14 +18,15 @@ Select a phase name to explore its methods, results and supporting evidence. Tec
 | [4 — Held-out validation](phase4/README.md) | [PDF](phase4/report/Phase4_Report.pdf) | [PDF](phase4/study_guide/Telos_Phase4_Study_Guide.pdf) |
 | [5 — Mixed actuator dynamics](phase5/README.md) | [PDF](phase5/report/Phase5_Report.pdf) | [PDF](phase5/study_guide/Telos_Phase5_Study_Guide.pdf) |
 
+**[Project-wide technical report (PDF)](phase5/report/Telos_Technical_Report.pdf)** — a concise synthesis of the research across phases.
+
 ### Learning sequence
 
-Start with [Phase 0 study progress](phase0/STUDY_PROGRESS.md), then study Phases 1–4 in order. Phase 5 is the separate hardware-aware follow-on investigation.
+Start with the [five-slide SAC introduction](phase0/Phase0_SAC_Introduction.pdf), followed by the Phase 0 mathematics study guide. Study Phases 1–4 in order before the separate hardware-aware Phase 5 investigation.
 
-## Research roadmap
+## Project outline and scope
 
-- [Current project outline Rev. 0.5 (PDF)](Project_Telos_Outline_Rev_0.5.pdf)
-- [Project state and working rules](PROJECT_STATE.md)
+- [Approved project outline Rev. 0.5 (PDF)](Project_Telos_Outline_Rev_0.5.pdf) — research objectives, phase scope and revision history.
 
 ## Research records
 
