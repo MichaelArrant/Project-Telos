@@ -22,7 +22,7 @@ Select a phase name for its research overview, results and supporting evidence.
 
 ### Learning sequence
 
-Start with the [five-slide SAC introduction](phase0/Phase0_SAC_Introduction.pdf), followed by the Phase 0 mathematics study guide. Study Phases 1–4 in order before the separate hardware-aware Phase 5 investigation.
+Start with the [scrollable SAC lessons on Phase 0](phase0/README.md), using the detailed mathematics study guide as a reference. Study Phases 1–4 in order before the separate hardware-aware Phase 5 investigation.
 
 ## Project outline and scope
 
